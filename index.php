@@ -3,11 +3,11 @@ declare(strict_types=1);
 require_once __DIR__ . '/includes/bootstrap.php';
 $cmsInitiatives = cms_list('featured_initiatives', 24);
 $cmsNews = cms_list('in_the_news', 24);
-$cmsSpeeches = cms_list('speeches', 12);
-$cmsPress = cms_list('press_release', 20);
+$cmsSpeeches = cms_list('speeches', 3);
 $cmsSports = cms_list('sports_wing', 12);
 $cmsTestimonials = cms_list('video_testimonials', 24);
 $cmsHero = cms_list('hero_banners', 10);
+$cmsMapProjects = cms_map_data();
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -27,6 +27,7 @@ $cmsHero = cms_list('hero_banners', 10);
     --cream: #f5f0e8;
     --off-white: #faf8f4;
     --gold: #C9902B;
+    --gold-gradient: linear-gradient(to right, #C69214 0%, #E6C200 35%, #C78207 75%, #D0A208 100%);
     --gold-light: #e0b060;
     --gold-dark: #a07828;
     --text-dark: #1a1a2e;
@@ -142,7 +143,7 @@ $cmsHero = cms_list('hero_banners', 10);
     font-family: 'Fjalla One';
     font-size: 2.2rem;
     font-weight: 400;
-    background: linear-gradient(to right, #C69214 0%, #E6C200 35%, #C78207 75%, #D0A208 100%);
+    background: var(--gold-gradient);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     color: transparent;
@@ -183,7 +184,7 @@ $cmsHero = cms_list('hero_banners', 10);
     font-size: 0.9rem;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    background: linear-gradient(to right, #C69214 0%, #E6C200 35%, #C78207 75%, #D0A208 100%);
+    background: var(--gold-gradient);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     color: transparent;
@@ -229,7 +230,7 @@ $cmsHero = cms_list('hero_banners', 10);
     transition: all 0.2s;
   }
   .track-tab.active .tab-text, .track-tab:hover .tab-text {
-    background: linear-gradient(to right, #C69214 0%, #E6C200 35%, #C78207 75%, #D0A208 100%);
+    background: var(--gold-gradient);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     color: transparent;
@@ -268,7 +269,7 @@ $cmsHero = cms_list('hero_banners', 10);
     position: absolute;
     bottom: 0; left: 0; right: 0;
     height: 3px;
-    background: linear-gradient(to right, #C69214 0%, #E6C200 35%, #C78207 75%, #D0A208 100%);
+    background: var(--gold-gradient);
     transform: scaleX(0);
     transition: transform 0.3s;
   }
@@ -454,7 +455,7 @@ $cmsHero = cms_list('hero_banners', 10);
   .hero-rule {
     width: 32px;
     height: 1px;
-    background: #C9902B;
+    background: var(--gold-gradient);
     margin: 0 auto;
   }
 
@@ -529,6 +530,11 @@ $cmsHero = cms_list('hero_banners', 10);
     font-size: 12px;
     font-weight: 400;
     fill: #000;
+  }
+
+  /* Force Pins to use gradient color via CSS if possible, otherwise fallback to gold */
+  .dynamic-pin path {
+    fill: #C9902B;
   }
 
   .pin-group { transition: opacity 0.22s; }
@@ -673,7 +679,7 @@ $cmsHero = cms_list('hero_banners', 10);
   .meta-dot {
     width: 4px; height: 4px;
     border-radius: 50%;
-    background: #C9902B;
+    background: var(--gold-gradient);
     flex-shrink: 0;
   }
 
@@ -717,7 +723,9 @@ $cmsHero = cms_list('hero_banners', 10);
     font-family: var(--font-display);
     font-size: 14px;
     font-weight: 700;
-    color: #C9902B;
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
     white-space: nowrap;
     flex-shrink: 0;
   }
@@ -825,7 +833,9 @@ $cmsHero = cms_list('hero_banners', 10);
     font-family: var(--font-display);
     font-size: 18px;
     font-weight: 700;
-    color: #C9902B;
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
     display: block;
   }
   .stat-label { font-size: 10px; color: #6D6D6D; margin-top: 3px; letter-spacing: 0.05em; display: block; }
@@ -849,7 +859,7 @@ $cmsHero = cms_list('hero_banners', 10);
     flex: 1; padding: 12px;
     border-radius: 10px;
     border: none;
-    background: #C9902B;
+    background: var(--gold-gradient);
     color: #fff;
     font-family: var(--font-body);
     font-size: 13px;
@@ -870,7 +880,7 @@ $cmsHero = cms_list('hero_banners', 10);
   }
 
   @media (min-width: 1025px) {
-    .map-hero-section { padding: 48px 24px 20px; }
+    .map-hero-section { padding: 32px 24px 16px; }
     .map-main-wrap { 
       max-height: none;
       overflow: visible;
@@ -878,7 +888,7 @@ $cmsHero = cms_list('hero_banners', 10);
     }
     .map-card, .right-panel {
       height: auto;
-      max-height: 800px;
+      max-height: 600px;
     }
     .projects-card {
       flex: 1;
@@ -895,7 +905,7 @@ $cmsHero = cms_list('hero_banners', 10);
     .map-tabs-nav { padding: 0; top: 0; }
     .tabs-wrapper { display: none; }
     .map-tabs-mobile { display: block; }
-    .map-main-wrap { padding: 0 20px 60px; flex-direction: column; }
+    .map-main-wrap { padding: 0 20px 32px; flex-direction: column; }
     .right-panel { width: 100%; position: static; }
   }
 
@@ -903,7 +913,7 @@ $cmsHero = cms_list('hero_banners', 10);
   /* "?"? IMPACT METRICS SECTION "?"? */
   .impact-metrics-section {
     background: #FCFBF8;
-    padding: 5rem 5% 4rem;
+    padding: 1.5rem 5% 3rem;
     display: flex;
     justify-content: center;
   }
@@ -954,7 +964,7 @@ $cmsHero = cms_list('hero_banners', 10);
   }
   @media (max-width: 600px) {
     .impact-metrics-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-    .impact-metrics-section { padding: 3rem 5% 3rem; }
+    .impact-metrics-section { padding: 1rem 5% 3rem; }
   }
 
   #initiatives {
@@ -1096,15 +1106,14 @@ $cmsHero = cms_list('hero_banners', 10);
     transition: all 0.2s;
   }
   .card-more-wrap:hover { 
-    background: linear-gradient(to right, #C69214 0%, #E6C200 35%, #C78207 75%, #D0A208 100%);
+    background: var(--gold-gradient);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
   .view-all-initiatives,
-  .view-all-speeches,
-  .view-all-press {
+  .view-all-speeches {
     font-family: var(--font-body);
     font-weight: 600;
     color: #181F68;
@@ -1117,8 +1126,7 @@ $cmsHero = cms_list('hero_banners', 10);
     display: inline-block;
   }
   .view-all-initiatives:hover,
-  .view-all-speeches:hover,
-  .view-all-press:hover { 
+  .view-all-speeches:hover { 
     background: #181F68; 
     color: #fff; 
     border-color: #181F68; 
@@ -1409,67 +1417,10 @@ $cmsHero = cms_list('hero_banners', 10);
     display: inline-block;
   }
   .speech-link:hover {
-    background: linear-gradient(to right, #C69214 0%, #E6C200 35%, #C78207 75%, #D0A208 100%);
+    background: var(--gold-gradient);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-  }
-
-  /* ── PRESS RELEASE ── */
-  #press {
-    padding: 3rem 5%;
-    background: #FCFBF8;
-    min-height: 80vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-  .press-inner {
-    max-width: 1200px; margin: 0 auto;
-    width: 100%;
-  }
-  .press-list { 
-    display: grid; 
-    grid-template-columns: repeat(2, 1fr); 
-    gap: 20px; 
-    margin-top: 2.5rem; 
-  }
-  .press-item {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 1.5rem 2rem;
-    text-decoration: none;
-    min-height: 90px;
-  }
-  .press-item:hover { }
-  .press-item-left { flex: 1; }
-  .press-item-title {
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--navy);
-    margin-bottom: 0.4rem;
-  }
-  .press-item-date { 
-    font-size: 0.8rem; 
-    color: var(--text-light); 
-  }
-  .press-arrow { 
-    color: var(--text-mid); 
-    font-size: 1.2rem; 
-    opacity: 0.5;
-    transition: transform 0.2s;
-  }
-  .press-item:hover .press-arrow {
-    transform: translateX(4px);
-    opacity: 1;
-    color: var(--gold);
-  }
-  .press-footer-cta {
-    text-align: center;
-    margin-top: 3rem;
-  }
-
-  @media (max-width: 768px) {
-    .press-list { grid-template-columns: 1fr; }
   }
 
   /* ── SPORTS WING ── */
@@ -1484,7 +1435,7 @@ $cmsHero = cms_list('hero_banners', 10);
   }
   .sports-text { margin-bottom: 3.5rem; }
   .sports-text .section-eyebrow { 
-    background: linear-gradient(to right, #C69214 0%, #E6C200 35%, #C78207 75%, #D0A208 100%);
+    background: var(--gold-gradient);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     display: block; margin-bottom: 1rem; 
@@ -1580,70 +1531,200 @@ $cmsHero = cms_list('hero_banners', 10);
 
   /* ── LEGACY ── */
   #legacy {
-    padding: 7rem 5%;
-    background: var(--cream);
+    position: relative;
+    padding: 10rem 5%;
+    background-image: url('<?= asset_public_url("Boss Website Assets/About us/Murasoli Maran art.png") ?>');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #fff;
+    text-align: center;
+    overflow: hidden;
+  }
+  #legacy::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(13, 27, 42, 0.85); /* Dark navy overlay */
+    z-index: 1;
   }
   .legacy-inner {
-    max-width: 1100px; margin: 0 auto;
-    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
-  .legacy-text p { font-size: 0.9rem; line-height: 1.8; color: var(--text-mid); margin-bottom: 1rem; }
+  #legacy .section-title { color: #fff; margin-bottom: 2rem; }
+  #legacy .section-sub { color: rgba(255,255,255,0.8); }
+  .legacy-text p { 
+    font-size: 1.1rem; 
+    line-height: 1.8; 
+    color: rgba(255,255,255,0.9); 
+    margin-bottom: 1.5rem; 
+  }
+  .legacy-text .link-arrow {
+    color: var(--gold);
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 4px;
+    font-weight: 600;
+  }
+  .legacy-text .link-arrow:hover {
+    color: #fff;
+    border-color: #fff;
+  }
 
   /* ── VIDEO TESTIMONIALS ── */
   #testimonials {
     padding: 6rem 5%;
-    background: #FCFBF8;
-    min-height: 80vh;
+    background: #fcfbf8;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    align-items: center;
   }
-  #testimonials .section-title { color: var(--navy); }
-  #testimonials .section-sub { color: var(--text-mid); }
-  .testimonials-track-wrap { overflow: hidden; max-width: 1200px; margin: 3rem auto 0; }
-  .testimonials-track { display: flex; gap: 24px; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+  #testimonials .section-eyebrow {
+    color: var(--gold);
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+  }
+  #testimonials .section-title {
+    font-family: 'Fjalla One', sans-serif;
+    color: #000;
+    text-transform: uppercase;
+    font-size: 3rem;
+    margin-bottom: 0;
+  }
+  #testimonials .section-sub { display: none; } /* Hide as per image */
+  
+  .testimonials-slider {
+    width: 100%;
+    max-width: 1400px;
+    margin-top: 3.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .testimonials-track {
+    display: flex;
+    gap: 32px;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
   .testimonial-card {
-    flex: 0 0 calc(33.333% - 16px);
-    min-width: 320px;
-    background: transparent !important;
+    flex: 0 0 31%;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    background: transparent;
+    padding: 0;
     border: none !important;
     box-shadow: none !important;
-    padding: 0;
+    transition: none !important;
   }
-  .testimonial-card:hover { transform: none !important; }
-  
+  .testimonial-card::after { content: none !important; display: none !important; } 
+
   .test-thumb {
-    width: 100%; aspect-ratio: 16/10;
-    background: var(--navy);
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: #0D1B2A;
     border-radius: 12px;
     position: relative;
-    display: flex; align-items: center; justify-content: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     overflow: hidden;
     margin-bottom: 1.5rem;
-    border: 1.5px solid rgba(201,144,43,0.1);
-    transition: all 0.3s ease;
-  }
-  .testimonial-card:hover .test-thumb {
-    border-color: var(--gold);
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(201,144,43,0.1);
+    border: none !important;
+    box-shadow: none !important;
   }
   .test-play {
-    width: 54px; height: 54px;
+    width: 60px;
+    height: 60px;
     border-radius: 50%;
-    border: 2.5px solid var(--gold);
-    display: flex; align-items: center; justify-content: center;
-    color: var(--gold); font-size: 1.4rem;
-    transition: all 0.2s;
-    background: rgba(13,27,42,0.4);
-    z-index: 2;
+    border: 2px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: all 0.3s;
   }
-  .testimonial-card:hover .test-play { background: var(--gold); color: #fff; transform: scale(1.1); }
+  /* Triangle for play button */
+  .test-play::after {
+    content: '';
+    width: 0;
+    height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-left: 15px solid var(--gold);
+    margin-left: 5px;
+  }
+  .testimonial-card:hover {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+  .testimonial-card:hover .test-play {
+    transform: scale(1.1);
+    background: rgba(201,144,43,0.2);
+  }
   
-  .test-body { padding: 0; text-align: left; }
-  .test-name { font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 0.3rem; }
-  .test-location { font-size: 0.85rem; color: var(--gold); margin-bottom: 0.8rem; font-weight: 600; }
-  .test-quote { font-size: 0.9rem; color: var(--text-mid); font-style: italic; line-height: 1.6; }
+  .test-body {
+    padding: 0;
+    text-align: left;
+  }
+  .test-name {
+    font-family: inherit;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #000;
+    margin-bottom: 0.2rem;
+  }
+  .test-location {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+    display: block;
+    padding: 0;
+    border: none;
+  }
+  .test-quote {
+    font-size: 1rem;
+    color: #666;
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  .testimonials-slider .slider-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 3rem;
+  }
+  .testimonials-slider .slider-btn {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    background: transparent;
+    color: #999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.9rem;
+  }
+  .testimonials-slider .slider-btn:hover {
+    border-color: #666;
+    color: #333;
+  }
+
+  .testimonials-footer-cta { display: none; } /* Hide as per image */
 
   /* ── CONTACT ── */
   #contact {
@@ -1824,9 +1905,12 @@ $cmsHero = cms_list('hero_banners', 10);
     .metric-card:nth-child(2n)::before { display: none; }
     .footer-grid { grid-template-columns: 1fr 1fr; }
     .news-card { flex: 0 0 100%; }
-    .testimonial-card { flex: 0 0 calc(80% - 1rem); }
+    .testimonial-card { flex: 0 0 85%; }
+    #testimonials .section-title { font-size: 2rem; }
     .form-row { grid-template-columns: 1fr; }
     .timeline-bar { flex-wrap: wrap; }
+    #legacy { padding: 6rem 5%; }
+    .legacy-text p { font-size: 1rem; }
     .timeline-item { flex: 0 0 50%; font-size: 0.65rem; padding: 0.5rem; }
     .about-photo::before { display: none; }
   }
@@ -1844,12 +1928,12 @@ $cmsHero = cms_list('hero_banners', 10);
   #reach-mp {
     position: relative;
     background: #fff;
-    padding: 2rem 5% 5rem;
+    padding: 2rem 5% 3rem;
   }
   .reach-image-container {
     width: 100%;
     margin: 0 auto;
-    height: 900px;
+    height: 500px;
     overflow: hidden;
   }
   .reach-image {
@@ -1861,31 +1945,32 @@ $cmsHero = cms_list('hero_banners', 10);
   .reach-card-container {
     max-width: 650px;
     width: 54%;
-    margin: -290px auto 0;
+    margin: -180px auto 0;
     position: relative;
     z-index: 10;
   }
   .reach-card {
     background: #fff;
-    padding: 4rem;
+    padding: 2.5rem 3rem;
     text-align: left;
     border-radius: 8px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.08);
   }
   .reach-title {
     font-family: 'Fjalla One';
     font-size: 1.7rem !important;
     font-weight: 500 !important;
     color: var(--navy);
-    margin-bottom: 1.2rem;
+    margin-bottom: 1rem;
     text-transform: uppercase;
     line-height: 1.1;
   }
   .reach-desc {
     font-family: 'Instrument Sans';
-    font-size: 1.125rem;
+    font-size: 1rem;
     color: var(--text-light);
     line-height: 1.6;
-    margin-bottom: 2rem;
+    margin-bottom: 1.5rem;
   }
   .reach-btn {
     display: block;
@@ -1896,11 +1981,11 @@ $cmsHero = cms_list('hero_banners', 10);
     font-weight: 600;
     font-size: 0.9rem;
     text-align: center;
-    padding: 1.1rem;
+    padding: 1rem;
     border-radius: 6px;
     text-decoration: none;
     transition: all 0.3s;
-    margin-bottom: 2.5rem;
+    margin-bottom: 1.5rem;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -1912,7 +1997,7 @@ $cmsHero = cms_list('hero_banners', 10);
     border-color: #F1A929;
   }
   .reach-btn-text {
-    background: linear-gradient(to right, #C69214 0%, #E6C200 35%, #C78207 75%, #D0A208 100%);
+    background: var(--gold-gradient);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     color: transparent;
@@ -2210,9 +2295,6 @@ $cmsHero = cms_list('hero_banners', 10);
       <span class="metric-note">Across committees</span>
     </div>
   </div>
-  <!-- <div class="track-cta reveal">
-    <button class="btn-outline">View All Metrics →</button>
-  </div> -->
 </section>
 
 <!-- CONSTITUENCY MAP -->
@@ -2371,6 +2453,7 @@ $cmsHero = cms_list('hero_banners', 10);
           </g>
         </g>
 
+        <g id="dynamicPins"></g>
       </svg>
     </div>
 
@@ -2414,7 +2497,10 @@ $cmsHero = cms_list('hero_banners', 10);
 <div class="modal-overlay" id="modalOverlay">
   <div class="modal">
     <div class="modal-img-wrap">
-      <div class="modal-hero-emoji" id="modalHero">🏗️</div>
+      <div class="modal-hero-emoji" id="modalHero">
+        <img id="modalBanner" src="" alt="" style="width:100%;height:100%;object-fit:cover;display:none;">
+        <span id="modalIcon">🏗️</span>
+      </div>
       <button class="modal-close" id="modalClose">✕</button>
     </div>
     <div class="modal-body">
@@ -2654,37 +2740,6 @@ $cmsHero = cms_list('hero_banners', 10);
   </div>
 </section>
 
-<!-- PRESS RELEASE -->
-<section id="press">
-  <div class="section-header reveal">
-    <span class="section-eyebrow">Press Release</span>
-    <h2 class="section-title">Press Release</h2>
-    <p class="section-sub">Straight from the office. Every announcement, update, and statement on record.</p>
-  </div>
-  <div class="press-inner">
-    <div class="press-list reveal">
-      <?php foreach ($cmsPress as $pr):
-          $pdate = cms_format_date($pr['published_on'] ?? null);
-          $plink = (string) ($pr['link_url'] ?? '#');
-      ?>
-      <a href="<?= h($plink) ?>" class="press-item"<?= str_starts_with($plink, 'http') ? ' target="_blank" rel="noopener"' : '' ?>>
-        <div class="press-item-left">
-          <div class="press-item-title"><?= h($pr['title']) ?></div>
-          <div class="press-item-date"><?= $pdate !== '' ? h($pdate) : '—' ?></div>
-        </div>
-        <span class="press-arrow">→</span>
-      </a>
-      <?php endforeach; ?>
-      <?php if (!$cmsPress): ?>
-      <div class="press-item" style="cursor:default;"><div class="press-item-left"><div class="press-item-title">No press releases yet</div><div class="press-item-date"><a href="<?= h(site_url('admin/manage_press_release.php')) ?>">Admin → Press Release</a></div></div></div>
-      <?php endif; ?>
-    </div>
-    <div style="text-align:center;margin-top:3rem;" class="reveal press-footer-cta">
-      <a href="press_kit.php" class="view-all-press">View All Press Releases →</a>
-    </div>
-  </div>
-</section>
-
 <!-- SPORTS WING -->
 <section id="sports">
   <div class="sports-inner">
@@ -2749,23 +2804,19 @@ $cmsHero = cms_list('hero_banners', 10);
 
 <!-- LEGACY -->
 <section id="legacy">
-  <div class="section-header reveal">
-    <span class="section-eyebrow">Legacy</span>
-    <h2 class="section-title">Murasoli Maran's Legacy</h2>
-    <p class="section-sub">Honouring a visionary leader whose impact continues to shape Tamil Nadu.</p>
-  </div>
   <div class="legacy-inner">
-    <div class="reveal">
-      <div style="background:linear-gradient(135deg,#f0e8d8,#e0d0b8);width:100%;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);">
-        <span style="font-size:5rem;opacity:0.25">🕊</span>
-      </div>
+    <div class="section-header reveal">
+      <span class="section-eyebrow">Visionary Leadership</span>
+      <h2 class="section-title">Murasoli Maran's Legacy</h2>
+      <p class="section-sub">Honouring a leader whose vision continues to guide us.</p>
     </div>
+    
     <div class="legacy-text reveal reveal-delay-1">
-      <span class="section-eyebrow">Honouring a Visionary</span>
-      <h2 class="section-title" style="text-align:left;font-size:1.8rem;margin-bottom:1.5rem;">A Legacy of Service</h2>
       <p>Murasoli Maran, revered as a towering figure in Tamil politics, literature, and public service, left an indelible mark on the Indian national fabric. His contributions as a cabinet minister, journalist, and cultural ambassador continue to inspire generations.</p>
       <p>Through the Murasoli Maran Foundation, his vision lives on — empowering communities, preserving cultural heritage, and advocating for the rights of the people of Tamil Nadu.</p>
-      <a href="#" class="link-arrow" style="margin-top:1.5rem;">Explore the Legacy</a>
+      <div style="margin-top:2.5rem;">
+        <a href="#" class="link-arrow">Explore the Legacy</a>
+      </div>
     </div>
   </div>
 </section>
@@ -2775,9 +2826,8 @@ $cmsHero = cms_list('hero_banners', 10);
   <div class="section-header reveal">
     <span class="section-eyebrow">Voices of the People</span>
     <h2 class="section-title">Video Testimonials</h2>
-    <p class="section-sub">Hear what the people of Central Chennai have to say.</p>
   </div>
-  <div class="testimonials-track-wrap reveal">
+  <div class="testimonials-slider reveal">
     <div class="testimonials-track" id="testimonialTrack">
       <?php foreach ($cmsTestimonials as $tv):
           $timg = cms_media_img($tv);
@@ -2790,7 +2840,7 @@ $cmsHero = cms_list('hero_banners', 10);
               echo 'background:#08101e';
           }
         ?>">
-          <div class="test-play">▶</div>
+          <div class="test-play"></div>
         </div>
         <div class="test-body">
           <div class="test-name"><?= h($tv['title']) ?></div>
@@ -2801,18 +2851,18 @@ $cmsHero = cms_list('hero_banners', 10);
       <?php endforeach; ?>
       <?php if (!$cmsTestimonials): ?>
       <div class="testimonial-card">
-        <div class="test-thumb" style="background:#08101e"><div class="test-play">▶</div></div>
+        <div class="test-thumb" style="background:#08101e"><div class="test-play"></div></div>
         <div class="test-body">
           <div class="test-name">Admin</div>
-          <div class="test-location">—</div>
-          <div class="test-quote">"Add video testimonials and short descriptions in <a href="<?= h(site_url('admin/manage_video_testimonials.php')) ?>" style="color:var(--gold);">Admin</a>."</div>
+          <div class="test-location">Sample Location</div>
+          <div class="test-quote">"Add video testimonials and short descriptions in Admin."</div>
         </div>
       </div>
       <?php endif; ?>
     </div>
-    <div class="slider-controls" style="margin-top:2rem;">
-      <button class="slider-btn" onclick="slideTestimonial(-1)">&#8592;</button>
-      <button class="slider-btn" onclick="slideTestimonial(1)">&#8594;</button>
+    <div class="slider-controls">
+      <button class="slider-btn" onclick="slideTestimonial(-1)">‹</button>
+      <button class="slider-btn" onclick="slideTestimonial(1)">›</button>
     </div>
   </div>
 </section>
@@ -3086,10 +3136,10 @@ $cmsHero = cms_list('hero_banners', 10);
     const track = document.getElementById('testimonialTrack');
     if (!track) return;
     const cards = track.querySelectorAll('.testimonial-card');
-    const visible = window.innerWidth < 700 ? 1 : window.innerWidth < 1000 ? 2 : 4;
+    const visible = window.innerWidth < 768 ? 1 : window.innerWidth < 1024 ? 2 : 3;
     const max = Math.max(0, cards.length - visible);
     testimonialIndex = Math.max(0, Math.min(testimonialIndex + dir, max));
-    const cardW = cards[0].offsetWidth + 24;
+    const cardW = cards[0].offsetWidth + 32;
     track.style.transform = `translateX(-${testimonialIndex * cardW}px)`;
   }
 
@@ -3223,172 +3273,8 @@ $cmsHero = cms_list('hero_banners', 10);
     }
   });
 
-  // ── CONSTITUENCY MAP (from map.html) ──
-  const DATA = {
-    "2024-present": {
-      villivakkam: {
-        name: "Villivakkam", region: "North-West Chennai", ward: "Ward 14",
-        projects: [
-          { name:"Anna Nagar Tower Park", year:2022, amt:"₹8 Cr", cat:"Parks & Sports", icon:"🏞️", iconBg:"#E8F5E9", desc:"Complete renovation of the iconic Tower Park with new amenities, green spaces, and recreational facilities for the community.", investment:"₹8 Cr", ben:"25,000+" },
-          { name:"Ayanavaram Govt School", year:2021, amt:"₹2 Cr", cat:"Education", icon:"🎓", iconBg:"#E8F5E9", desc:"Renovation and digital infrastructure upgrade for the government school, benefitting over 800 students with modern classrooms.", investment:"₹2 Cr", ben:"800+" },
-          { name:"Villivakkam HIV Trust", year:2021, amt:"₹1.1 Cr", cat:"Health", icon:"🏥", iconBg:"#FFEBEE", desc:"Healthcare support and counselling services for HIV-affected families across the constituency.", investment:"₹1.1 Cr", ben:"1,200+" },
-          { name:"Padi IT Park", year:2024, amt:"₹16 Cr", cat:"Digital", icon:"💻", iconBg:"#F3E8FF", desc:"State-of-the-art IT park development at Padi to boost digital employment and entrepreneurship in North-West Chennai.", investment:"₹16 Cr", ben:"3,000+" },
-        ]
-      },
-      annanagar: {
-        name: "Anna Nagar", region: "North-Central Chennai", ward: "Ward 21",
-        projects: [
-          { name:"Anna Nagar Flyover Phase II", year:2023, amt:"₹42 Cr", cat:"Roads", icon:"🛣️", iconBg:"#EEF2FF", desc:"Construction of the second phase of the Anna Nagar flyover easing traffic congestion on the Western Expressway.", investment:"₹42 Cr", ben:"80,000+" },
-          { name:"Chennai Water Supply Network", year:2022, amt:"₹6 Cr", cat:"Water & Drainage", icon:"💧", iconBg:"#E0F7FA", desc:"Underground HDPE pipeline network ensuring clean 24/7 water supply across all wards in Anna Nagar.", investment:"₹6 Cr", ben:"15,000+" },
-        ]
-      },
-      egmore: {
-        name: "Egmore (SC)", region: "Central Chennai", ward: "Ward 16",
-        projects: [
-          { name:"Community Skill Centers", year:2023, amt:"₹28 Cr", cat:"Education", icon:"🎓", iconBg:"#E8F5E9", desc:"Three Community Skill Centers established offering vocational training in computer hardware, tailoring, electrical work, and more.", investment:"₹28 Cr", ben:"12,000+" },
-          { name:"Egmore Metro Last-Mile", year:2024, amt:"₹15 Cr", cat:"Roads", icon:"🚇", iconBg:"#EEF2FF", desc:"Last-mile connectivity infrastructure development around Egmore Metro station improving daily commuter experience.", investment:"₹15 Cr", ben:"40,000+" },
-        ]
-      },
-      harbour: {
-        name: "Harbour", region: "East Chennai", ward: "Ward 18",
-        projects: [
-          { name:"Harbour School Digital Lab", year:2022, amt:"₹3.5 Cr", cat:"Education", icon:"🎓", iconBg:"#E8F5E9", desc:"Digital labs with computers and high-speed internet set up across 12 government schools in the Harbour area.", investment:"₹3.5 Cr", ben:"6,000+" },
-          { name:"Coastal Health Camp Initiative", year:2023, amt:"₹1.8 Cr", cat:"Health", icon:"🏥", iconBg:"#FFEBEE", desc:"Monthly health camps providing free checkups, medicines, and specialist consultations to fishing communities.", investment:"₹1.8 Cr", ben:"9,500+" },
-          { name:"Harbour Smart Pier", year:2024, amt:"₹22 Cr", cat:"Digital", icon:"⚓", iconBg:"#F3E8FF", desc:"Digital management system for the harbour including GPS vessel tracking, e-permits, and a fishermen welfare portal.", investment:"₹22 Cr", ben:"18,000+" },
-        ]
-      },
-      thousandlights: {
-        name: "Thousand Lights", region: "South-Central Chennai", ward: "Ward 20",
-        projects: [
-          { name:"Lights Road Widening", year:2023, amt:"₹11 Cr", cat:"Roads", icon:"🛣️", iconBg:"#EEF2FF", desc:"Widening of Thousand Lights Road from 2 to 4 lanes with dedicated pedestrian paths and cycle tracks.", investment:"₹11 Cr", ben:"35,000+" },
-          { name:"Smart Street Lighting", year:2022, amt:"₹4.2 Cr", cat:"Digital", icon:"💡", iconBg:"#F3E8FF", desc:"IoT-enabled smart LED street lighting across the constituency with centralised remote monitoring and control.", investment:"₹4.2 Cr", ben:"60,000+" },
-        ]
-      },
-      ct: {
-        name: "Chepauk-Triplicane", region: "East-Central Chennai", ward: "Ward 19",
-        projects: [
-          { name:"Marina Beach Walkway", year:2023, amt:"₹18 Cr", cat:"Parks & Sports", icon:"🏖️", iconBg:"#E3F2FD", desc:"Development of a 2 km scenic walkway along Marina Beach with seating, solar lighting, and accessible public facilities.", investment:"₹18 Cr", ben:"1,00,000+" },
-          { name:"Triplicane Water Lines", year:2022, amt:"₹7 Cr", cat:"Water & Drainage", icon:"💧", iconBg:"#E0F7FA", desc:"Replacement of century-old water pipes with new HDPE lines for leak-free round-the-clock potable water supply.", investment:"₹7 Cr", ben:"22,000+" },
-        ]
-      },
-    },
-    "2019-2024": {
-      villivakkam: {
-        name: "Villivakkam", region: "North-West Chennai", ward: "Ward 14",
-        projects: [
-          { name:"Villivakkam Temple Restoration", year:2020, amt:"₹2.5 Cr", cat:"Parks & Sports", icon:"🏛️", iconBg:"#E8F5E9", desc:"Heritage restoration of the historic Abirami Amman Temple with modern facilities.", investment:"₹2.5 Cr", ben:"8,000+" },
-          { name:"Public Library Upgrade", year:2021, amt:"₹1.2 Cr", cat:"Education", icon:"📚", iconBg:"#E8F5E9", desc:"Modernization of public library with digital collections and reading centers.", investment:"₹1.2 Cr", ben:"5,000+" },
-          { name:"Community Health Center", year:2019, amt:"₹3.8 Cr", cat:"Health", icon:"🏥", iconBg:"#FFEBEE", desc:"Establishment of primary health care center serving the locality.", investment:"₹3.8 Cr", ben:"9,000+" },
-        ]
-      },
-      annanagar: { name:"Anna Nagar", region:"North-Central Chennai", ward:"Ward 21",
-        projects:[
-          { name:"Anna Nagar Main Road Upgrade", year:2020, amt:"₹18 Cr", cat:"Roads", icon:"🛣️", iconBg:"#EEF2FF", desc:"Major road widening and resurfacing project on Anna Nagar Main Road.", investment:"₹18 Cr", ben:"50,000+" },
-          { name:"Stormwater Drainage System", year:2021, amt:"₹14 Cr", cat:"Water & Drainage", icon:"💧", iconBg:"#E0F7FA", desc:"Installation of modern stormwater drainage system to reduce flooding.", investment:"₹14 Cr", ben:"18,000+" },
-        ]
-      },
-      egmore: { name:"Egmore (SC)", region:"Central Chennai", ward:"Ward 16",
-        projects:[
-          { name:"Government School Renovation", year:2020, amt:"₹12 Cr", cat:"Education", icon:"🎓", iconBg:"#E8F5E9", desc:"Complete renovation of 5 government schools in Egmore constituency.", investment:"₹12 Cr", ben:"8,000+" },
-          { name:"Egmore Market Development", year:2021, amt:"₹16 Cr", cat:"Roads", icon:"🛣️", iconBg:"#EEF2FF", desc:"Modern market complex development with improved infrastructure.", investment:"₹16 Cr", ben:"30,000+" },
-        ]
-      },
-      harbour: { name:"Harbour", region:"East Chennai", ward:"Ward 18",
-        projects:[
-          { name:"Fishermen Cooperative Society", year:2020, amt:"₹8 Cr", cat:"Health", icon:"🏥", iconBg:"#FFEBEE", desc:"Support and welfare programs for fishing communities.", investment:"₹8 Cr", ben:"12,000+" },
-          { name:"Port Road Extension", year:2021, amt:"₹11 Cr", cat:"Roads", icon:"⚓", iconBg:"#EEF2FF", desc:"Extension and improvement of port connecting roads.", investment:"₹11 Cr", ben:"12,000+" },
-        ]
-      },
-      thousandlights: { name:"Thousand Lights", region:"South-Central Chennai", ward:"Ward 20",
-        projects:[
-          { name:"Pedestrian Underpass Project", year:2020, amt:"₹6 Cr", cat:"Roads", icon:"🛣️", iconBg:"#EEF2FF", desc:"Safe pedestrian underpass construction at major junction.", investment:"₹6 Cr", ben:"35,000+" },
-          { name:"Park Renovation", year:2021, amt:"₹4 Cr", cat:"Parks & Sports", icon:"🏞️", iconBg:"#E8F5E9", desc:"Renovation of community park with new facilities.", investment:"₹4 Cr", ben:"10,000+" },
-        ]
-      },
-      ct: { name:"Chepauk-Triplicane", region:"East-Central Chennai", ward:"Ward 19",
-        projects:[
-          { name:"Marina Beach Improvement", year:2020, amt:"₹10 Cr", cat:"Parks & Sports", icon:"🏖️", iconBg:"#E3F2FD", desc:"Beach cleanup and basic amenities development.", investment:"₹10 Cr", ben:"60,000+" },
-          { name:"Triplicane Sewerage System", year:2021, amt:"₹5 Cr", cat:"Water & Drainage", icon:"💧", iconBg:"#E0F7FA", desc:"Installation of modern sewerage system.", investment:"₹5 Cr", ben:"20,000+" },
-        ]
-      },
-    },
-    "2014-2019": {
-      villivakkam: { name:"Villivakkam", region:"North-West Chennai", ward:"Ward 14",
-        projects:[
-          { name:"Water Tank Construction", year:2015, amt:"₹3 Cr", cat:"Water & Drainage", icon:"💧", iconBg:"#E0F7FA", desc:"Construction of water storage tanks for supply reliability.", investment:"₹3 Cr", ben:"5,000+" },
-          { name:"School Building Construction", year:2016, amt:"₹4.5 Cr", cat:"Education", icon:"🎓", iconBg:"#E8F5E9", desc:"New government school building with modern facilities.", investment:"₹4.5 Cr", ben:"7,000+" },
-        ]
-      },
-      annanagar: { name:"Anna Nagar", region:"North-Central Chennai", ward:"Ward 21",
-        projects:[
-          { name:"Primary Health Center", year:2015, amt:"₹3.5 Cr", cat:"Health", icon:"🏥", iconBg:"#FFEBEE", desc:"PHC establishment with basic medical services.", investment:"₹3.5 Cr", ben:"12,000+" },
-          { name:"Road Development", year:2017, amt:"₹18.5 Cr", cat:"Roads", icon:"🛣️", iconBg:"#EEF2FF", desc:"Major road development project in the ward.", investment:"₹18.5 Cr", ben:"38,000+" },
-        ]
-      },
-      egmore: { name:"Egmore (SC)", region:"Central Chennai", ward:"Ward 16",
-        projects:[
-          { name:"Community Center", year:2014, amt:"₹5 Cr", cat:"Parks & Sports", icon:"🏛️", iconBg:"#E8F5E9", desc:"Multi-purpose community center development.", investment:"₹5 Cr", ben:"8,000+" },
-          { name:"Public Toilet Facilities", year:2016, amt:"₹2.2 Cr", cat:"Water & Drainage", icon:"🚽", iconBg:"#E0F7FA", desc:"Installation of hygienic public toilet complexes.", investment:"₹2.2 Cr", ben:"5,000+" },
-        ]
-      },
-      harbour: { name:"Harbour", region:"East Chennai", ward:"Ward 18",
-        projects:[
-          { name:"Harbor Infrastructure", year:2015, amt:"₹9 Cr", cat:"Roads", icon:"⚓", iconBg:"#EEF2FF", desc:"Port infrastructure improvement and maintenance.", investment:"₹9 Cr", ben:"10,000+" },
-          { name:"Health Camp Setup", year:2017, amt:"₹2 Cr", cat:"Health", icon:"🏥", iconBg:"#FFEBEE", desc:"Mobile health camps for coastal communities.", investment:"₹2 Cr", ben:"8,000+" },
-        ]
-      },
-      thousandlights: { name:"Thousand Lights", region:"South-Central Chennai", ward:"Ward 20",
-        projects:[
-          { name:"Street Light Installation", year:2015, amt:"₹2.5 Cr", cat:"Digital", icon:"💡", iconBg:"#F3E8FF", desc:"LED street lighting installation.", investment:"₹2.5 Cr", ben:"10,000+" },
-          { name:"Local Market Improvement", year:2017, amt:"₹4.5 Cr", cat:"Roads", icon:"🛣️", iconBg:"#EEF2FF", desc:"Local market infrastructure upgrade.", investment:"₹4.5 Cr", ben:"20,000+" },
-        ]
-      },
-      ct: { name:"Chepauk-Triplicane", region:"East-Central Chennai", ward:"Ward 19",
-        projects:[
-          { name:"Beach Development Phase I", year:2016, amt:"₹6 Cr", cat:"Parks & Sports", icon:"🏖️", iconBg:"#E3F2FD", desc:"Initial phase of Marina Beach development.", investment:"₹6 Cr", ben:"40,000+" },
-          { name:"Temple Corridor Development", year:2018, amt:"₹4 Cr", cat:"Roads", icon:"🛣️", iconBg:"#EEF2FF", desc:"Development of corridor near historic temples.", investment:"₹4 Cr", ben:"20,000+" },
-        ]
-      },
-    },
-    "1999-2014": {
-      villivakkam: { name:"Villivakkam", region:"North-West Chennai", ward:"Ward 14",
-        projects:[
-          { name:"Basic Water Supply", year:2005, amt:"₹4 Cr", cat:"Water & Drainage", icon:"💧", iconBg:"#E0F7FA", desc:"Initial water pipeline installation.", investment:"₹4 Cr", ben:"6,000+" },
-          { name:"School Establishment", year:2010, amt:"₹2 Cr", cat:"Education", icon:"🎓", iconBg:"#E8F5E9", desc:"Government school establishment.", investment:"₹2 Cr", ben:"4,000+" },
-        ]
-      },
-      annanagar: { name:"Anna Nagar", region:"North-Central Chennai", ward:"Ward 21",
-        projects:[
-          { name:"Road Metalling", year:2003, amt:"₹8 Cr", cat:"Roads", icon:"🛣️", iconBg:"#EEF2FF", desc:"Basic road metalling and construction.", investment:"₹8 Cr", ben:"20,000+" },
-          { name:"Health Clinic", year:2008, amt:"₹2 Cr", cat:"Health", icon:"🏥", iconBg:"#FFEBEE", desc:"Basic health clinic establishment.", investment:"₹2 Cr", ben:"5,000+" },
-        ]
-      },
-      egmore: { name:"Egmore (SC)", region:"Central Chennai", ward:"Ward 16",
-        projects:[
-          { name:"Old City Development", year:2005, amt:"₹6 Cr", cat:"Roads", icon:"🛣️", iconBg:"#EEF2FF", desc:"Old city infrastructure development.", investment:"₹6 Cr", ben:"10,000+" },
-          { name:"Public Health Program", year:2010, amt:"₹2 Cr", cat:"Health", icon:"🏥", iconBg:"#FFEBEE", desc:"Public health program initiation.", investment:"₹2 Cr", ben:"5,000+" },
-        ]
-      },
-      harbour: { name:"Harbour", region:"East Chennai", ward:"Ward 18",
-        projects:[
-          { name:"Port Access Road", year:2002, amt:"₹6 Cr", cat:"Roads", icon:"⚓", iconBg:"#EEF2FF", desc:"Initial port access road construction.", investment:"₹6 Cr", ben:"8,000+" },
-          { name:"Fishermen Support", year:2008, amt:"₹2 Cr", cat:"Health", icon:"🏥", iconBg:"#FFEBEE", desc:"Basic fishermen welfare program.", investment:"₹2 Cr", ben:"4,000+" },
-        ]
-      },
-      thousandlights: { name:"Thousand Lights", region:"South-Central Chennai", ward:"Ward 20",
-        projects:[
-          { name:"Main Road Work", year:2004, amt:"₹3 Cr", cat:"Roads", icon:"🛣️", iconBg:"#EEF2FF", desc:"Main road construction and maintenance.", investment:"₹3 Cr", ben:"15,000+" },
-          { name:"Local Infrastructure", year:2010, amt:"₹1.5 Cr", cat:"Water & Drainage", icon:"💧", iconBg:"#E0F7FA", desc:"Basic local infrastructure setup.", investment:"₹1.5 Cr", ben:"5,000+" },
-        ]
-      },
-      ct: { name:"Chepauk-Triplicane", region:"East-Central Chennai", ward:"Ward 19",
-        projects:[
-          { name:"Beach Cleanup Program", year:2005, amt:"₹2 Cr", cat:"Parks & Sports", icon:"🏖️", iconBg:"#E3F2FD", desc:"Initial beach cleanup initiative.", investment:"₹2 Cr", ben:"30,000+" },
-          { name:"Temple Preservation", year:2011, amt:"₹3 Cr", cat:"Parks & Sports", icon:"🏛️", iconBg:"#E8F5E9", desc:"Historic temple preservation program.", investment:"₹3 Cr", ben:"10,000+" },
-        ]
-      },
-    }
-  };
+  // ── CONSTITUENCY MAP (Dynamic from DB) ──
+  const DATA = <?= json_encode(cms_map_data()) ?>;
 
   const CAT_COLORS = {
     "Parks & Sports":"#10B981","Education":"#22C55E","Health":"#EF4444",
@@ -3401,7 +3287,13 @@ $cmsHero = cms_list('hero_banners', 10);
     curPeriod = period;
     sel = null;
     document.querySelectorAll(".cpath").forEach(p => p.classList.remove("selected"));
+    
+    // Clear dynamic pins
+    document.querySelectorAll(".dynamic-pin").forEach(p => p.remove());
+    
+    // Hide static pin groups (if any left)
     document.querySelectorAll(".pin-group").forEach(g => g.classList.add("hidden"));
+    
     const rp = document.getElementById("rightPanel");
     if (rp) rp.classList.remove("visible");
     const mw = document.querySelector(".map-main-wrap");
@@ -3440,7 +3332,7 @@ $cmsHero = cms_list('hero_banners', 10);
       // Deselect
       sel = null;
       document.querySelectorAll(".cpath").forEach(p => p.classList.remove("selected"));
-      document.querySelectorAll(".pin-group").forEach(g => g.classList.add("hidden"));
+      document.querySelectorAll(".dynamic-pin").forEach(p => p.remove());
       rightPanel.classList.remove("visible");
       mainWrap.classList.remove("panel-open");
       return;
@@ -3448,20 +3340,54 @@ $cmsHero = cms_list('hero_banners', 10);
 
     sel = id;
     document.querySelectorAll(".cpath").forEach(p => p.classList.remove("selected"));
-    document.querySelectorAll(".pin-group").forEach(g => g.classList.add("hidden"));
     const pathEl = document.querySelector(`.cpath[data-id="${id}"]`);
     if (pathEl) pathEl.classList.add("selected");
-    const pg = document.querySelector(`.pin-group[data-const="${id}"]`);
-    if (pg) pg.classList.remove("hidden");
-
+    
+    renderDynamicPins(id);
     renderProjects(id);
     rightPanel.classList.add("visible");
     mainWrap.classList.add("panel-open");
   }
 
+  function renderDynamicPins(id) {
+    // Remove existing dynamic pins
+    document.querySelectorAll(".dynamic-pin").forEach(p => p.remove());
+    
+    const periodData = DATA[curPeriod];
+    if (!periodData || !periodData[id]) return;
+    
+    const projects = periodData[id].projects;
+    const svg = document.querySelector("#mainMap");
+    if (!svg) return;
+
+    projects.forEach((p, i) => {
+      if (p.pinX === null || p.pinY === null) return;
+      if (filt !== "all" && p.cat !== filt) return;
+
+      const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      g.setAttribute("class", "pin-anchor dynamic-pin");
+      g.setAttribute("transform", `translate(${p.pinX}, ${p.pinY})`);
+      g.style.cursor = "pointer";
+      
+      // Simple pin SVG
+      g.innerHTML = `
+        <path d="M0 0C-4.4 -7.6 -8 -14 -8 -18C-8 -22.4 -4.4 -26 0 -26C4.4 -26 8 -22.4 8 -18C8 -14 4.4 -7.6 0 0Z" fill="${CAT_COLORS[p.cat] || '#C9902B'}" />
+        <circle cx="0" cy="-18" r="3" fill="white" />
+      `;
+      
+      g.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openModal(p);
+      });
+      
+      svg.appendChild(g);
+    });
+  }
+
   function renderProjects(id) {
-    const d = DATA[curPeriod][id];
-    if (!d) return;
+    const periodData = DATA[curPeriod];
+    if (!periodData || !periodData[id]) return;
+    const d = periodData[id];
     const f = filt === "all" ? d.projects : d.projects.filter(p => p.cat === filt);
 
     document.getElementById("constName").textContent = d.name;
@@ -3495,10 +3421,27 @@ $cmsHero = cms_list('hero_banners', 10);
   function openModal(p) {
     const col = CAT_COLORS[p.cat] || "#C9902B";
     const modalHero = document.getElementById("modalHero");
+    const modalBanner = document.getElementById("modalBanner");
+    const modalIcon = document.getElementById("modalIcon");
+
     if (modalHero) {
-      modalHero.textContent = p.icon;
-      modalHero.style.background = `linear-gradient(135deg, ${p.iconBg}, ${p.iconBg}99)`;
+      if (p.img) {
+        if (modalBanner) {
+          modalBanner.src = p.img;
+          modalBanner.style.display = "block";
+        }
+        if (modalIcon) modalIcon.style.display = "none";
+        modalHero.style.background = "#000";
+      } else {
+        if (modalBanner) modalBanner.style.display = "none";
+        if (modalIcon) {
+          modalIcon.textContent = p.icon;
+          modalIcon.style.display = "block";
+        }
+        modalHero.style.background = `linear-gradient(135deg, ${p.iconBg}, ${p.iconBg}99)`;
+      }
     }
+
     const cat = document.getElementById("modalCat");
     if (cat) {
       cat.style.background = col + "18";
@@ -3529,27 +3472,16 @@ $cmsHero = cms_list('hero_banners', 10);
     p.addEventListener("click", () => selectC(p.dataset.id))
   );
 
-  // Pin clicks
-  document.querySelectorAll(".pin-anchor").forEach(pin => {
-    pin.addEventListener("click", e => {
-      e.stopPropagation();
-      const constId = pin.dataset.const;
-      const projIdx = parseInt(pin.dataset.project);
-      const d = DATA[curPeriod][constId];
-      if (!d) return;
-      const f = filt === "all" ? d.projects : d.projects.filter(pr => pr.cat === filt);
-      const p = f[projIdx];
-      if (p) openModal(p);
-    });
-  });
-
   // Filter chips
   document.querySelectorAll(".chip").forEach(c => {
     c.addEventListener("click", () => {
       document.querySelectorAll(".chip").forEach(x => x.classList.remove("active"));
       c.classList.add("active");
       filt = c.dataset.filter;
-      if (sel) renderProjects(sel);
+      if (sel) {
+        renderDynamicPins(sel);
+        renderProjects(sel);
+      }
     });
   });
 
@@ -3588,7 +3520,8 @@ $cmsHero = cms_list('hero_banners', 10);
         setTimeout(() => btnShareMap.innerHTML = orig, 2000);
       }
     });
-  }</script>
+  }
+</script>
 </body>
 </html>
 

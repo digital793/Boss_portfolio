@@ -136,28 +136,28 @@ if (!isset($activePage)) {
   .nav-brand-main {
     font-family: var(--font-display);
     color: #fff;
-    font-size: 0.9rem;
+    font-size: 1rem;
     font-weight: 400;
     line-height: 1.2;
   }
   .nav-brand-sub {
-    font-size: 0.48rem;
+    font-size: 0.65rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: rgba(255,255,255,0.48);
   }
 
   .nav-links {
-    display: flex; gap: 1.35rem; list-style: none;
+    display: flex; gap: clamp(1rem, 2vw, 1.5rem); list-style: none;
     align-items: center;
     justify-content: center;
     flex: 1;
-    margin: 0 2rem;
+    margin: 0 1.5rem;
   }
   .nav-links a {
     color: rgba(255,255,255,0.82);
     text-decoration: none;
-    font-size: 0.76rem;
+    font-size: 1rem;
     letter-spacing: 0;
     font-weight: 500;
     transition: color 0.2s, opacity 0.2s;
@@ -189,7 +189,7 @@ if (!isset($activePage)) {
     border: 1px solid rgba(255,255,255,0.1);
     border-radius: 10px;
     padding: 0.62rem 0.9rem;
-    font-size: 0.74rem;
+    font-size: 1rem;
     font-weight: 500;
     line-height: 1;
     cursor: pointer;
@@ -263,7 +263,7 @@ if (!isset($activePage)) {
     border: none;
     padding: 0.72rem 1.2rem;
     border-radius: 10px;
-    font-size: 0.76rem;
+    font-size: 1rem;
     font-weight: 600;
     letter-spacing: 0;
     cursor: pointer;
@@ -364,7 +364,7 @@ if (!isset($activePage)) {
     padding: 0.6rem 1.2rem !important;
     background: rgba(255,255,255,0.05) !important;
     border-radius: 10px !important;
-    font-size: 0.9rem !important;
+    font-size: 1rem !important;
   }
 
   .mobile-menu .nav-cta {

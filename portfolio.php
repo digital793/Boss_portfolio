@@ -19,7 +19,8 @@ require_once __DIR__ . '/includes/bootstrap.php';
     --navy-mid: #152236;
     --cream: #f5f0e8;
     --off-white: #faf8f4;
-    --gold: #c8963e;
+    --gold: #C9902B;
+    --gold-gradient: linear-gradient(to right, #C69214 0%, #E6C200 35%, #C78207 75%, #D0A208 100%);
     --gold-light: #e0b060;
     --gold-dark: #a07828;
     --text-dark: #1a1a2e;
@@ -60,7 +61,17 @@ require_once __DIR__ . '/includes/bootstrap.php';
   /* ══════════════════════════════
      SHARED UTILITIES
   ══════════════════════════════ */
-  .section-eyebrow { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 0.8rem; display: block; }
+  .section-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+    display: inline-block;
+  }
   .section-title   { font-family: var(--font-display); font-size: 2.2rem; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem; }
   .section-sub     { font-size: 0.85rem; color: var(--text-light); letter-spacing: 0.04em; }
   .section-header  { text-align: center; margin-bottom: 3rem; }

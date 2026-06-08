@@ -20,6 +20,7 @@ require_once __DIR__ . '/includes/bootstrap.php';
     --cream: #f5f0e8;
     --off-white: #faf8f4;
     --gold: #C9902B;
+    --gold-gradient: linear-gradient(to right, #C69214 0%, #E6C200 35%, #C78207 75%, #D0A208 100%);
     --gold-light: #e0b060;
     --gold-dark: #a07828;
     --text-dark: #1a1a2e;
@@ -98,8 +99,11 @@ require_once __DIR__ . '/includes/bootstrap.php';
     font-weight: 700;
     letter-spacing: .12em;
     text-transform: uppercase;
-    color: var(--gold);
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
     margin-bottom: 24px;
+    display: inline-block;
   }
   .hero-title {
     font-family: var(--font-display);
@@ -110,7 +114,9 @@ require_once __DIR__ . '/includes/bootstrap.php';
     margin-bottom: 24px;
   }
   .hero-title .gold {
-    color: var(--gold);
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
     display: block;
     margin-top: 4px;
   }
@@ -144,7 +150,9 @@ require_once __DIR__ . '/includes/bootstrap.php';
     font-family: var(--font-display);
     font-size: 2.2rem;
     font-weight: 700;
-    color: var(--gold);
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
     line-height: 1;
     margin-bottom: 12px;
   }
@@ -313,9 +321,23 @@ require_once __DIR__ . '/includes/bootstrap.php';
   }
   .record-inner { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; gap: 111px; }
   .record-text { flex: 1; max-width: 647px; }
-  .record-label { font-size: 12px; font-weight: 600; letter-spacing: 1.32141px; text-transform: uppercase; color: #C9902B; margin-bottom: 16px; }
+  .record-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.32141px;
+    text-transform: uppercase;
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 16px;
+    display: inline-block;
+  }
   .record-title { font-family: var(--font-display); font-size: 48px; font-weight: 700; color: #FFFFFF; line-height: 66px; letter-spacing: -0.542118px; margin-bottom: 16px; }
-  .record-title .gold { color: #C9902B; }
+  .record-title .gold {
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
   .record-desc { color: rgba(255, 255, 255, 0.7); font-size: 14px; line-height: 18px; max-width: 647px; margin-top: 16px; }
   .record-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; width: 357.4px; }
   .record-stat { 
@@ -330,7 +352,16 @@ require_once __DIR__ . '/includes/bootstrap.php';
     border-right: none;
     padding-right: 0;
   }
-  .record-num { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: #C9902B; line-height: 44px; text-align: center; }
+  .record-num {
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 700;
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 44px;
+    text-align: center;
+  }
   .record-slabel { font-size: 16px; font-weight: 600; color: #FFFFFF; line-height: 29px; text-align: center; margin-top: 0; }
 
   /* ── FOOTER ── */

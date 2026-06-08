@@ -23,6 +23,7 @@ $abVoices = cms_list('voices_trust', 24);
       --navy: #0d1b2a;
       --navy-light: #162233;
       --gold: #c9922b;
+      --gold-gradient: linear-gradient(to right, #C69214 0%, #E6C200 35%, #C78207 75%, #D0A208 100%);
       --gold-light: #e8ab45;
       --cream: #f7f4ef;
       --cream-dark: #ede9e1;
@@ -43,35 +44,87 @@ $abVoices = cms_list('voices_trust', 24);
 
     /* ── HERO / INTRO ── */
     .about-hero {
-      background: var(--cream);
-      padding: 142px 0 0;
-      border-bottom: 1px solid var(--border);
-    }
-    /* ── ABOUT HERO ── */
-    .about-hero {
       background: var(--white);
-      padding: 78px 0 0; /* Space for fixed nav */
-      overflow: hidden;
+      padding: 120px 0 0;
+      position: relative;
     }
     .about-hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 0 24px;
+    }
+    .about-header-content {
+      max-width: 800px;
+      margin: 0 auto 60px;
+    }
+    .about-eyebrow {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: inline-block;
+    }
+    .about-name {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 24px;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+    .about-bio {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--text-mid);
+      margin-bottom: 24px;
+      max-width: 760px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .about-visual-stats {
+      display: grid;
+      grid-template-columns: 1fr 450px 1fr;
+      align-items: center;
+      gap: 40px;
+      margin-top: 40px;
+      background-image: radial-gradient(#d1d1d1 1px, transparent 1px);
+      background-size: 32px 32px;
+      padding-bottom: 40px;
+    }
+    
+    .about-stats-left, .about-stats-right {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      width: 100%;
+      gap: 60px;
     }
-    .about-photo-col {
-      width: 100%;
-      background: radial-gradient(circle at center, #f5f5f5 0%, #ffffff 100%);
-      position: relative;
-      padding: 40px 0;
-      display: flex;
-      justify-content: center;
-      background-image: radial-gradient(#d1d1d1 1px, transparent 1px);
-      background-size: 24px 24px;
+    .about-stats-left { text-align: right; }
+    .about-stats-right { text-align: left; }
+
+    .about-stat .val {
+      font-family: var(--font-display);
+      font-size: 42px;
+      font-weight: 700;
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
+      line-height: 1;
     }
+    .about-stat .lbl {
+      font-size: 13px;
+      color: var(--text-dark);
+      font-weight: 500;
+    }
+
     .about-photo-wrap {
-      width: 85%;
-      max-width: 400px;
+      width: 100%;
       position: relative;
       z-index: 2;
     }
@@ -80,162 +133,311 @@ $abVoices = cms_list('voices_trust', 24);
       height: auto;
       display: block;
     }
-    .signature-wrap {
+    .signature-overlay {
       position: absolute;
-      bottom: 60px;
-      right: 15%;
-      width: 160px;
+      bottom: 20px;
+      right: -20px;
+      width: 200px;
       z-index: 3;
       pointer-events: none;
     }
-    .signature-svg { width: 100%; height: auto; }
 
-    .about-info-col {
-      width: 100%;
-      padding: 48px 24px;
-      background: var(--white);
-      text-align: left;
-    }
-    .about-eyebrow {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      color: var(--gold);
-      font-weight: 600;
-      margin-bottom: 16px;
-    }
-    .about-name {
-      font-family: var(--font-display);
-      font-size: 32px;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 24px;
-      line-height: 1.2;
-    }
-    .about-bio {
-      font-size: 15px;
-      line-height: 1.7;
-      color: var(--text-mid);
-      margin-bottom: 20px;
-    }
-    .about-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 40px;
-      padding-top: 32px;
-      border-top: 1px solid var(--border);
-    }
-    .about-stat { text-align: center; }
-    .about-stat .val {
-      font-family: var(--font-display);
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--gold);
-      margin-bottom: 4px;
-    }
-    .about-stat .lbl {
-      font-size: 11px;
-      color: var(--text-light);
-      text-transform: capitalize;
-    }
-
-    @media (min-width: 961px) {
-      .about-hero-inner {
-        flex-direction: row;
-        max-width: 1120px;
-        margin: 0 auto;
-        padding: 80px 0;
-        gap: 80px;
-        align-items: center;
+    @media (max-width: 960px) {
+      .about-hero { padding: 100px 0 0; }
+      .about-visual-stats {
+        grid-template-columns: 1fr;
+        gap: 0;
+        background-size: 24px 24px;
       }
       .about-photo-col {
-        width: 45%;
-        background: none;
-        padding: 0;
+        order: -1;
+        width: 100%;
+        max-width: 320px;
+        margin: 0 auto 40px;
       }
-      .about-info-col {
-        width: 55%;
-        padding: 0;
+      .about-stats-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+        padding: 40px 24px;
+        background: var(--white);
+        border-top: 1px solid var(--border);
       }
-      .about-photo-wrap { width: 100%; max-width: 420px; }
-      .signature-wrap { bottom: 20px; right: 0; }
+      .about-stats-left, .about-stats-right {
+        text-align: center;
+        gap: 32px;
+      }
+      .signature-overlay {
+        width: 140px;
+        bottom: 10px;
+        right: 0;
+      }
+      .about-name { font-size: 32px; }
     }
 
     /* ── OATH SECTION ── */
     .oath-section {
       background: var(--white);
-      padding: 72px 48px;
+      padding: 100px 5% 120px;
       text-align: center;
+      overflow: hidden;
     }
-    .oath-eyebrow { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 6px; }
-    .oath-label { font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--navy); margin-bottom: 28px; }
-    .oath-quote {
-      font-family: var(--font-display); font-style: italic;
-      font-size: clamp(22px, 3vw, 32px); font-weight: 600;
-      color: var(--gold); line-height: 1.35;
-      max-width: 680px; margin: 0 auto 16px;
+    .oath-inner {
+      max-width: 1000px;
+      margin: 0 auto;
     }
-    .oath-attr { font-size: 14px; color: var(--text-mid); margin-bottom: 6px; }
-    .oath-sub { font-size: 13px; color: var(--text-light); }
-    .oath-divider { width: 40px; height: 3px; background: var(--gold); border-radius: 2px; margin: 24px auto; }
+    .oath-eyebrow { 
+      font-size: 11px; 
+      letter-spacing: 0.15em; 
+      text-transform: uppercase; 
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700; 
+      margin-bottom: 12px; 
+      display: inline-block;
+    }
+    .oath-label { 
+      font-family: var(--font-display); 
+      font-size: 32px; 
+      font-weight: 700; 
+      color: #000; 
+      margin-bottom: 48px;
+      text-transform: uppercase;
+    }
+    .oath-container {
+      margin-bottom: 60px;
+    }
+    .oath-text {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 4vw, 44px);
+      font-weight: 700;
+      line-height: 1.2;
+      color: #e0e0e0; /* Default dimmed color */
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto;
+      text-transform: uppercase;
+    }
+    .oath-text span {
+      display: inline;
+      transition: color 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+      color: rgba(13, 27, 42, 0.15); /* Very light navy/grey for dimmed state */
+    }
+    .oath-text span.active {
+      color: #0d1b2a; /* Full Navy Blue */
+    }
+    .oath-footer {
+      margin-top: 40px;
+    }
+    .oath-attr { 
+      font-family: var(--font-body);
+      font-size: 16px; 
+      font-weight: 700;
+      color: #000; 
+      margin-bottom: 4px; 
+    }
+    .oath-sub { 
+      font-size: 13px; 
+      color: #666; 
+      font-weight: 500;
+    }
+    .oath-divider { display: none; }
 
-    /* ── TIMELINE ── */
+    /* ── JOURNEY / TIMELINE ── */
     .timeline-section {
-      background: var(--cream);
-      padding: 72px 0;
-    }
-    .timeline-inner { max-width: 1120px; margin: 0 auto; padding: 0 48px; }
-    .section-eyebrow { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 10px; }
-    .section-title { font-family: var(--font-display); font-size: clamp(24px, 3vw, 34px); font-weight: 700; color: var(--navy); margin-bottom: 48px; }
-
-    .timeline { display: grid; grid-template-columns: 1fr 40px 1fr; gap: 0; position: relative; }
-    .timeline-line { grid-column: 2; display: flex; flex-direction: column; align-items: center; }
-    .timeline-line::before { content: ''; display: block; width: 2px; flex: 1; background: linear-gradient(to bottom, transparent, var(--border) 10%, var(--border) 90%, transparent); }
-    .timeline-left { display: flex; flex-direction: column; gap: 0; }
-    .timeline-right { display: flex; flex-direction: column; gap: 0; }
-
-    .tl-item {
-      padding: 0 32px 48px;
+      background: var(--white);
+      height: 400vh; /* Extra scroll space for sequential years */
       position: relative;
     }
-    .tl-item.right { padding-left: 32px; padding-right: 0; }
-    .tl-year { font-size: 12px; font-weight: 600; color: var(--gold); letter-spacing: 0.1em; margin-bottom: 6px; }
-    .tl-title { font-family: var(--font-display); font-size: 17px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
-    .tl-desc { font-size: 13.5px; color: var(--text-mid); line-height: 1.7; }
-    .tl-dot {
-      width: 12px; height: 12px; border-radius: 50%;
-      background: var(--gold); border: 3px solid var(--cream);
-      box-shadow: 0 0 0 2px var(--gold);
-      flex-shrink: 0; margin-top: 4px;
+    .timeline-sticky-wrap {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
     }
-    .timeline-center-col { display: flex; flex-direction: column; align-items: center; }
-    .tl-node { display: flex; align-items: flex-start; padding-top: 4px; }
-
-    .timeline-wrapper { position: relative; }
-    .timeline-line {
-      position: absolute; left: 50%; top: 0; bottom: 0; width: 2px;
-      background: linear-gradient(to bottom, transparent, var(--border) 8%, var(--border) 92%, transparent);
-      transform: translateX(-50%); z-index: 0;
+    .timeline-inner {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 5;
+    }
+    .timeline-header {
+      margin-bottom: 40px;
+    }
+    .timeline-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 4vw, 32px);
+      font-weight: 700;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 1px;
     }
 
-    .timeline-row { display: grid; grid-template-columns: 1fr 40px 1fr; gap: 0; }
-    .tl-col { min-width: 0; }
-    .tl-left { padding: 0 32px 48px; text-align: right; }
-    .tl-right { padding: 0 0 48px 32px; text-align: left; }
-    .tl-center { display: flex; flex-direction: column; align-items: center; padding-top: 4px; }
-    .tl-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--gold); border: 3px solid var(--cream); box-shadow: 0 0 0 2px var(--gold); flex-shrink: 0; }
-    .tl-year { font-size: 12px; font-weight: 600; color: var(--gold); letter-spacing: 0.1em; margin-bottom: 4px; }
-    .tl-title { font-family: var(--font-display); font-size: 16px; font-weight: 600; color: var(--navy); margin-bottom: 5px; }
-    .tl-desc { font-size: 13.5px; color: var(--text-mid); line-height: 1.65; }
+    /* Horizontal Timeline Nav */
+    .timeline-nav-wrap {
+      position: relative;
+      margin-bottom: 60px;
+      padding: 0 40px;
+      width: 100%;
+    }
+    .timeline-nav-line {
+      position: absolute;
+      top: 50%;
+      left: 40px;
+      right: 40px;
+      height: 2px;
+      background: #e0e0e0;
+      transform: translateY(-50%);
+      z-index: 1;
+    }
+    .timeline-nav-items {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+    .timeline-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: var(--white); /* Cover the line */
+      padding: 0 5px;
+    }
+    .timeline-nav-dot {
+      width: 12px;
+      height: 12px;
+      background: #ccc;
+      border-radius: 50%;
+      margin-bottom: 12px;
+      transition: all 0.3s ease;
+    }
+    .timeline-nav-year {
+      font-size: 13px;
+      font-weight: 600;
+      color: #999;
+      transition: all 0.3s ease;
+    }
+    .timeline-nav-item.active .timeline-nav-dot {
+      background: #ffcc00;
+      box-shadow: 0 0 0 4px rgba(255, 204, 0, 0.2);
+      transform: scale(1.2);
+    }
+    .timeline-nav-item.active .timeline-nav-year {
+      color: var(--navy);
+      font-weight: 700;
+    }
 
-    @media (max-width: 960px) {
-      .timeline-line { left: 20px; transform: none; }
-      .timeline-section { padding: 48px 24px; }
-      .timeline-row { grid-template-columns: 40px 1fr; }
-      .tl-left { display: none; }
-      .tl-right { padding: 0 0 40px 12px; }
-      .tl-center { align-items: flex-start; padding-left: 14px; }
+    /* Mobile Timeline Nav */
+    .timeline-mobile-nav {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+    .tm-nav-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+    }
+    .tm-current-year {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    /* Content Display */
+    .timeline-content-display {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      text-align: left;
+      min-height: 450px;
+    }
+    .tc-visual {
+      background: #f5f5f5;
+      aspect-ratio: 1/1;
+      border-radius: 8px;
+      overflow: hidden;
+      background-image: radial-gradient(#d1d1d1 1px, transparent 1px);
+      background-size: 24px 24px;
+      max-width: 450px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .tc-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.4s ease;
+    }
+    .tc-info {
+      padding: 0;
+      position: relative;
+    }
+    .tc-title {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 36px);
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+    .tc-desc {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--text-mid);
+      margin-bottom: 30px;
+      max-width: 500px;
+    }
+    .tc-year-outline {
+      font-family: var(--font-display);
+      font-size: clamp(60px, 8vw, 100px);
+      font-weight: 700;
+      color: transparent;
+      -webkit-text-stroke: 1px #ddd;
+      line-height: 1;
+      opacity: 0.5;
+    }
+
+    @media (max-width: 850px) {
+      .timeline-section { height: 500vh; } /* More scroll for mobile to read text */
+      .timeline-nav-wrap { display: none; }
+      .timeline-mobile-nav { display: flex; }
+      .timeline-content-display {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        text-align: left;
+        min-height: auto;
+        padding-bottom: 40px;
+      }
+      .tc-visual { order: -1; max-width: 320px; aspect-ratio: 4/3; }
+      .tc-year-outline { font-size: 60px; margin-top: -20px; }
+      .tc-title { font-size: 24px; margin-bottom: 12px; }
+      .tc-desc { font-size: 14px; margin-bottom: 20px; }
     }
 
     /* ── EDUCATION ── */
@@ -250,7 +452,17 @@ $abVoices = cms_list('voices_trust', 24);
     .edu-item { padding: 28px 32px; text-align: left; border-right: 1px solid var(--border); }
     .edu-item:last-child { border-right: none; }
     .edu-num { font-size: 11px; color: var(--text-light); font-weight: 600; letter-spacing: 0.1em; margin-bottom: 8px; }
-    .edu-cat { font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold); font-weight: 600; margin-bottom: 6px; }
+    .edu-cat { 
+      font-size: 10px; 
+      text-transform: uppercase; 
+      letter-spacing: 0.14em; 
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700; 
+      margin-bottom: 6px; 
+      display: inline-block;
+    }
     .edu-degree { font-family: var(--font-display); font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
     .edu-inst { font-size: 13px; color: var(--text-mid); }
 
@@ -279,16 +491,28 @@ $abVoices = cms_list('voices_trust', 24);
       background-repeat: no-repeat; background-position: right 14px center;
     }
     .track-tab { background: none; border: 1.5px solid var(--border); border-radius: 20px; padding: 8px 22px; font-size: 13px; font-family: var(--font-body); font-weight: 500; color: var(--text-mid); cursor: pointer; transition: all var(--transition); }
-    .track-tab.active { background: var(--gold); border-color: var(--gold); color: var(--white); font-weight: 600; }
+    .track-tab.active { background: var(--gold-gradient); border: none; color: var(--white); font-weight: 600; }
     .track-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--white); margin-bottom: 28px; }
     .track-stat { padding: 32px 24px; text-align: center; border-right: 1px solid var(--border); }
     .track-stat:last-child { border-right: none; }
-    .track-stat .val { font-family: var(--font-display); font-size: 40px; font-weight: 700; color: var(--navy); line-height: 1; margin-bottom: 6px; }
+    .track-stat .val { 
+      font-family: var(--font-display); 
+      font-size: 40px; 
+      font-weight: 700; 
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1; 
+      margin-bottom: 6px; 
+    }
     .track-stat .lbl { font-size: 13px; color: var(--text-dark); font-weight: 500; margin-bottom: 3px; }
     .track-stat .sub { font-size: 11px; color: var(--text-light); }
     .track-cta { text-align: center; }
-    .btn-metrics { background: var(--gold); color: var(--white); border: none; border-radius: 4px; padding: 12px 28px; font-size: 13.5px; font-weight: 600; font-family: var(--font-body); cursor: pointer; letter-spacing: 0.04em; transition: background var(--transition); }
-    .btn-metrics:hover { background: var(--gold-light); }
+    .btn-metrics { 
+      background: var(--gold-gradient); 
+      color: var(--white); border: none; border-radius: 4px; padding: 12px 28px; font-size: 13.5px; font-weight: 600; font-family: var(--font-body); cursor: pointer; letter-spacing: 0.04em; transition: opacity var(--transition); 
+    }
+    .btn-metrics:hover { opacity: 0.9; }
 
     /* ── IN THE NEWS ── */
     .news-section {
@@ -342,7 +566,9 @@ $abVoices = cms_list('voices_trust', 24);
     }
     .news-link {
       font-size: 0.85rem;
-      color: var(--gold);
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
       text-decoration: none;
       font-weight: 700;
       display: inline-flex;
@@ -369,7 +595,7 @@ $abVoices = cms_list('voices_trust', 24);
     .news-cta .btn-metrics {
       display: inline-block;
       padding: 0.85rem 2rem;
-      background: var(--gold);
+      background: var(--gold-gradient);
       color: #fff;
       text-decoration: none;
       font-size: 0.9rem;
@@ -381,7 +607,7 @@ $abVoices = cms_list('voices_trust', 24);
       box-shadow: 0 4px 12px rgba(201,144,43,0.25);
     }
     .news-cta .btn-metrics:hover {
-      background: var(--gold-dark);
+      opacity: 0.9;
       transform: translateY(-2px);
       box-shadow: 0 6px 20px rgba(201,144,43,0.4);
     }
@@ -401,7 +627,16 @@ $abVoices = cms_list('voices_trust', 24);
     }
     .ack-issuer { font-size: 12px; color: var(--text-mid); font-weight: 500; margin-bottom: 6px; }
     .ack-award { font-family: var(--font-display); font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
-    .ack-year { font-size: 11px; color: var(--gold); font-weight: 600; margin-bottom: 10px; letter-spacing: 0.08em; }
+    .ack-year { 
+      font-size: 11px; 
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700; 
+      margin-bottom: 10px; 
+      letter-spacing: 0.08em; 
+      display: inline-block;
+    }
     .ack-img { width: 100%; aspect-ratio: 4/3; background: repeating-conic-gradient(#e0dbd0 0% 25%, #d0cab8 0% 50%) 0 0/20px 20px; }
     .ack-desc { font-size: 12.5px; color: var(--text-mid); padding: 12px 0 0; line-height: 1.6; }
     .ack-cta { text-align: center; margin-top: 28px; }
@@ -427,7 +662,12 @@ $abVoices = cms_list('voices_trust', 24);
     .sports-section { background: var(--navy); padding: 72px 48px; }
     .sports-inner { max-width: 1120px; margin: 0 auto; }
     .sports-header { text-align: center; margin-bottom: 36px; }
-    .sports-header .section-eyebrow { color: rgba(201,146,43,0.9); }
+    .sports-header .section-eyebrow { 
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700;
+    }
     .sports-header h2 { font-family: var(--font-display); font-size: clamp(24px, 3vw, 32px); font-weight: 700; color: var(--white); margin-bottom: 8px; }
     .sports-header p { font-size: 14px; color: rgba(255,255,255,0.6); max-width: 480px; margin: 0 auto; }
     .sports-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 28px; }
@@ -438,14 +678,26 @@ $abVoices = cms_list('voices_trust', 24);
       cursor: pointer;
     }
     .sports-card-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(13,27,42,0.95) 0%, transparent 55%); }
-    .sports-card-badge { position: absolute; top: 12px; left: 12px; background: rgba(201,146,43,0.9); color: var(--white); font-size: 10px; font-weight: 600; letter-spacing: 0.1em; padding: 3px 10px; border-radius: 12px; }
+    .sports-card-badge { 
+      position: absolute; top: 12px; left: 12px; 
+      background: var(--gold-gradient); 
+      color: var(--white); font-size: 10px; font-weight: 600; letter-spacing: 0.1em; padding: 3px 10px; border-radius: 12px; 
+    }
     .sports-card-content { position: absolute; bottom: 0; left: 0; right: 0; padding: 16px; }
     .sports-card-name { font-family: var(--font-display); font-size: 16px; font-weight: 600; color: var(--white); margin-bottom: 4px; }
     .sports-card-desc { font-size: 12px; color: rgba(255,255,255,0.65); line-height: 1.5; }
     .sports-mini-stats { display: flex; gap: 0; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; overflow: hidden; margin-bottom: 36px; }
     .sports-mini-stat { flex: 1; text-align: center; padding: 18px 12px; border-right: 1px solid rgba(255,255,255,0.1); }
     .sports-mini-stat:last-child { border-right: none; }
-    .sports-mini-stat .val { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--gold); margin-bottom: 2px; }
+    .sports-mini-stat .val { 
+      font-family: var(--font-display); 
+      font-size: 22px; 
+      font-weight: 700; 
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 2px; 
+    }
     .sports-mini-stat .lbl { font-size: 11px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.08em; }
     .facilities-header { text-align: center; margin-bottom: 24px; }
     .facilities-header h3 { font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--white); margin-bottom: 4px; }
@@ -485,10 +737,24 @@ $abVoices = cms_list('voices_trust', 24);
     .legacy-years { font-family: var(--font-display); font-size: 16px; font-weight: 600; color: var(--white); }
     .legacy-meta { display: flex; justify-content: space-between; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.15); }
     .legacy-meta-item .label { font-size: 11px; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 2px; }
-    .legacy-meta-item .val { font-size: 13px; color: var(--gold); font-weight: 600; }
+    .legacy-meta-item .val { 
+      font-size: 13px; 
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700; 
+      display: inline-block;
+    }
     .legacy-quote-wrap { margin-top: 28px; padding: 24px; background: var(--navy); border-radius: 6px; }
     .legacy-quote { font-family: var(--font-display); font-size: 16px; font-style: italic; color: var(--white); line-height: 1.55; margin-bottom: 10px; }
-    .legacy-quote-attr { font-size: 12px; color: var(--gold); font-weight: 600; }
+    .legacy-quote-attr { 
+      font-size: 12px; 
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700; 
+      display: inline-block;
+    }
 
     /* ── VOICES / TESTIMONIALS ── */
     .voices-section {
@@ -525,7 +791,7 @@ $abVoices = cms_list('voices_trust', 24);
       transition: all 0.3s ease;
     }
     .voice-card:hover .voice-video {
-      border-color: var(--gold);
+      border-color: #C9902B;
       transform: translateY(-5px);
       box-shadow: 0 10px 25px rgba(201,144,43,0.1);
     }
@@ -538,10 +804,18 @@ $abVoices = cms_list('voices_trust', 24);
       transition: all 0.2s;
       z-index: 2;
     }
-    .voice-card:hover .voice-play { background: var(--gold); transform: scale(1.1); }
+    .voice-card:hover .voice-play { background: var(--gold-gradient); border: none; transform: scale(1.1); }
     .voice-play svg { width: 18px; height: 18px; fill: var(--white); margin-left: 3px; }
     .voice-name { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--navy); margin: 0 0 4px; }
-    .voice-location { font-size: 0.85rem; color: var(--gold); font-weight: 600; margin-bottom: 12px; }
+    .voice-location { 
+      font-size: 0.85rem; 
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700; 
+      margin-bottom: 12px; 
+      display: inline-block;
+    }
     .voice-quote { font-size: 0.9rem; color: var(--text-mid); line-height: 1.6; font-style: italic; }
 
     /* ── CTA FINAL ── */
@@ -560,8 +834,11 @@ $abVoices = cms_list('voices_trust', 24);
     .cta-final h2 { font-family: var(--font-display); font-size: clamp(32px, 5vw, 52px); font-weight: 700; color: var(--navy); line-height: 1.15; margin-bottom: 16px; }
     .cta-final p { font-size: 14.5px; color: var(--text-mid); margin-bottom: 28px; }
     .cta-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-    .btn-primary { background: var(--gold); color: var(--white); border: none; border-radius: 4px; padding: 13px 28px; font-size: 14px; font-weight: 600; font-family: var(--font-body); cursor: pointer; transition: background var(--transition); }
-    .btn-primary:hover { background: var(--gold-light); }
+    .btn-primary { 
+      background: var(--gold-gradient); 
+      color: var(--white); border: none; border-radius: 4px; padding: 13px 28px; font-size: 14px; font-weight: 600; font-family: var(--font-body); cursor: pointer; transition: background var(--transition); 
+    }
+    .btn-primary:hover { opacity: 0.9; }
     .btn-secondary { background: none; color: var(--navy); border: 1.5px solid var(--border); border-radius: 4px; padding: 13px 28px; font-size: 14px; font-weight: 600; font-family: var(--font-body); cursor: pointer; transition: border-color var(--transition), color var(--transition); }
     .btn-secondary:hover { border-color: var(--navy); }
 
@@ -624,51 +901,101 @@ $abVoices = cms_list('voices_trust', 24);
 <!-- ABOUT HERO -->
 <section class="about-hero" id="about-page-top">
   <div class="about-hero-inner">
-    <div class="about-photo-col fade-up">
-      <div class="about-photo-wrap">
-        <img src="<?= asset_public_url('Boss Website Assets/About us/Boss Portrait main page.png') ?>" alt="Thiru Dayanidhi Maran" style="width:100%; height:auto; display:block;">
-      </div>
-      <div class="signature-wrap">
-        <svg class="signature-svg" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
-          <path d="M10,40 C20,10 30,50 50,30 C70,10 80,45 100,35 C120,25 130,50 150,38 C165,28 175,42 190,36" stroke="#c9302c" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M15,50 C35,48 60,52 85,49 C110,46 135,51 165,48" stroke="#c9302c" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.6"/>
-        </svg>
-      </div>
-    </div>
-
-    <div class="about-info-col fade-up delay-1">
+    <div class="about-header-content fade-up">
       <p class="about-eyebrow">About</p>
       <h1 class="about-name">Thiru Dayanidhi Maran</h1>
       <p class="about-bio">Dayanidhi Maran is one of India's most dynamic parliamentarians, having served as a two-time Union Minister and a five-time Member of Parliament from Central Chennai. His career spans over two decades of transformative public service.</p>
       <p class="about-bio">As the Union Minister of Communications and IT, he catalysed India's telecom revolution, bringing affordable mobile connectivity to millions. As Textiles Minister, he revitalised India's textile heritage while modernising the industry.</p>
-      <div class="about-stats">
-        <div class="about-stat"><div class="val">5×</div><div class="lbl">Elected MP</div></div>
-        <div class="about-stat"><div class="val">2×</div><div class="lbl">Union Minister</div></div>
-        <div class="about-stat"><div class="val">20+</div><div class="lbl">Years of Service</div></div>
+    </div>
+
+    <div class="about-visual-stats fade-up delay-1">
+      <div class="about-stats-left">
+        <div class="about-stat">
+          <div class="val">4×</div>
+          <div class="lbl">Elected MP</div>
+        </div>
+        <div class="about-stat">
+          <div class="val">20+</div>
+          <div class="lbl">Years of Service</div>
+        </div>
+      </div>
+
+      <div class="about-photo-col">
+        <div class="about-photo-wrap">
+          <img src="<?= asset_public_url('Boss Website Assets/About us/Boss Portrait main page.png') ?>" alt="Thiru Dayanidhi Maran">
+          <div class="signature-overlay">
+            <img src="<?= asset_public_url('Boss Website Assets/About us/Boss Signature.png') ?>" alt="Signature" style="width:100%; height:auto;">
+          </div>
+        </div>
+      </div>
+
+      <div class="about-stats-right">
+        <div class="about-stat">
+          <div class="val">2×</div>
+          <div class="lbl">Union Minister</div>
+        </div>
+        <div class="about-stat">
+          <div class="val">15 L</div>
+          <div class="lbl">Citizens Served</div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- OATH -->
-<section class="oath-section fade-up">
-  <p class="oath-eyebrow">For the Nation</p>
-  <p class="oath-label">Oath</p>
-  <div class="oath-divider"></div>
-  <p class="oath-quote">"Full oath taken in Tamil font"</p>
-  <p class="oath-attr">– Thiru Dayanidhi Maran</p>
-  <p class="oath-sub">Member of Parliament (18th Lok Sabha)</p>
+<section class="oath-section" id="oath-section">
+  <div class="oath-inner">
+    <p class="oath-eyebrow">For the Nation</p>
+    <h2 class="oath-label">Oath</h2>
+    
+    <div class="oath-container">
+      <p class="oath-text" id="oath-text">
+        “I, Dayanidhi Maran, do swear in the name of God that I will bear true faith and allegiance to the Constitution of India as by law established, that I will uphold the sovereignty and integrity of India, that I will faithfully and conscientiously discharge my duties as a Minister for the Union and that I will do right to all manner of people in accordance with the Constitution and the law, without fear or favour, affection or ill-will.”
+      </p>
+    </div>
+
+    <div class="oath-footer">
+      <p class="oath-attr">- Thiru Dayanidhi Maran</p>
+      <p class="oath-sub">Member of Parliament (18th Lok Sabha)</p>
+    </div>
+  </div>
 </section>
 
-<!-- TIMELINE -->
-<section class="timeline-section">
-  <div class="timeline-inner">
-    <p class="section-eyebrow">A Life of Public Service</p>
-    <h2 class="section-title" style="margin-bottom:48px">A Life of Public Service</h2>
+<!-- JOURNEY / TIMELINE -->
+<section class="timeline-section" id="journey">
+  <div class="timeline-sticky-wrap">
+    <div class="timeline-inner">
+      <div class="timeline-header fade-up">
+        <h2>A Life of Public Service</h2>
+      </div>
 
-    <div class="timeline-wrapper">
-      <div class="timeline-line"></div>
-      <div id="timelineContainer" style="position:relative;z-index:1"></div>
+      <!-- Desktop Nav -->
+      <div class="timeline-nav-wrap fade-up delay-1">
+        <div class="timeline-nav-line"></div>
+        <div class="timeline-nav-items" id="timelineNav">
+          <!-- Generated by JS -->
+        </div>
+      </div>
+
+      <!-- Mobile Nav -->
+      <div class="timeline-mobile-nav fade-up delay-1">
+        <button class="tm-nav-btn" onclick="navTimeline(-1)">‹</button>
+        <span class="tm-current-year" id="mobileYearDisplay">1980</span>
+        <button class="tm-nav-btn" onclick="navTimeline(1)">›</button>
+      </div>
+
+      <!-- Content Display -->
+      <div class="timeline-content-display fade-up delay-2">
+        <div class="tc-visual" id="tcVisual">
+          <!-- Img generated by JS -->
+        </div>
+        <div class="tc-info">
+          <h3 class="tc-title" id="tcTitle">Entry to Politics</h3>
+          <p class="tc-desc" id="tcDesc">Dayanidhi Maran's political journey began in the late 1990s through active involvement with the Dravida Munnetra Kazhagam (DMK), one of Tamil Nadu's major political parties founded by his grandfather, M. Karunanidhi.</p>
+          <div class="tc-year-outline" id="tcYearOutline">1980</div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -986,115 +1313,107 @@ $abVoices = cms_list('voices_trust', 24);
 <script>
   // ── TIMELINE DATA ──
   const timelineEvents = [
-    { year: '1966', title: 'Born in Chennai', desc: 'Born into a family deeply rooted in public service and political activism in Tamil Nadu.', side: 'right' },
-    { year: '1999', title: 'Elected to Lok Sabha', desc: 'First elected as Member of Parliament from Central Chennai, beginning a journey of dedicated public service.', side: 'left' },
-    { year: '2004', title: 'Union Minister of IT', desc: 'Appointed as Union Minister of Communications and Information Technology, spearheading India\'s digital revolution.', side: 'right' },
-    { year: '2007', title: 'Telecom Revolution', desc: 'Under his leadership, India witnessed unprecedented growth in telecom sector with mobile connections reaching 200 million.', side: 'left' },
-    { year: '2009', title: 'Minister of Textiles', desc: 'Took charge as Union Minister of Textiles, revitalizing the handloom and textile industry across India.', side: 'right' },
-    { year: '2014', title: 'Re-elected to 16th Lok Sabha', desc: 'Won from Central Chennai with a commanding majority, continuing his commitment to constituency development.', side: 'left' },
-    { year: '2019', title: '17th Lok Sabha', desc: 'Re-elected once again, focusing on infrastructure development and digital transformation of Central Chennai.', side: 'right' },
-    { year: '2024', title: '18th Lok Sabha', desc: 'Returned to Parliament with an even stronger mandate, launching the most ambitious development plan for the constituency.', side: 'left' },
+    { year: '1980', title: 'Entry to Politics', desc: 'Dayanidhi Maran\'s political journey began in the late 1990s through active involvement with the Dravida Munnetra Kazhagam (DMK), one of Tamil Nadu\'s major political parties founded by his grandfather, M. Karunanidhi.', img: '<?= asset_public_url("Boss Website Assets/About us/Boss Portrait main page.png") ?>' },
+    { year: '1998', title: 'Political Foundation', desc: 'Working closely within the party organization, supporting youth outreach and media initiatives during a crucial period for the DMK.', img: '<?= asset_public_url("Boss Website Assets/About us/Boss Portrait main page.png") ?>' },
+    { year: '2004', title: 'Elected to 14th Lok Sabha', desc: 'Made a successful electoral debut from Central Chennai and was appointed as Union Minister for Communications and Information Technology.', img: '<?= asset_public_url("Boss Website Assets/About us/Boss Portrait main page.png") ?>' },
+    { year: '2007', title: 'Telecom Revolution', desc: 'Spearheaded the telecom revolution in India, making mobile telephony affordable for the common man and driving digital growth.', img: '<?= asset_public_url("Boss Website Assets/About us/Boss Portrait main page.png") ?>' },
+    { year: '2009', title: 'Union Minister of Textiles', desc: 'Served as Union Minister of Textiles, focusing on modernizing the industry and supporting traditional weavers.', img: '<?= asset_public_url("Boss Website Assets/About us/Boss Portrait main page.png") ?>' },
+    { year: '2014', title: 'Championing Chennai', desc: 'Continued dedicated service to the people of Central Chennai, advocating for infrastructure and urban development.', img: '<?= asset_public_url("Boss Website Assets/About us/Boss Portrait main page.png") ?>' },
+    { year: '2019', title: 'Re-elected with Mandate', desc: 'Won with a significant margin, reflecting the deep trust and connection with the people of his constituency.', img: '<?= asset_public_url("Boss Website Assets/About us/Boss Portrait main page.png") ?>' },
+    { year: '2024', title: '18th Lok Sabha', desc: 'Successfully re-elected to continue the mission of transformative development and public service for Central Chennai.', img: '<?= asset_public_url("Boss Website Assets/About us/Boss Portrait main page.png") ?>' },
   ];
 
-  function buildTimeline() {
-    const container = document.getElementById('timelineContainer');
-    if (!container) return;
-    container.innerHTML = '';
+  let currentTimelineIdx = 0;
+
+  function initTimeline() {
+    const nav = document.getElementById('timelineNav');
+    if (!nav) return;
+    nav.innerHTML = '';
     
     timelineEvents.forEach((ev, i) => {
-      const row = document.createElement('div');
-      row.className = 'timeline-row';
-      
-      const isMobile = window.innerWidth <= 960;
-      
-      const left = document.createElement('div');
-      left.className = 'tl-col tl-left';
-      
-      const center = document.createElement('div');
-      center.className = 'tl-col tl-center';
-      center.innerHTML = `<div class="tl-dot"></div>`;
-      
-      const right = document.createElement('div');
-      right.className = 'tl-col tl-right';
-
-      const itemHTML = `
-        <div class="tl-content">
-          <p class="tl-year">${ev.year}</p>
-          <p class="tl-title">${ev.title}</p>
-          <p class="tl-desc">${ev.desc}</p>
-        </div>`;
-
-      if (ev.side === 'left' && !isMobile) {
-        left.innerHTML = itemHTML;
-      } else {
-        right.innerHTML = itemHTML;
-      }
-
-      row.appendChild(left);
-      row.appendChild(center);
-      row.appendChild(right);
-      container.appendChild(row);
+      const item = document.createElement('div');
+      item.className = `timeline-nav-item ${i === 0 ? 'active' : ''}`;
+      item.onclick = () => selectTimeline(i);
+      item.innerHTML = `
+        <div class="timeline-nav-dot"></div>
+        <div class="timeline-nav-year">${ev.year}</div>
+      `;
+      nav.appendChild(item);
     });
+    
+    selectTimeline(0);
   }
-  
-  // ── CAROUSEL HELPER ──
-  function initCarousel(carouselId, prevId, nextId) {
-    const carousel = document.getElementById(carouselId);
-    if (!carousel) return;
+
+  function selectTimeline(idx) {
+    currentTimelineIdx = idx;
+    const ev = timelineEvents[idx];
     
-    let idx = 0;
+    // Update Desktop Nav
+    document.querySelectorAll('.timeline-nav-item').forEach((el, i) => {
+      el.classList.toggle('active', i === idx);
+    });
+
+    // Update Mobile Nav
+    const mobileYear = document.getElementById('mobileYearDisplay');
+    if (mobileYear) mobileYear.textContent = ev.year;
+
+    // Update Content
+    const visual = document.getElementById('tcVisual');
+    const title = document.getElementById('tcTitle');
+    const desc = document.getElementById('tcDesc');
+    const yearOutline = document.getElementById('tcYearOutline');
+
+    if (visual) visual.innerHTML = `<img src="${ev.img}" alt="${ev.title}" class="fade-in">`;
+    if (title) title.textContent = ev.title;
+    if (desc) desc.textContent = ev.desc;
+    if (yearOutline) yearOutline.textContent = ev.year;
+  }
+
+  // ── SCROLL TRIGGERED TIMELINE ──
+  function handleTimelineScroll() {
+    const section = document.getElementById('journey');
+    if (!section) return;
     
-    function update() {
-      const cards = carousel.children;
-      if (!cards || cards.length === 0) return;
-      
-      const containerW = carousel.parentElement.offsetWidth;
-      const cardW = cards[0].offsetWidth;
-      const gap = parseFloat(window.getComputedStyle(carousel).gap) || 0;
-      
-      // Calculate visible count based on actual layout
-      const visibleCount = Math.floor((containerW + gap) / (cardW + gap)) || 1;
-      const total = cards.length;
-      const maxIdx = Math.max(0, total - visibleCount);
-      
-      idx = Math.max(0, Math.min(idx, maxIdx));
-      
-      const moveX = idx * (cardW + gap);
-      carousel.style.transform = `translateX(-${moveX}px)`;
+    const rect = section.getBoundingClientRect();
+    const sectionHeight = section.offsetHeight;
+    const viewportHeight = window.innerHeight;
+    
+    // Calculate progress (0 to 1) based on how much of the section's scroll height has passed the viewport
+    // rect.top is the distance from top of viewport to top of section
+    // When rect.top is 0, section is at top of viewport.
+    // When rect.top is -(sectionHeight - viewportHeight), section is at bottom.
+    const scrollRange = sectionHeight - viewportHeight;
+    let progress = -rect.top / scrollRange;
+    progress = Math.max(0, Math.min(0.99, progress));
+    
+    const idx = Math.floor(progress * timelineEvents.length);
+    if (idx !== currentTimelineIdx) {
+      selectTimeline(idx);
     }
-    
-    document.getElementById(prevId)?.addEventListener('click', (e) => { 
-      e.preventDefault();
-      if (idx > 0) {
-        idx--; 
-        update(); 
-      }
-    });
-    
-    document.getElementById(nextId)?.addEventListener('click', (e) => { 
-      e.preventDefault();
-      idx++; 
-      update(); 
-    });
-    
-    window.addEventListener('resize', update);
-    // Initial call after a short delay
-    setTimeout(update, 300);
   }
 
-  // Add CSS for these classes in the head style block
+  function navTimeline(dir) {
+    let next = currentTimelineIdx + dir;
+    if (next < 0) next = timelineEvents.length - 1;
+    if (next >= timelineEvents.length) next = 0;
+    selectTimeline(next);
+  }
+
   window.addEventListener('DOMContentLoaded', () => {
-    buildTimeline();
+    initTimeline();
     
     initCarousel('newsCarousel', 'newsPrev', 'newsNext');
     initCarousel('ackCarousel', 'ackPrev', 'ackNext');
     initCarousel('beyondCarousel', 'beyondPrev', 'beyondNext');
     initCarousel('voicesCarousel', 'voicesPrev', 'voicesNext');
+    
+    window.addEventListener('scroll', () => {
+      requestAnimationFrame(handleTimelineScroll);
+    });
   });
 
-  window.addEventListener('resize', () => {
-    if (typeof buildTimeline === 'function') buildTimeline();
-  });
+  // Remove old timeline builder if exists
+  // Hamburger is handled globally by footer include (window.bossToggleMenu)
 
   // ── TRACK RECORD TABS ──
   const trackData = {
@@ -1138,6 +1457,50 @@ $abVoices = cms_list('voices_trust', 24);
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
   }, { threshold: 0.12 });
   document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // ── OATH TEXT ANIMATION ──
+  const oathTextEl = document.getElementById('oath-text');
+  if (oathTextEl) {
+    const content = oathTextEl.textContent.trim();
+    oathTextEl.innerHTML = '';
+    const chars = content.split('').map(char => {
+      const span = document.createElement('span');
+      span.textContent = char;
+      oathTextEl.appendChild(span);
+      return span;
+    });
+
+    function animateOath() {
+      const section = document.getElementById('oath-section');
+      if (!section) return;
+      const rect = section.getBoundingClientRect();
+      const viewportHeight = window.innerHeight;
+      
+      // Much wider range for super smooth progression
+      // Starts when section is at 80% of viewport, ends when it's well past (-50%)
+      const startTrigger = viewportHeight * 0.8;
+      const endTrigger = viewportHeight * -0.5;
+      
+      let progress = (rect.top - startTrigger) / (endTrigger - startTrigger);
+      progress = Math.max(0, Math.min(1, progress));
+      
+      // Use a slightly exponential curve to make the "reveal" feel more natural
+      const curvedProgress = Math.pow(progress, 1.2);
+      
+      const count = Math.floor(chars.length * curvedProgress);
+      chars.forEach((span, i) => {
+        // Only update if state actually changes to save performance
+        const isActive = i < count;
+        if (span.classList.contains('active') !== isActive) {
+          span.classList.toggle('active', isActive);
+        }
+      });
+    }
+
+    window.addEventListener('scroll', () => requestAnimationFrame(animateOath));
+    window.addEventListener('resize', animateOath);
+    animateOath();
+  }
 
   // Hamburger is handled globally by footer include (window.bossToggleMenu)
 </script>

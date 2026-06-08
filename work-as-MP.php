@@ -30,6 +30,7 @@ $projectsJs = array_map(function($r) {
       --navy-light: #162233;
       --navy-mid: #1d2e42;
       --gold: #C9902B;
+      --gold-gradient: linear-gradient(to right, #C69214 0%, #E6C200 35%, #C78207 75%, #D0A208 100%);
       --gold-light: #e8ab45;
       --cream: #f7f4ef;
       --cream-dark: #ede9e1;
@@ -83,14 +84,28 @@ $projectsJs = array_map(function($r) {
       font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
       color: rgba(255,255,255,0.55); font-weight: 500; margin-bottom: 20px;
     }
-    .hero-eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+    .hero-eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold-gradient); flex-shrink: 0; }
     .hero-eyebrow .sep { width: 1px; height: 14px; background: rgba(255,255,255,0.2); }
     .hero h1 { font-family: var(--font-display); font-size: clamp(36px, 5vw, 58px); font-weight: 700; color: var(--white); line-height: 1.1; margin-bottom: 6px; }
-    .hero h1 span { color: var(--gold); font-style: italic; display: block; }
+    .hero h1 span {
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-style: italic; display: block;
+    }
     .hero-sub { font-size: 14px; color: rgba(255,255,255,0.6); max-width: 480px; margin: 16px 0 32px; line-height: 1.7; }
     .hero-stats { display: flex; gap: 36px; flex-wrap: wrap; }
     .hero-stat { text-align: center; }
-    .hero-stat .val { font-family: var(--font-display); font-size: 24px; font-weight: 700; color: var(--gold); line-height: 1; margin-bottom: 4px; }
+    .hero-stat .val {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
     .hero-stat .lbl { font-size: 11px; color: rgba(255,255,255,0.5); letter-spacing: 0.06em; text-transform: uppercase; }
     .hero-stat-divider { width: 1px; background: rgba(255,255,255,0.15); align-self: stretch; margin: 4px 0; }
 
@@ -128,9 +143,17 @@ $projectsJs = array_map(function($r) {
     display: flex;
     align-items: center;
   }
-  .period-tab:hover { color: #C9902B; }
+  .period-tab:hover {
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
   .period-tab.active {
-    color: #C9902B;
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
     border-bottom-color: #C9902B;
   }
 
@@ -148,7 +171,7 @@ $projectsJs = array_map(function($r) {
     color: #fff;
     padding: 0 12px;
       font-family: var(--font-body);
-
+  }
   .map-hero-section {
     text-align: center;
     padding: 48px 24px 32px;
@@ -157,9 +180,12 @@ $projectsJs = array_map(function($r) {
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 1.32px;
-    color: #C9902B;
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
     text-transform: uppercase;
     margin-bottom: 16px;
+    display: inline-block;
   }
   .map-hero-section h1 {
     font-family: var(--font-display);
@@ -653,46 +679,23 @@ $projectsJs = array_map(function($r) {
 
   .btn-view-map:hover { opacity: 0.9; }
 
-  @keyframes fadeUpMap {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @media (min-width: 1025px) {
-    .map-hero-section { padding: 40px 24px 24px; }
-    .map-main-wrap { 
-      max-height: 85vh;
-      overflow: hidden;
-      padding-bottom: 40px;
-    }
-    .map-card, .right-panel {
-      height: 100%;
-      max-height: 700px;
-    }
-    .projects-card {
-      flex: 1;
-      overflow-y: auto;
-      min-height: 0;
-    }
-    .right-panel {
-      display: flex;
-      flex-direction: column;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    .map-tabs-nav { padding: 0 20px; top: 0; }
-    .map-main-wrap { padding: 0 20px 60px; flex-direction: column; }
-    .right-panel { width: 100%; position: static; }
-  }
-
     /* ── DARK STATS BAND ── */
     .stats-band {
       background: #0D1B2A;
       padding: 100px 32px;
     }
     .stats-header { text-align: center; margin-bottom: 5rem; }
-    .stats-header .section-eyebrow { color: #C9902B; font-size: 12px; letter-spacing: 1.32141px; margin-bottom: 1rem; text-transform: uppercase; font-weight: 600; }
+    .stats-header .section-eyebrow {
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 12px;
+      letter-spacing: 1.32141px;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      font-weight: 600;
+      display: inline-block;
+    }
     .stats-header h2 { color: #FFFFFF; font-family: var(--font-display); font-size: 48px; font-weight: 700; line-height: 66px; letter-spacing: -0.542118px; }
     
     .stats-grid {
@@ -723,7 +726,9 @@ $projectsJs = array_map(function($r) {
       font-family: var(--font-display); 
       font-size: 48px; 
       font-weight: 700; 
-      color: #C9902B; 
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
       line-height: 1; 
       margin-bottom: 16px; 
     }
@@ -762,16 +767,35 @@ $projectsJs = array_map(function($r) {
     .ls-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 40px; margin-bottom: 48px; flex-wrap: wrap; }
     .ls-header-left { max-width: 580px; }
     .ls-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(201,146,43,0.12); border: 1px solid rgba(201,146,43,0.3); border-radius: 20px; padding: 4px 14px; font-size: 11px; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; margin-bottom: 12px; }
-    .ls-badge .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); animation: pulse 1.8s infinite; }
+    .ls-badge .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--gold-gradient); animation: pulse 1.8s infinite; }
     @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.3); } }
-    .ls-term { font-size: 11px; color: var(--gold); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; margin-bottom: 8px; }
+    .ls-term {
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
     .ls-heading { font-family: var(--font-display); font-size: clamp(26px, 3vw, 38px); font-weight: 700; color: var(--navy); line-height: 1.2; margin-bottom: 16px; }
     .ls-desc { font-size: 14.5px; color: var(--text-mid); line-height: 1.75; }
     .ls-header-right { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--white); min-width: 280px; }
     .ls-mini-stat { padding: 18px 22px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
     .ls-mini-stat:nth-child(2n) { border-right: none; }
     .ls-mini-stat:nth-child(3), .ls-mini-stat:nth-child(4) { border-bottom: none; }
-    .ls-mini-stat .v { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--gold); line-height: 1; margin-bottom: 4px; }
+    .ls-mini-stat .v {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
     .ls-mini-stat .l { font-size: 12px; color: var(--text-mid); }
 
     /* ── PROJECT TABS ── */
@@ -906,18 +930,18 @@ $projectsJs = array_map(function($r) {
 <!-- PERIOD TABS NAV -->
 <nav class="map-tabs-nav">
   <div class="tabs-wrapper">
-    <button class="period-tab active" data-period="2024-present">18th Lok Sabha · 2024 - Present</button>
-    <button class="period-tab" data-period="2019-2024">17th Lok Sabha · 2019 - 2024</button>
-    <button class="period-tab" data-period="2014-2019">16th Lok Sabha · 2014 - 2019</button>
-    <button class="period-tab" data-period="1999-2014">14th &amp; 15th Lok Sabha · 1999 - 2014</button>
+    <button class="period-tab active" data-period="2024-present">2024 - Present</button>
+    <button class="period-tab" data-period="2019-2024">2019 - 2024</button>
+    <button class="period-tab" data-period="2014-2019">2014 - 2019</button>
+    <button class="period-tab" data-period="1999-2014">1999 - 2014</button>
   </div>
   <!-- Mobile Period Dropdown -->
   <div class="map-tabs-mobile">
     <select id="periodSelectMobile">
-      <option value="2024-present">18th Lok Sabha · 2024 - Present</option>
-      <option value="2019-2024">17th Lok Sabha · 2019 - 2024</option>
-      <option value="2014-2019">16th Lok Sabha · 2014 - 2019</option>
-      <option value="1999-2014">14th &amp; 15th Lok Sabha · 1999 - 2014</option>
+      <option value="2024-present">2024 - Present</option>
+      <option value="2019-2024">2019 - 2024</option>
+      <option value="2014-2019">2014 - 2019</option>
+      <option value="1999-2014">1999 - 2014</option>
     </select>
   </div>
 </nav>
