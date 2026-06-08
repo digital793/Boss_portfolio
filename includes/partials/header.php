@@ -56,7 +56,7 @@ function nav_active(string $key): string
       <span id="langToggleText">தமிழ்</span>
     </button>
     <div class="nav-right">
-      <a class="nav-cta" href="<?= h(nav_page('Contact-us.php')) ?>">Stay Updated &rarr;</a>
+      <a class="nav-cta" href="<?= h(nav_page('contact-us.php')) ?>">Stay Updated &rarr;</a>
     </div>
     <button class="nav-hamburger" id="hamburger" type="button" aria-label="Open menu" onclick="window.bossToggleMenu && window.bossToggleMenu()">
       <span></span><span></span><span></span>
@@ -89,7 +89,7 @@ function nav_active(string $key): string
       </svg>
       <span class="mobile-lang-text" id="langToggleTextMobile">தமிழ்</span>
     </button>
-    <a class="nav-cta" href="<?= h(nav_page('Contact-us.php')) ?>">Stay Updated &rarr;</a>
+    <a class="nav-cta" href="<?= h(nav_page('contact-us.php')) ?>">Stay Updated &rarr;</a>
   </div>
 </div>
 

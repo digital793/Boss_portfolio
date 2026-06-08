@@ -5,7 +5,7 @@
 declare(strict_types=1);
 
 define('ROOT_PATH', dirname(__DIR__));
-define('SITE_BASE', '/boss_web_home'); // change if your folder name differs
+define('SITE_BASE', '/boss_web_home/Boss_website'); // change if your folder name differs
 
 define('DB_HOST', '127.0.0.1');
 define('DB_NAME', 'boss_web_home');

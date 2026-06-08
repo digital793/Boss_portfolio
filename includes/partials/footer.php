@@ -53,7 +53,7 @@ if (!isset($activePage)) {
         <li><a href="<?= h(site_url('speeches.php')) ?>">Speeches</a></li>
         <li><a href="<?= h(site_url('index.php#sports')) ?>">Sports Wing</a></li>
         <li><a href="<?= h(site_url('press_kit.php')) ?>">Press</a></li>
-        <li><a href="<?= h(site_url('Contact-us.php')) ?>">Contact</a></li>
+        <li><a href="<?= h(site_url('contact-us.php')) ?>">Contact</a></li>
       </ul>
     </div>
     <div class="footer-col">
