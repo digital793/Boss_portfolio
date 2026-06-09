@@ -2370,19 +2370,7 @@ $cmsMapProjects = cms_map_data();
   </div>
   
   <div class="about-content-left reveal slide-up-overshoot reveal-delay-1">
-    <style>
-      @keyframes powerfulGlow {
-        0% { text-shadow: 0 0 5px rgba(200,150,62,0.2), 0 0 10px rgba(200,150,62,0.1); transform: scale(0.98); }
-        50% { text-shadow: 0 0 15px rgba(200,150,62,0.6), 0 0 25px rgba(200,150,62,0.4); transform: scale(1.01); }
-        100% { text-shadow: 0 0 5px rgba(200,150,62,0.2), 0 0 10px rgba(200,150,62,0.1); transform: scale(0.98); }
-      }
-      .about-quote-animated {
-        animation: powerfulGlow 4s ease-in-out infinite;
-        display: inline-block;
-        transition: transform 0.5s ease;
-      }
-    </style>
-    <blockquote class="about-quote-large about-quote-animated">
+    <blockquote class="about-quote-large">
       "PUBLIC SERVICE IS NOT A<br class="desktop-br">
       PROFESSION. IT IS A CALLING THAT<br class="desktop-br">
       DEMANDS EVERYTHING YOU HAVE,<br class="desktop-br">
