@@ -44,7 +44,7 @@ $abVoices = cms_list('voices_trust', 24);
 
     /* ── HERO / INTRO ── */
     .about-hero {
-      background: var(--white);
+      background: url('<?= asset_public_url("Boss Website Assets/About us/About_bg_pattern.png") ?>') center/cover no-repeat;
       padding: 120px 0 0;
       position: relative;
     }
@@ -59,7 +59,7 @@ $abVoices = cms_list('voices_trust', 24);
       margin: 0 auto 60px;
     }
     .about-eyebrow {
-      font-size: 11px;
+      font-size: 16px;
       text-transform: uppercase;
       letter-spacing: 0.15em;
       background: var(--gold-gradient);
@@ -91,35 +91,57 @@ $abVoices = cms_list('voices_trust', 24);
     .about-visual-stats {
       display: grid;
       grid-template-columns: 1fr 450px 1fr;
-      align-items: center;
       gap: 40px;
-      margin-top: 40px;
-      background-image: radial-gradient(#d1d1d1 1px, transparent 1px);
-      background-size: 32px 32px;
-      padding-bottom: 40px;
+      position: relative;
+      z-index: 2;
     }
-    
-    .about-stats-left, .about-stats-right {
+    .about-header-content {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      max-width: 800px;
+      margin: 0 auto 60px;
+    }
+    .about-stats-left {
+      grid-column: 1;
+      grid-row: 2;
+      align-self: center;
       display: flex;
       flex-direction: column;
       gap: 60px;
+      text-align: center;
     }
-    .about-stats-left { text-align: right; }
-    .about-stats-right { text-align: left; }
+    .about-photo-col {
+      grid-column: 2;
+      grid-row: 2;
+      align-self: end;
+      display: flex;
+    }
+    .about-stats-right {
+      grid-column: 3;
+      grid-row: 2;
+      align-self: center;
+      display: flex;
+      flex-direction: column;
+      gap: 60px;
+      text-align: center;
+    }
 
     .about-stat .val {
-      font-family: var(--font-display);
-      font-size: 42px;
-      font-weight: 700;
-      background: var(--gold-gradient);
+      font-family: 'Fjalla One', sans-serif;
+      font-size: 56px;
+      font-weight: 600;
+      background: linear-gradient(to right, #C69214 0%, #E6C200 35%, #C78207 75%, #D0A208 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      color: transparent !important;
+      display: inline-block;
       margin-bottom: 4px;
       line-height: 1;
     }
     .about-stat .lbl {
-      font-size: 13px;
-      color: var(--text-dark);
+      font-family: 'Public Sans', sans-serif;
+      font-size: 14px;
+      color: #000000;
       font-weight: 500;
     }
 
@@ -135,37 +157,68 @@ $abVoices = cms_list('voices_trust', 24);
     }
     .signature-overlay {
       position: absolute;
-      bottom: 20px;
-      right: -20px;
-      width: 200px;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120%;
       z-index: 3;
       pointer-events: none;
     }
 
     @media (max-width: 960px) {
-      .about-hero { padding: 100px 0 0; }
+      .about-hero { 
+        padding: 0 0 40px 0; 
+        background: #ffffff !important; 
+      }
+      .about-hero-inner {
+        display: block;
+        padding: 0;
+      }
       .about-visual-stats {
-        grid-template-columns: 1fr;
-        gap: 0;
-        background-size: 24px 24px;
-      }
-      .about-photo-col {
-        order: -1;
-        width: 100%;
-        max-width: 320px;
-        margin: 0 auto 40px;
-      }
-      .about-stats-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 32px;
-        padding: 40px 24px;
-        background: var(--white);
-        border-top: 1px solid var(--border);
+        width: 100%;
+        margin-bottom: 0;
       }
-      .about-stats-left, .about-stats-right {
-        text-align: center;
+      .about-photo-col {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        width: 100%;
+        background: url('<?= asset_public_url("Boss Website Assets/About us/About_bg_pattern.png") ?>') center/cover no-repeat;
+        padding-top: 100px; /* Space for navbar */
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+      }
+      .about-photo-wrap {
+        width: 100%;
+        max-width: 340px;
+      }
+      .about-header-content {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        padding: 0 24px;
+        margin-bottom: 40px;
+      }
+      .about-stats-left {
+        grid-column: 1;
+        grid-row: 3;
+        display: flex;
+        flex-direction: column;
         gap: 32px;
+        text-align: center;
+      }
+      .about-stats-right {
+        grid-column: 2;
+        grid-row: 3;
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        text-align: center;
+      }
+      .about-stat {
+        text-align: center;
       }
       .signature-overlay {
         width: 140px;
@@ -178,7 +231,7 @@ $abVoices = cms_list('voices_trust', 24);
     /* ── OATH SECTION ── */
     .oath-section {
       background: var(--white);
-      padding: 100px 5% 120px;
+      padding: 100px 5% 60px;
       text-align: center;
       overflow: hidden;
     }
@@ -187,7 +240,7 @@ $abVoices = cms_list('voices_trust', 24);
       margin: 0 auto;
     }
     .oath-eyebrow { 
-      font-size: 11px; 
+      font-size: 16px; 
       letter-spacing: 0.15em; 
       text-transform: uppercase; 
       background: var(--gold-gradient);
@@ -212,8 +265,8 @@ $abVoices = cms_list('voices_trust', 24);
       font-family: var(--font-display);
       font-size: clamp(24px, 4vw, 44px);
       font-weight: 700;
-      line-height: 1.2;
-      color: #e0e0e0; /* Default dimmed color */
+      line-height: 1.6;
+      color: rgba(24, 31, 104, 0.5);
       text-align: center;
       max-width: 900px;
       margin: 0 auto;
@@ -222,10 +275,10 @@ $abVoices = cms_list('voices_trust', 24);
     .oath-text span {
       display: inline;
       transition: color 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
-      color: rgba(13, 27, 42, 0.15); /* Very light navy/grey for dimmed state */
+      color: rgba(24, 31, 104, 0.5);
     }
     .oath-text span.active {
-      color: #0d1b2a; /* Full Navy Blue */
+      color: #181F68;
     }
     .oath-footer {
       margin-top: 40px;
@@ -258,7 +311,8 @@ $abVoices = cms_list('voices_trust', 24);
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
+      padding-top: 100px;
       overflow: hidden;
     }
     .timeline-inner {
@@ -271,14 +325,15 @@ $abVoices = cms_list('voices_trust', 24);
     }
     .timeline-header {
       margin-bottom: 40px;
+      text-align: center;
     }
     .timeline-header h2 {
-      font-family: var(--font-display);
-      font-size: clamp(24px, 4vw, 32px);
-      font-weight: 700;
-      color: var(--navy);
+      font-family: 'Fjalla One', sans-serif;
+      font-size: clamp(10px, 1vw, 12px);
+      font-weight: 200;
+      color: #0d1b2a;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 0px;
     }
 
     /* Horizontal Timeline Nav */
@@ -326,7 +381,7 @@ $abVoices = cms_list('voices_trust', 24);
     .timeline-nav-year {
       font-size: 13px;
       font-weight: 600;
-      color: #999;
+      color: #181F68;
       transition: all 0.3s ease;
     }
     .timeline-nav-item.active .timeline-nav-dot {
@@ -335,7 +390,7 @@ $abVoices = cms_list('voices_trust', 24);
       transform: scale(1.2);
     }
     .timeline-nav-item.active .timeline-nav-year {
-      color: var(--navy);
+      color: #181F68;
       font-weight: 700;
     }
 
@@ -368,11 +423,24 @@ $abVoices = cms_list('voices_trust', 24);
     }
 
     /* Content Display */
-    .timeline-content-display {
+    .timeline-track-wrap {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+    .timeline-track {
+      display: flex;
+      width: 100%;
+      transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+      will-change: transform;
+    }
+    .timeline-slide {
+      flex: 0 0 100%;
+      min-width: 100%;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 60px;
-      align-items: center;
+      align-items: start;
       text-align: left;
       min-height: 450px;
     }
@@ -385,7 +453,7 @@ $abVoices = cms_list('voices_trust', 24);
       background-size: 24px 24px;
       max-width: 450px;
       width: 100%;
-      margin: 0 auto;
+      margin: 0 0 0 40px;
     }
     .tc-visual img {
       width: 100%;
@@ -398,15 +466,16 @@ $abVoices = cms_list('voices_trust', 24);
       position: relative;
     }
     .tc-title {
-      font-family: var(--font-display);
+      font-family: 'Fjalla One', sans-serif;
       font-size: clamp(28px, 4vw, 36px);
-      font-weight: 700;
+      font-weight: 400;
       color: var(--navy);
-      margin-bottom: 20px;
+      margin-bottom: 30px;
       text-transform: uppercase;
       line-height: 1.1;
     }
     .tc-desc {
+      font-family: 'Instrument Sans', sans-serif;
       font-size: 15px;
       line-height: 1.8;
       color: var(--text-mid);
@@ -415,19 +484,19 @@ $abVoices = cms_list('voices_trust', 24);
     }
     .tc-year-outline {
       font-family: var(--font-display);
-      font-size: clamp(60px, 8vw, 100px);
-      font-weight: 700;
+      font-size: clamp(40px, 5vw, 65px);
+      font-weight: 200;
       color: transparent;
-      -webkit-text-stroke: 1px #ddd;
+      -webkit-text-stroke: 1.5px #181F68;
       line-height: 1;
-      opacity: 0.5;
+      opacity: 1.0;
     }
 
     @media (max-width: 850px) {
       .timeline-section { height: 500vh; } /* More scroll for mobile to read text */
       .timeline-nav-wrap { display: none; }
       .timeline-mobile-nav { display: flex; }
-      .timeline-content-display {
+      .timeline-slide {
         grid-template-columns: 1fr;
         gap: 24px;
         text-align: left;
@@ -443,33 +512,52 @@ $abVoices = cms_list('voices_trust', 24);
     /* ── EDUCATION ── */
     .education-section {
       background: var(--white);
-      padding: 72px 48px;
+      padding: 120px 200px 0 200px;
       text-align: center;
-      border-top: 1px solid var(--border);
     }
     .edu-sub { font-size: 14px; color: var(--text-mid); max-width: 480px; margin: 0 auto 40px; }
-    .edu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; max-width: 860px; margin: 0 auto; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
-    .edu-item { padding: 28px 32px; text-align: left; border-right: 1px solid var(--border); }
-    .edu-item:last-child { border-right: none; }
-    .edu-num { font-size: 11px; color: var(--text-light); font-weight: 600; letter-spacing: 0.1em; margin-bottom: 8px; }
-    .edu-cat { 
-      font-size: 10px; 
-      text-transform: uppercase; 
-      letter-spacing: 0.14em; 
-      background: var(--gold-gradient);
+    .edu-separator { width: 100%; height: 1px; background: #DDDDDD; margin-bottom: 48px; }
+    .edu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 48px 80px; max-width: 900px; margin: 0 auto; margin-bottom: 48px; padding-left: 80px; padding-right: 40px; }
+    .edu-item { padding: 0; text-align: left; }
+    .edu-num { 
+      font-size: 13px; 
+      background: linear-gradient(to right, #C69214 0%, #E6C200 35%, #C78207 75%, #D0A208 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       font-weight: 700; 
-      margin-bottom: 6px; 
+      letter-spacing: 0.1em; 
+      margin-bottom: 4px;
+      display: inline-block;
+      vertical-align: top;
+      margin-right: 8px;
+    }
+    .edu-cat { 
+      font-family: 'Fjalla One', sans-serif;
+      font-size: 18px; 
+      text-transform: uppercase; 
+      letter-spacing: 0.05em; 
+      color: #000000;
+      -webkit-text-fill-color: #000000;
+      font-weight: 400; 
+      margin-bottom: 8px; 
       display: inline-block;
     }
-    .edu-degree { font-family: var(--font-display); font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
-    .edu-inst { font-size: 13px; color: var(--text-mid); }
+    .edu-degree { font-family: 'Instrument Sans', sans-serif; font-size: 14px; font-weight: 510; color: #4C4C4C; margin-bottom: 4px; }
+    .edu-inst { font-family: 'Instrument Sans', sans-serif; font-size: 13px; color: #9A9A9A; }
 
-    .edu-quote-wrap { margin: 48px auto 0; max-width: 640px; text-align: center; }
-    .edu-quote-icon { font-size: 36px; color: var(--navy); line-height: 1; margin-bottom: 12px; font-family: Georgia; }
-    .edu-quote { font-family: var(--font-display); font-size: clamp(16px, 2.5vw, 22px); font-weight: 600; color: var(--text-dark); line-height: 1.45; margin-bottom: 14px; }
-    .edu-attr { font-size: 14px; color: var(--text-mid); }
+    .edu-quote-section {
+      background-color: var(--cream);
+      background-image: url('<?= asset_public_url("Boss Website Assets/About us/quote_bg_pattern.png") ?>');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      padding: 100px 24px;
+    }
+    .edu-quote-wrap { margin: 0 auto; max-width: 900px; text-align: left; }
+    .edu-quote-line { display: flex; align-items: flex-start; gap: 16px; }
+    .edu-quote-icon { font-size: 40px; color: #000000; line-height: 1; font-family: Georgia; flex-shrink: 0; }
+    .edu-quote { font-family: 'Fjalla One', sans-serif; font-size: clamp(24px, 4vw, 36px); font-weight: 400; color: #181F68; line-height: 1.3; margin-bottom: 20px; text-transform: uppercase; }
+    .edu-attr { font-size: 14px; color: #000000; text-align: right; }
 
     /* ── TRACK RECORD ── */
     .track-section {
@@ -856,18 +944,18 @@ $abVoices = cms_list('voices_trust', 24);
       nav { height: 70px; }
       .nav-links, .nav-right { display: none; }
       .nav-hamburger { display: flex; }
-      .about-hero-inner { grid-template-columns: 1fr; gap: 40px; padding: 0 24px; }
       .about-photo-wrap { max-width: 100%; aspect-ratio: 4/3; }
       .oath-section, .education-section, .track-section, .news-section, .ack-section, .beyond-section, .legacy-section, .voices-section, .cta-final, .sports-section { padding: 48px 24px; }
+      .oath-section { padding-bottom: 24px; }
       .timeline-inner { padding: 0 24px; }
       .timeline { grid-template-columns: 20px 1fr; }
       .timeline-left { display: none; }
       .timeline-right { grid-column: 2; }
       .tl-item.right { padding-left: 20px; }
       .timeline-line { grid-column: 1; }
-      .edu-grid { grid-template-columns: 1fr; }
-      .edu-item { border-right: none; border-bottom: 1px solid var(--border); }
-      .edu-item:last-child { border-bottom: none; }
+      .tc-visual { margin: 0 auto; }
+      .edu-grid { grid-template-columns: 1fr; gap: 32px; }
+      .edu-item { border-bottom: none; }
       .track-stats { grid-template-columns: repeat(2, 1fr); }
       .track-tabs { display: none; }
       .track-tabs-mobile { display: block; }
@@ -884,7 +972,6 @@ $abVoices = cms_list('voices_trust', 24);
       .quote-band-inner { padding: 48px 24px; flex-direction: column; gap: 12px; }
       .cta-faces { display: none; }
       .cta-final { padding: 56px 24px; }
-      .about-hero { padding: 110px 0 0; }
     }
     @media (max-width: 600px) {
       .about-stats { gap: 20px; }
@@ -901,14 +988,14 @@ $abVoices = cms_list('voices_trust', 24);
 <!-- ABOUT HERO -->
 <section class="about-hero" id="about-page-top">
   <div class="about-hero-inner">
-    <div class="about-header-content fade-up">
-      <p class="about-eyebrow">About</p>
-      <h1 class="about-name">Thiru Dayanidhi Maran</h1>
-      <p class="about-bio">Dayanidhi Maran is one of India's most dynamic parliamentarians, having served as a two-time Union Minister and a five-time Member of Parliament from Central Chennai. His career spans over two decades of transformative public service.</p>
-      <p class="about-bio">As the Union Minister of Communications and IT, he catalysed India's telecom revolution, bringing affordable mobile connectivity to millions. As Textiles Minister, he revitalised India's textile heritage while modernising the industry.</p>
-    </div>
+    <div class="about-visual-stats fade-up">
+      <div class="about-header-content fade-up">
+        <p class="about-eyebrow">About</p>
+        <h1 class="about-name">Thiru Dayanidhi Maran</h1>
+        <p class="about-bio">Dayanidhi Maran is one of India's most dynamic parliamentarians, having served as a two-time Union Minister and a five-time Member of Parliament from Central Chennai. His career spans over two decades of transformative public service.</p>
+        <p class="about-bio">As the Union Minister of Communications and IT, he catalysed India's telecom revolution, bringing affordable mobile connectivity to millions. As Textiles Minister, he revitalised India's textile heritage while modernising the industry.</p>
+      </div>
 
-    <div class="about-visual-stats fade-up delay-1">
       <div class="about-stats-left">
         <div class="about-stat">
           <div class="val">4×</div>
@@ -922,9 +1009,9 @@ $abVoices = cms_list('voices_trust', 24);
 
       <div class="about-photo-col">
         <div class="about-photo-wrap">
-          <img src="<?= asset_public_url('Boss Website Assets/About us/Boss Portrait main page.png') ?>" alt="Thiru Dayanidhi Maran">
+          <img src="<?= asset_public_url('Boss Website Assets/Home/About/Boss Portrait2.png') ?>" alt="Thiru Dayanidhi Maran">
           <div class="signature-overlay">
-            <img src="<?= asset_public_url('Boss Website Assets/About us/Boss Signature.png') ?>" alt="Signature" style="width:100%; height:auto;">
+            <img src="<?= asset_public_url('Boss Website Assets/Home/About/boss_signature2.png') ?>" alt="Signature" style="width:100%; height:auto;">
           </div>
         </div>
       </div>
@@ -958,6 +1045,9 @@ $abVoices = cms_list('voices_trust', 24);
     <div class="oath-footer">
       <p class="oath-attr">- Thiru Dayanidhi Maran</p>
       <p class="oath-sub">Member of Parliament (18th Lok Sabha)</p>
+      <div class="oath-signature" style="margin-top: 30px; text-align: center;">
+        <img src="<?= asset_public_url('Boss Website Assets/About us/signature.png') ?>" alt="Signature" style="max-width: 70px; width: 15%; height: auto;">
+      </div>
     </div>
   </div>
 </section>
@@ -986,14 +1076,9 @@ $abVoices = cms_list('voices_trust', 24);
       </div>
 
       <!-- Content Display -->
-      <div class="timeline-content-display fade-up delay-2">
-        <div class="tc-visual" id="tcVisual">
-          <!-- Img generated by JS -->
-        </div>
-        <div class="tc-info">
-          <h3 class="tc-title" id="tcTitle">Entry to Politics</h3>
-          <p class="tc-desc" id="tcDesc">Dayanidhi Maran's political journey began in the late 1990s through active involvement with the Dravida Munnetra Kazhagam (DMK), one of Tamil Nadu's major political parties founded by his grandfather, M. Karunanidhi.</p>
-          <div class="tc-year-outline" id="tcYearOutline">1980</div>
+      <div class="timeline-track-wrap fade-up delay-2">
+        <div class="timeline-track" id="timelineTrack">
+          <!-- Generated by JS -->
         </div>
       </div>
     </div>
@@ -1002,9 +1087,9 @@ $abVoices = cms_list('voices_trust', 24);
 
 <!-- EDUCATION -->
 <section class="education-section fade-up">
-  <p class="section-eyebrow" style="text-align:center">Education</p>
-  <h2 style="font-family:var(--font-display);font-size:clamp(22px,3vw,30px);font-weight:700;color:var(--navy);margin-bottom:8px">Education</h2>
+  <h2 style="font-family:'Fjalla One',sans-serif;font-size:clamp(10px,1vw,12px);font-weight:200;color:#0d1b2a;margin-bottom:8px;text-transform:uppercase;letter-spacing:0px">Education</h2>
   <p class="edu-sub">A well read and learned professional who believes education just doesn't stop with campuses.</p>
+  <div class="edu-separator"></div>
   <div class="edu-grid">
     <div class="edu-item">
       <div class="edu-num">01</div>
@@ -1025,9 +1110,16 @@ $abVoices = cms_list('voices_trust', 24);
       <div class="edu-inst">Harvard Business School, Boston</div>
     </div>
   </div>
+  <div class="edu-separator" style="margin-bottom: 0;"></div>
+</section>
+
+<!-- QUOTE SECTION WITH PATTERN -->
+<section class="edu-quote-section">
   <div class="edu-quote-wrap">
-    <div class="edu-quote-icon">❝</div>
-    <p class="edu-quote">Education is Not Preparation for Life, Education is Life Itself</p>
+    <div class="edu-quote-line">
+      <div class="edu-quote-icon">❝</div>
+      <p class="edu-quote">Education is Not Preparation for Life,<br>Education is Life Itself</p>
+    </div>
     <p class="edu-attr">– Dayanidhi Maran</p>
   </div>
 </section>
@@ -1313,40 +1405,55 @@ $abVoices = cms_list('voices_trust', 24);
 <script>
   // ── TIMELINE DATA ──
   const timelineEvents = [
-    { year: '1980', title: 'Entry to Politics', desc: 'Dayanidhi Maran\'s political journey began in the late 1990s through active involvement with the Dravida Munnetra Kazhagam (DMK), one of Tamil Nadu\'s major political parties founded by his grandfather, M. Karunanidhi.', img: '<?= asset_public_url("Boss Website Assets/About us/Boss Portrait main page.png") ?>' },
-    { year: '1998', title: 'Political Foundation', desc: 'Working closely within the party organization, supporting youth outreach and media initiatives during a crucial period for the DMK.', img: '<?= asset_public_url("Boss Website Assets/About us/Boss Portrait main page.png") ?>' },
-    { year: '2004', title: 'Elected to 14th Lok Sabha', desc: 'Made a successful electoral debut from Central Chennai and was appointed as Union Minister for Communications and Information Technology.', img: '<?= asset_public_url("Boss Website Assets/About us/Boss Portrait main page.png") ?>' },
-    { year: '2007', title: 'Telecom Revolution', desc: 'Spearheaded the telecom revolution in India, making mobile telephony affordable for the common man and driving digital growth.', img: '<?= asset_public_url("Boss Website Assets/About us/Boss Portrait main page.png") ?>' },
-    { year: '2009', title: 'Union Minister of Textiles', desc: 'Served as Union Minister of Textiles, focusing on modernizing the industry and supporting traditional weavers.', img: '<?= asset_public_url("Boss Website Assets/About us/Boss Portrait main page.png") ?>' },
-    { year: '2014', title: 'Championing Chennai', desc: 'Continued dedicated service to the people of Central Chennai, advocating for infrastructure and urban development.', img: '<?= asset_public_url("Boss Website Assets/About us/Boss Portrait main page.png") ?>' },
-    { year: '2019', title: 'Re-elected with Mandate', desc: 'Won with a significant margin, reflecting the deep trust and connection with the people of his constituency.', img: '<?= asset_public_url("Boss Website Assets/About us/Boss Portrait main page.png") ?>' },
-    { year: '2024', title: '18th Lok Sabha', desc: 'Successfully re-elected to continue the mission of transformative development and public service for Central Chennai.', img: '<?= asset_public_url("Boss Website Assets/About us/Boss Portrait main page.png") ?>' },
+    { year: '1980', title: 'Entry to Politics', desc: 'Dayanidhi Maran’s political journey began in the late 1990s through active involvement with the Dravida Munnetra Kazhagam (DMK), one of Tamil Nadu’s major political parties founded by his grandfather, M. Karunanidhi. Before entering electoral politics, he worked closely within the party organization, supporting youth outreach, campaign coordination, and media communication initiatives. Being part of the influential Maran family, he was exposed early to public service and political strategy through his father, senior DMK leader Murasoli Maran. His consistent involvement in party activities and grassroots engagement gradually established him as a young emerging face within the DMK before his successful electoral debut in 2004.', img: '<?= asset_public_url("Boss Website Assets/Home/About/Boss Portrait2.png") ?>' },
+    { year: '1998', title: 'Political Foundation', desc: 'Working closely within the party organization, supporting youth outreach and media initiatives during a crucial period for the DMK.', img: '<?= asset_public_url("Boss Website Assets/Home/About/Boss Portrait2.png") ?>' },
+    { year: '2004', title: 'Elected to 14th Lok Sabha', desc: 'Made a successful electoral debut from Central Chennai and was appointed as Union Minister for Communications and Information Technology.', img: '<?= asset_public_url("Boss Website Assets/Home/About/Boss Portrait2.png") ?>' },
+    { year: '2007', title: 'Telecom Revolution', desc: 'Spearheaded the telecom revolution in India, making mobile telephony affordable for the common man and driving digital growth.', img: '<?= asset_public_url("Boss Website Assets/Home/About/Boss Portrait2.png") ?>' },
+    { year: '2009', title: 'Union Minister of Textiles', desc: 'Served as Union Minister of Textiles, focusing on modernizing the industry and supporting traditional weavers.', img: '<?= asset_public_url("Boss Website Assets/Home/About/Boss Portrait2.png") ?>' },
+    { year: '2014', title: 'Championing Chennai', desc: 'Continued dedicated service to the people of Central Chennai, advocating for infrastructure and urban development.', img: '<?= asset_public_url("Boss Website Assets/Home/About/Boss Portrait2.png") ?>' },
+    { year: '2019', title: 'Re-elected with Mandate', desc: 'Won with a significant margin, reflecting the deep trust and connection with the people of his constituency.', img: '<?= asset_public_url("Boss Website Assets/Home/About/Boss Portrait2.png") ?>' },
+    { year: '2024', title: '18th Lok Sabha', desc: 'Successfully re-elected to continue the mission of transformative development and public service for Central Chennai.', img: '<?= asset_public_url("Boss Website Assets/Home/About/Boss Portrait2.png") ?>' },
   ];
 
   let currentTimelineIdx = 0;
 
   function initTimeline() {
     const nav = document.getElementById('timelineNav');
-    if (!nav) return;
+    const track = document.getElementById('timelineTrack');
+    if (!nav || !track) return;
     nav.innerHTML = '';
+    track.innerHTML = '';
     
     timelineEvents.forEach((ev, i) => {
       const item = document.createElement('div');
       item.className = `timeline-nav-item ${i === 0 ? 'active' : ''}`;
-      item.onclick = () => selectTimeline(i);
+      item.onclick = () => scrollToTimelineIdx(i);
       item.innerHTML = `
         <div class="timeline-nav-dot"></div>
         <div class="timeline-nav-year">${ev.year}</div>
       `;
       nav.appendChild(item);
+
+      const slide = document.createElement('div');
+      slide.className = 'timeline-slide';
+      slide.innerHTML = `
+        <div class="tc-visual">
+          <img src="${ev.img}" alt="${ev.title}" class="fade-in">
+        </div>
+        <div class="tc-info">
+          <h3 class="tc-title">${ev.title}</h3>
+          <p class="tc-desc">${ev.desc}</p>
+          <div class="tc-year-outline">${ev.year}</div>
+        </div>
+      `;
+      track.appendChild(slide);
     });
     
-    selectTimeline(0);
+    updateTimelineUI(0);
   }
 
-  function selectTimeline(idx) {
+  function updateTimelineUI(idx) {
     currentTimelineIdx = idx;
-    const ev = timelineEvents[idx];
     
     // Update Desktop Nav
     document.querySelectorAll('.timeline-nav-item').forEach((el, i) => {
@@ -1355,40 +1462,67 @@ $abVoices = cms_list('voices_trust', 24);
 
     // Update Mobile Nav
     const mobileYear = document.getElementById('mobileYearDisplay');
-    if (mobileYear) mobileYear.textContent = ev.year;
+    if (mobileYear) {
+        mobileYear.textContent = timelineEvents[idx].year;
+    }
 
-    // Update Content
-    const visual = document.getElementById('tcVisual');
-    const title = document.getElementById('tcTitle');
-    const desc = document.getElementById('tcDesc');
-    const yearOutline = document.getElementById('tcYearOutline');
+    // Slide track
+    const track = document.getElementById('timelineTrack');
+    if (track) {
+      track.style.transform = `translateX(-${idx * 100}%)`;
+    }
+  }
 
-    if (visual) visual.innerHTML = `<img src="${ev.img}" alt="${ev.title}" class="fade-in">`;
-    if (title) title.textContent = ev.title;
-    if (desc) desc.textContent = ev.desc;
-    if (yearOutline) yearOutline.textContent = ev.year;
+  function scrollToTimelineIdx(idx) {
+    const section = document.getElementById('journey');
+    if (!section) return;
+    
+    const sectionHeight = section.offsetHeight;
+    const viewportHeight = window.innerHeight;
+    const scrollRange = sectionHeight - viewportHeight;
+    
+    // We want the scroll position to be exactly at the center of the 'idx' bucket
+    const targetProgress = (idx + 0.5) / timelineEvents.length; 
+    const targetScroll = window.scrollY + section.getBoundingClientRect().top + (targetProgress * scrollRange);
+    
+    window.scrollTo({ top: targetScroll, behavior: 'smooth' });
   }
 
   // ── SCROLL TRIGGERED TIMELINE ──
   function handleTimelineScroll() {
     const section = document.getElementById('journey');
-    if (!section) return;
+    const track = document.getElementById('timelineTrack');
+    if (!section || !track) return;
     
     const rect = section.getBoundingClientRect();
     const sectionHeight = section.offsetHeight;
     const viewportHeight = window.innerHeight;
     
     // Calculate progress (0 to 1) based on how much of the section's scroll height has passed the viewport
-    // rect.top is the distance from top of viewport to top of section
-    // When rect.top is 0, section is at top of viewport.
-    // When rect.top is -(sectionHeight - viewportHeight), section is at bottom.
     const scrollRange = sectionHeight - viewportHeight;
     let progress = -rect.top / scrollRange;
-    progress = Math.max(0, Math.min(0.99, progress));
+    progress = Math.max(0, Math.min(1, progress));
     
-    const idx = Math.floor(progress * timelineEvents.length);
+    // Discrete snapping: never show halfway
+    let idx = Math.floor(progress * timelineEvents.length);
+    idx = Math.min(idx, timelineEvents.length - 1);
+    
     if (idx !== currentTimelineIdx) {
-      selectTimeline(idx);
+      currentTimelineIdx = idx;
+      
+      // Snap exactly to the slide
+      track.style.transform = `translateX(-${idx * 100}%)`;
+      
+      // Update Desktop Nav
+      document.querySelectorAll('.timeline-nav-item').forEach((el, i) => {
+        el.classList.toggle('active', i === idx);
+      });
+
+      // Update Mobile Nav
+      const mobileYear = document.getElementById('mobileYearDisplay');
+      if (mobileYear) {
+          mobileYear.textContent = timelineEvents[idx].year;
+      }
     }
   }
 
@@ -1396,7 +1530,50 @@ $abVoices = cms_list('voices_trust', 24);
     let next = currentTimelineIdx + dir;
     if (next < 0) next = timelineEvents.length - 1;
     if (next >= timelineEvents.length) next = 0;
-    selectTimeline(next);
+    scrollToTimelineIdx(next);
+  }
+
+  // ── CAROUSEL HELPER ──
+  function initCarousel(carouselId, prevId, nextId) {
+    const carousel = document.getElementById(carouselId);
+    if (!carousel) return;
+    
+    let idx = 0;
+    
+    function update() {
+      const cards = carousel.children;
+      if (!cards || cards.length === 0) return;
+      
+      const containerW = carousel.parentElement.offsetWidth;
+      const cardW = cards[0].offsetWidth;
+      const gap = parseFloat(window.getComputedStyle(carousel).gap) || 0;
+      
+      const visibleCount = Math.floor((containerW + gap) / (cardW + gap)) || 1;
+      const total = cards.length;
+      const maxIdx = Math.max(0, total - visibleCount);
+      
+      idx = Math.max(0, Math.min(idx, maxIdx));
+      
+      const moveX = idx * (cardW + gap);
+      carousel.style.transform = `translateX(-${moveX}px)`;
+    }
+    
+    document.getElementById(prevId)?.addEventListener('click', (e) => { 
+      e.preventDefault();
+      if (idx > 0) {
+        idx--; 
+        update(); 
+      }
+    });
+    
+    document.getElementById(nextId)?.addEventListener('click', (e) => { 
+      e.preventDefault();
+      idx++; 
+      update(); 
+    });
+    
+    window.addEventListener('resize', update);
+    setTimeout(update, 300);
   }
 
   window.addEventListener('DOMContentLoaded', () => {
@@ -1410,6 +1587,9 @@ $abVoices = cms_list('voices_trust', 24);
     window.addEventListener('scroll', () => {
       requestAnimationFrame(handleTimelineScroll);
     });
+    
+    // Initialize position and UI state on load
+    handleTimelineScroll();
   });
 
   // Remove old timeline builder if exists

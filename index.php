@@ -157,7 +157,7 @@ $cmsMapProjects = cms_map_data();
     color: rgba(255, 255, 255, 0.7);
     margin-top: 0.5rem;
   }
-  .stat-divider { width: 1px; height: 40px; background: rgba(255,255,255,0.12); }
+  .stat-divider { width: 1px; height: 75px; background: rgba(255,255,255,0.12); }
 
   /* ── ABOUT ── */
   /* ── ABOUT (Styles moved to shared footer) ── */
@@ -343,7 +343,7 @@ $cmsMapProjects = cms_map_data();
     display: flex;
     align-items: center;
     padding: 0 80px;
-    position: sticky;
+    position: static;
     top: 70px; /* Adjusted for main nav height */
     z-index: 100;
   }
@@ -905,17 +905,23 @@ $cmsMapProjects = cms_map_data();
     .map-tabs-nav { padding: 0; top: 0; }
     .tabs-wrapper { display: none; }
     .map-tabs-mobile { display: block; }
-    .map-main-wrap { padding: 0 20px 32px; flex-direction: column; }
-    .right-panel { width: 100%; position: static; }
+    .map-main-wrap { padding: 0 20px 0; flex-direction: column; }
+    .right-panel { width: 100% !important; min-width: 0 !important; position: static; box-sizing: border-box; }
+    .right-panel.visible { width: 100% !important; min-width: 0 !important; }
+    .impact-metrics-section { padding-top: 0; }
+    .map-main-wrap:not(.panel-open) + .impact-metrics-section { margin-top: -4rem; }
   }
 
   /* ── INITIATIVES SLIDER ── */
   /* "?"? IMPACT METRICS SECTION "?"? */
   .impact-metrics-section {
-    background: #FCFBF8;
+    background: #FFFFFF;
     padding: 1.5rem 5% 3rem;
+    position: relative;
+    z-index: 10;
     display: flex;
     justify-content: center;
+    transition: margin-top 0.3s ease;
   }
   .impact-metrics-grid {
     display: grid;
@@ -925,7 +931,7 @@ $cmsMapProjects = cms_map_data();
     width: 100%;
   }
   .impact-card {
-    background: #fff;
+    background: #FCFBF8;
     border: 1px solid rgba(0,0,0,0.08);
     border-radius: 12px;
     padding: 2.5rem 1rem;
@@ -969,7 +975,7 @@ $cmsMapProjects = cms_map_data();
 
   #initiatives {
     padding: 4rem 5%;
-    background: #FCFBF8;
+    background: #FFFFFF;
     min-height: 80vh;
     display: flex;
     flex-direction: column;
@@ -995,7 +1001,7 @@ $cmsMapProjects = cms_map_data();
   }
   .initiative-card {
     flex: 0 0 calc(33.333% - 1.34rem);
-    background: #fff;
+    background: #FCFBF8 !important;
     border-radius: 16px;
     border: 1px solid #f0f0f0;
     box-shadow: 0 4px 20px rgba(0,0,0,0.03);
@@ -1010,7 +1016,7 @@ $cmsMapProjects = cms_map_data();
     transform: translateY(-5px);
     box-shadow: 0 8px 30px rgba(0,0,0,0.08);
     border-color: transparent;
-    background: linear-gradient(#fff, #fff) padding-box,
+    background: linear-gradient(#FCFBF8, #FCFBF8) padding-box,
                 linear-gradient(to right, #C69214 0%, #E6C200 35%, #C78207 75%, #D0A208 100%) border-box;
   }
   .card-img {
@@ -1179,7 +1185,7 @@ $cmsMapProjects = cms_map_data();
   /* ── NEWS ── */
   #news {
     padding: 3rem 5%;
-    background: #FCFBF8;
+    background: #FFFFFF;
     min-height: 80vh;
     display: flex;
     flex-direction: column;
@@ -1201,7 +1207,7 @@ $cmsMapProjects = cms_map_data();
     min-height: 420px;
     display: flex;
     flex-direction: column;
-    background: #fff;
+    background: #FCFBF8 !important;
     border: none;
     border-radius: 12px;
     box-shadow: 0 4px 20px rgba(0,0,0,0.03);
@@ -1312,7 +1318,7 @@ $cmsMapProjects = cms_map_data();
   /* ── SPEECHES ── */
   #speeches {
     padding: 4rem 5%;
-    background: #FCFBF8;
+    background: #FFFFFF;
     min-height: 80vh;
     display: flex;
     flex-direction: column;
@@ -1323,10 +1329,11 @@ $cmsMapProjects = cms_map_data();
   }
   .speech-cards {
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
-    margin-top: 3rem;
+    margin-top: 1.5rem;
   }
+  .speeches-slider-controls { display: none; }
   .speech-card {
-    background: #fff;
+    background: #FCFBF8 !important;
     border-radius: 12px;
     box-shadow: 0 4px 20px rgba(0,0,0,0.03);
     overflow: hidden;
@@ -1566,20 +1573,27 @@ $cmsMapProjects = cms_map_data();
     margin-bottom: 1.5rem; 
   }
   .legacy-text .link-arrow {
-    color: var(--gold);
+    background: linear-gradient(to right, #C69214 0%, #E6C200 35%, #C78207 75%, #D0A208 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
     border-bottom: 1px solid var(--gold);
     padding-bottom: 4px;
     font-weight: 600;
+    display: inline-block;
   }
   .legacy-text .link-arrow:hover {
-    color: #fff;
+    background: #fff;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
     border-color: #fff;
   }
 
   /* ── VIDEO TESTIMONIALS ── */
   #testimonials {
     padding: 6rem 5%;
-    background: #fcfbf8;
+    background: #FFFFFF;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1603,13 +1617,16 @@ $cmsMapProjects = cms_map_data();
   .testimonials-slider {
     width: 100%;
     max-width: 1400px;
-    margin-top: 3.5rem;
+    margin-top: 0rem;
+    padding-top: 0rem;
+    padding-bottom: 1rem;
     position: relative;
     overflow: hidden;
   }
   .testimonials-track {
     display: flex;
-    gap: 32px;
+    gap: 16px;
+    padding: 10px 0;
     transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .testimonial-card {
@@ -1621,7 +1638,7 @@ $cmsMapProjects = cms_map_data();
     padding: 0;
     border: none !important;
     box-shadow: none !important;
-    transition: none !important;
+    transition: transform 0.3s ease !important;
   }
   .testimonial-card::after { content: none !important; display: none !important; } 
 
@@ -1662,6 +1679,7 @@ $cmsMapProjects = cms_map_data();
     margin-left: 5px;
   }
   .testimonial-card:hover {
+    transform: translateY(-5px) !important;
     border: none !important;
     outline: none !important;
     box-shadow: none !important;
@@ -1677,13 +1695,14 @@ $cmsMapProjects = cms_map_data();
     text-align: left;
   }
   .test-name {
-    font-family: inherit;
+    font-family: var(--font-body) !important;
     font-size: 1.2rem;
-    font-weight: 700;
+    font-weight: 500;
     color: #000;
     margin-bottom: 0.2rem;
   }
   .test-location {
+    font-family: var(--font-body) !important;
     font-size: 0.9rem;
     font-weight: 500;
     color: var(--gold);
@@ -1693,9 +1712,10 @@ $cmsMapProjects = cms_map_data();
     border: none;
   }
   .test-quote {
+    font-family: 'Fjalla One', sans-serif !important;
     font-size: 1rem;
-    color: #666;
-    font-style: italic;
+    color: #6B7280;
+    font-style: normal;
     line-height: 1.5;
   }
 
@@ -1706,22 +1726,24 @@ $cmsMapProjects = cms_map_data();
     margin-top: 3rem;
   }
   .testimonials-slider .slider-btn {
-    width: 32px;
-    height: 32px;
-    border: 1px solid #ddd;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--border);
     border-radius: 50%;
-    background: transparent;
-    color: #999;
+    background: #fff;
+    cursor: pointer;
+    font-size: 1.1rem;
+    color: var(--navy);
+    transition: all 0.2s;
     display: flex;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
-    transition: all 0.2s;
-    font-size: 0.9rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
   }
   .testimonials-slider .slider-btn:hover {
-    border-color: #666;
-    color: #333;
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
   }
 
   .testimonials-footer-cta { display: none; } /* Hide as per image */
@@ -1729,7 +1751,7 @@ $cmsMapProjects = cms_map_data();
   /* ── CONTACT ── */
   #contact {
     padding: 4rem 5%;
-    background: #FCFBF8;
+    background: #FFFFFF;
     min-height: 80vh;
     display: flex;
     flex-direction: column;
@@ -1741,7 +1763,7 @@ $cmsMapProjects = cms_map_data();
   }
   .contact-info h2 {
     font-family: var(--font-display);
-    font-size: 2rem; font-weight: 700;
+    font-size: 2rem; font-weight: 400;
     color: var(--navy); margin-bottom: 0.5rem;
   }
   .contact-info p {
@@ -1794,7 +1816,7 @@ $cmsMapProjects = cms_map_data();
   .form-group textarea {
     padding: 0.75rem 1rem;
     border: 1px solid var(--border);
-    background: #fff;
+    background: #FCFBF8;
     font-size: 0.88rem;
     color: var(--text-dark);
     font-family: var(--font-body);
@@ -1893,19 +1915,233 @@ $cmsMapProjects = cms_map_data();
     .hero-slide::before { background: rgba(0,0,0,0.08); }
     .hero-arrows { padding: 0 0.9rem; }
     .hero-arrow { width: 38px; height: 38px; }
-    .stats-inner { justify-content: center; }
+    #stats-bar { padding: 3.2rem 5%; }
+    .stats-inner { 
+      display: grid; 
+      grid-template-columns: 1fr 1fr; 
+      gap: 2.5rem 0; 
+    }
     .stat-divider { display: none; }
+    .stats-inner .stat-item {
+      padding: 0.5rem;
+    }
+    .stats-inner .stat-num, .stats-inner .stat-label {
+      white-space: nowrap;
+    }
+    .stats-inner .stat-num { font-size: clamp(1.6rem, 5vw, 2.2rem); }
+    .stats-inner .stat-label { font-size: clamp(0.55rem, 2vw, 0.72rem); }
+    
+    .stats-inner > div:nth-child(1) { border-right: 1px solid rgba(255,255,255,0.12); }
+    .stats-inner > div:nth-child(5) { border-right: 1px solid rgba(255,255,255,0.12); }
     .about-inner,
     .constituency-inner,
     .sports-inner,
     .legacy-inner,
     .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
-    .cards-grid, .speech-cards { grid-template-columns: 1fr; }
-    .track-metrics { grid-template-columns: repeat(2, 1fr); gap: 2rem 0; }
-    .metric-card:nth-child(2n)::before { display: none; }
+    .cards-grid { grid-template-columns: 1fr; }
+    
+    #speeches { overflow: hidden; }
+    .speech-cards { 
+      display: flex; 
+      flex-wrap: nowrap; 
+      overflow: visible; 
+      gap: 1.5rem; 
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); 
+    }
+    .speech-card {
+      flex: 0 0 85%;
+      min-width: 0;
+    }
+    .speeches-slider-controls {
+      display: flex; justify-content: center; gap: 10px; margin-top: 1.5rem;
+    }
+    .speeches-slider-controls .slider-btn {
+      width: 38px; height: 38px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: #fff;
+      cursor: pointer;
+      font-size: 1.1rem;
+      color: var(--navy);
+      transition: all 0.2s;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    .speeches-slider-controls .slider-btn:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+    
+    #track-record { padding: 4rem 2vw; }
+
+    /* SPORTS WING MOBILE OVERRIDES */
+    #sports {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 3rem 5% 2rem;
+    }
+    .sports-inner {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 1rem;
+    }
+    .sports-text {
+      margin-bottom: 0 !important;
+    }
+    .sports-slider {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .sports-slides {
+      flex: 1;
+      align-items: stretch;
+    }
+    .sports-slide {
+      flex: 0 0 100%;
+      height: auto;
+      display: flex;
+      flex-direction: column;
+      border-radius: 1px !important;
+    }
+    .sports-slide > div:first-child {
+      flex: 1;
+      height: auto !important;
+      min-height: 60vh;
+      aspect-ratio: auto !important;
+      position: relative;
+      display: block !important;
+    }
+    .sports-slide img {
+      position: absolute !important;
+      top: 0; left: 0; right: 0; bottom: 0;
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      aspect-ratio: auto !important;
+      content: url('<?= h(site_url("Boss%20Website%20Assets/sports_wing/Sports%20Wing.png")) ?>') !important;
+    }
+    .sports-slide-caption {
+      flex-direction: column;
+      align-items: flex-start !important;
+      padding: 4rem 1.5rem 1rem;
+      gap: 1rem;
+      background: linear-gradient(to top, rgba(13,27,46,0.95) 0%, rgba(13,27,46,0.6) 60%, transparent 100%);
+    }
+    .sports-slide-caption p {
+      font-weight: 300 !important;
+      font-size: 0.85rem !important;
+      color: rgba(255, 255, 255, 0.7) !important;
+      line-height: 1.4 !important;
+    }
+    #sports .section-sub {
+      font-weight: 300 !important;
+      font-size: 0.85rem !important;
+      color: rgba(255, 255, 255, 0.7) !important;
+      line-height: 1.4 !important;
+    }
+    .sports-caption-left {
+      max-width: 100% !important;
+    }
+    .sports-caption-right {
+      align-self: flex-start;
+    }
+    .sports-slide-controls {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      left: 0;
+      right: 0;
+      padding: 0 10px;
+      justify-content: space-between;
+      margin-top: 0;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .sports-ctrl {
+      pointer-events: auto;
+      background: #FFF;
+      color: #0D1B2E;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .sports-footer {
+      width: 100%;
+      margin-top: 1rem;
+    }
+    .sports-footer .btn-white-gold {
+      display: block;
+      width: 100%;
+      text-align: center;
+      border: 1px solid #D0A208;
+    }
+    
+    .track-tabs {
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      margin-left: -2vw;
+      margin-right: -2vw;
+      padding: 0.5rem 2vw 1rem;
+      scroll-snap-type: x mandatory;
+      scroll-padding-left: 2vw;
+    }
+    .track-tabs::-webkit-scrollbar { display: none; }
+    .track-tab {
+      flex-shrink: 0;
+      padding: 0.8rem 1.5rem;
+      font-size: 0.95rem;
+      scroll-snap-align: start;
+    }
+    .track-metrics { 
+      grid-template-columns: repeat(2, 1fr); 
+      gap: 2.5rem 0; 
+      padding-top: 1rem;
+    }
+    .track-metrics .metric-card {
+      padding: 0;
+    }
+    .track-metrics .metric-num { 
+      font-size: clamp(2.2rem, 8vw, 3.5rem); 
+      margin-bottom: 0.2rem;
+    }
+    .track-metrics .metric-label { 
+      font-size: clamp(0.75rem, 3vw, 0.95rem); 
+      white-space: nowrap; 
+      margin-bottom: 0.2rem;
+    }
+    .track-metrics .metric-note { 
+      font-size: clamp(0.6rem, 2.5vw, 0.85rem); 
+      white-space: nowrap; 
+    }
+    /* Vertical divider matches stat grid */
+    .metric-card::before { display: none !important; }
+    
+    .track-metrics > div:nth-child(odd) { 
+      padding: 0 2vw;
+      border-right: 1px solid #EAEAEA !important; 
+    }
+    .track-metrics > div:nth-child(even) { 
+      padding: 0 2vw;
+    }
     .footer-grid { grid-template-columns: 1fr 1fr; }
-    .news-card { flex: 0 0 100%; }
-    .testimonial-card { flex: 0 0 85%; }
+    .news-card { 
+      flex: 0 0 82%; 
+      min-width: 0; 
+      padding: 1.5rem; 
+    }
+    #testimonials { 
+      overflow: hidden; 
+      padding-bottom: 2rem !important; 
+    }
+    #contact { 
+      padding-top: 2rem !important; 
+    }
+    .testimonials-slider { overflow: visible; margin-top: 1rem; padding-top: 0; }
+    .testimonials-track { gap: 0.75rem; }
+    .testimonial-card { flex: 0 0 85%; min-width: 0; }
     #testimonials .section-title { font-size: 2rem; }
     .form-row { grid-template-columns: 1fr; }
     .timeline-bar { flex-wrap: wrap; }
@@ -1917,10 +2153,6 @@ $cmsMapProjects = cms_map_data();
 
   @media (max-width: 600px) {
     .hero-slider { min-height: 500px; }
-    .track-metrics { grid-template-columns: repeat(2, 1fr); gap: 1.5rem 0; }
-    .track-tabs { flex-wrap: wrap; gap: 0.5rem; padding: 0 0.5rem; }
-    .track-tab { padding: 0.8rem 1rem; font-size: 0.85rem; flex: 1 1 calc(50% - 0.5rem); text-align: center; }
-    .metric-num { font-size: 3.5rem; }
     .footer-grid { grid-template-columns: 1fr; }
   }
 
@@ -2133,15 +2365,15 @@ $cmsMapProjects = cms_map_data();
   <!-- Back Signature Layer (Red Fill) -->
   <div class="about-signature-wrap-back">
     <div class="sig-anim-container">
-      <img class="about-sig-img sig-back" src="<?= asset_public_url('Boss Website Assets/Home/About/Boss Signature.png') ?>" alt="Boss Signature Background">
+      <img class="about-sig-img sig-back" src="<?= asset_public_url('Boss Website Assets/Home/About/boss_signature2.png') ?>" alt="Boss Signature Background">
     </div>
   </div>
   
-  <div class="about-content-left reveal reveal-delay-1">
+  <div class="about-content-left reveal slide-up-overshoot reveal-delay-1">
     <blockquote class="about-quote-large">
-      "PUBLIC SERVICE IS NOT A<br class="desktop-br"> 
-      PROFESSION. IT IS A CALLING THAT<br class="desktop-br"> 
-      DEMANDS EVERYTHING YOU HAVE,<br class="desktop-br"> 
+      "PUBLIC SERVICE IS NOT A<br class="desktop-br">
+      PROFESSION. IT IS A CALLING THAT<br class="desktop-br">
+      DEMANDS EVERYTHING YOU HAVE,<br class="desktop-br">
       EVERY SINGLE DAY."
     </blockquote>
   </div>
@@ -2153,8 +2385,8 @@ $cmsMapProjects = cms_map_data();
   <!-- Front Signature Layer (4% Red Fill, 50% Black Stroke) -->
   <div class="about-signature-wrap-front">
     <div class="sig-anim-container">
-      <img class="about-sig-img sig-front-fill" src="<?= asset_public_url('Boss Website Assets/Home/About/Boss Signature.png') ?>" alt="Boss Signature Overlay Fill">
-      <img class="about-sig-img sig-front-stroke" src="<?= asset_public_url('Boss Website Assets/Home/About/Boss Signature.png') ?>" alt="Boss Signature Overlay Stroke">
+      <img class="about-sig-img sig-front-fill" src="<?= asset_public_url('Boss Website Assets/Home/About/boss_signature2.png') ?>" alt="Boss Signature Overlay Fill">
+      <img class="about-sig-img sig-front-stroke" src="<?= asset_public_url('Boss Website Assets/Home/About/boss_signature2.png') ?>" alt="Boss Signature Overlay Stroke">
     </div>
   </div>
 
@@ -2194,28 +2426,6 @@ $cmsMapProjects = cms_map_data();
       <div class="stat-label">Union Minister</div>
     </div>
   </div>
-
-  <!-- SVG Filters for Signature Coloring -->
-  <svg style="position: absolute; width: 0; height: 0; overflow: hidden;" aria-hidden="true">
-    <defs>
-      <!-- Force pixels to #D11515 -->
-      <filter id="filter-red">
-        <feColorMatrix type="matrix" values="
-          0 0 0 0 0.8196
-          0 0 0 0 0.0823
-          0 0 0 0 0.0823
-          0 0 0 1 0" />
-      </filter>
-      <!-- Force pixels to #FFFFFF -->
-      <filter id="filter-white">
-        <feColorMatrix type="matrix" values="
-          0 0 0 0 1
-          0 0 0 0 1
-          0 0 0 0 1
-          0 0 0 1 0" />
-      </filter>
-    </defs>
-  </svg>
 </div>
 
 <!-- REACH MP -->
@@ -2735,6 +2945,10 @@ $cmsMapProjects = cms_map_data();
     <p style="grid-column:1/-1;text-align:center;color:var(--text-light);padding:2rem;">Manage speeches in <a href="<?= h(site_url('admin/manage_speeches.php')) ?>">Admin</a>.</p>
     <?php endif; ?>
   </div>
+  <div class="speeches-slider-controls">
+    <button class="slider-btn" onclick="slideSpeeches(-1)">‹</button>
+    <button class="slider-btn" onclick="slideSpeeches(1)">›</button>
+  </div>
   <div class="track-cta reveal" style="text-align:center;margin-top:4rem;">
     <a href="speeches.php" class="view-all-speeches">View All Speeches →</a>
   </div>
@@ -3121,6 +3335,75 @@ $cmsMapProjects = cms_map_data();
     track.style.transform = `translateX(-${newsIndex * cardW}px)`;
   }
 
+  // Touch Support for News Slider
+  let newsTouchStartX = 0;
+  let newsTouchEndX = 0;
+  const newsTrackEl = document.getElementById('newsTrack');
+
+  if (newsTrackEl) {
+    newsTrackEl.addEventListener('touchstart', e => {
+      newsTouchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    newsTrackEl.addEventListener('touchend', e => {
+      newsTouchEndX = e.changedTouches[0].screenX;
+      handleNewsSwipe();
+    }, { passive: true });
+  }
+
+  function handleNewsSwipe() {
+    const swipeThreshold = 50;
+    if (newsTouchStartX - newsTouchEndX > swipeThreshold) {
+      slideNews(1); // Swipe Left (Next)
+    } else if (newsTouchEndX - newsTouchStartX > swipeThreshold) {
+      slideNews(-1); // Swipe Right (Prev)
+    }
+  }
+
+  // ── SPEECHES SLIDER (Mobile Only) ──
+  let speechesIndex = 0;
+  function slideSpeeches(dir) {
+    if (window.innerWidth > 1024) return;
+    const track = document.querySelector('.speech-cards');
+    if (!track) return;
+    const cards = track.querySelectorAll('.speech-card');
+    if (!cards.length) return;
+    
+    const max = Math.max(0, cards.length - 1);
+    speechesIndex = Math.max(0, Math.min(speechesIndex + dir, max));
+    const cardW = cards[0].offsetWidth + 24;
+    track.style.transform = `translateX(-${speechesIndex * cardW}px)`;
+  }
+
+  let speechesTouchStartX = 0;
+  let speechesTouchEndX = 0;
+  const speechesTrackEl = document.querySelector('.speech-cards');
+
+  if (speechesTrackEl) {
+    speechesTrackEl.addEventListener('touchstart', e => {
+      if (window.innerWidth > 1024) return;
+      speechesTouchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    speechesTrackEl.addEventListener('touchend', e => {
+      if (window.innerWidth > 1024) return;
+      speechesTouchEndX = e.changedTouches[0].screenX;
+      const swipeThreshold = 50;
+      if (speechesTouchStartX - speechesTouchEndX > swipeThreshold) {
+        slideSpeeches(1);
+      } else if (speechesTouchEndX - speechesTouchStartX > swipeThreshold) {
+        slideSpeeches(-1);
+      }
+    }, { passive: true });
+  }
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 1024 && speechesTrackEl) {
+      speechesTrackEl.style.transform = '';
+      speechesIndex = 0;
+    }
+  });
+
   // ── SPORTS SLIDER ──
   let sportsIndex = 0;
   function slideSports(dir) {
@@ -3139,8 +3422,31 @@ $cmsMapProjects = cms_map_data();
     const visible = window.innerWidth < 768 ? 1 : window.innerWidth < 1024 ? 2 : 3;
     const max = Math.max(0, cards.length - visible);
     testimonialIndex = Math.max(0, Math.min(testimonialIndex + dir, max));
-    const cardW = cards[0].offsetWidth + 32;
+    const gap = window.innerWidth <= 900 ? 12 : 16;
+    const cardW = cards[0].offsetWidth + gap;
     track.style.transform = `translateX(-${testimonialIndex * cardW}px)`;
+  }
+
+  let testimonialTouchStartX = 0;
+  let testimonialTouchEndX = 0;
+  const testimonialTrackEl = document.getElementById('testimonialTrack');
+
+  if (testimonialTrackEl) {
+    testimonialTrackEl.addEventListener('touchstart', e => {
+      if (window.innerWidth > 1024) return;
+      testimonialTouchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    testimonialTrackEl.addEventListener('touchend', e => {
+      if (window.innerWidth > 1024) return;
+      testimonialTouchEndX = e.changedTouches[0].screenX;
+      const swipeThreshold = 50;
+      if (testimonialTouchStartX - testimonialTouchEndX > swipeThreshold) {
+        slideTestimonial(1); // Swipe Left
+      } else if (testimonialTouchEndX - testimonialTouchStartX > swipeThreshold) {
+        slideTestimonial(-1); // Swipe Right
+      }
+    }, { passive: true });
   }
 
   // ── FEATURED INITIATIVES SLIDER ──
@@ -3276,6 +3582,16 @@ $cmsMapProjects = cms_map_data();
   // ── CONSTITUENCY MAP (Dynamic from DB) ──
   const DATA = <?= json_encode(cms_map_data()) ?>;
 
+  // Fallback names so panel always shows correct constituency even with no project data
+  const CONST_NAMES = {
+    "annanagar": { name: "Anna Nagar", region: "North-Central Chennai" },
+    "villivakkam": { name: "Villivakkam", region: "North-West Chennai" },
+    "egmore": { name: "Egmore (SC)", region: "Central Chennai" },
+    "thousandlights": { name: "Thousand Lights", region: "South-Central Chennai" },
+    "ct": { name: "Chepauk-Triplicane", region: "East-Central Chennai" },
+    "harbour": { name: "Harbour", region: "East Chennai" }
+  };
+
   const CAT_COLORS = {
     "Parks & Sports":"#10B981","Education":"#22C55E","Health":"#EF4444",
     "Digital":"#AB44EF","Roads":"#3B82F6","Water & Drainage":"#0891B2"
@@ -3386,16 +3702,24 @@ $cmsMapProjects = cms_map_data();
 
   function renderProjects(id) {
     const periodData = DATA[curPeriod];
-    if (!periodData || !periodData[id]) return;
-    const d = periodData[id];
-    const f = filt === "all" ? d.projects : d.projects.filter(p => p.cat === filt);
+    const d = periodData && periodData[id] ? periodData[id] : null;
 
-    document.getElementById("constName").textContent = d.name;
-    document.getElementById("constRegion").textContent = d.region;
-    document.getElementById("constCount").textContent = f.length + " Project" + (f.length !== 1 ? "s" : "");
+    // Always update the panel header — use fallback names if no project data exists
+    const fallback = CONST_NAMES[id] || { name: id, region: "Central Chennai" };
+    document.getElementById("constName").textContent = d ? d.name : fallback.name;
+    document.getElementById("constRegion").textContent = d ? d.region : fallback.region;
 
     const list = document.getElementById("projectList");
     list.innerHTML = "";
+
+    if (!d || !d.projects || d.projects.length === 0) {
+      document.getElementById("constCount").textContent = "0 Projects";
+      list.innerHTML = `<div style="text-align:center;padding:24px;color:#6D6D6D;font-size:13px;">No projects found for this constituency in the selected period</div>`;
+      return;
+    }
+
+    const f = filt === "all" ? d.projects : d.projects.filter(p => p.cat === filt);
+    document.getElementById("constCount").textContent = f.length + " Project" + (f.length !== 1 ? "s" : "");
 
     if (f.length === 0) {
       list.innerHTML = `<div style="text-align:center;padding:24px;color:#6D6D6D;font-size:13px;">No projects in this category</div>`;

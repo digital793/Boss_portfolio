@@ -408,7 +408,7 @@ if (!isset($activePage)) {
   /* Global Overflow and Typography Optimization for Translations */
   html, body {
     max-width: 100vw;
-    overflow-x: hidden !important;
+    overflow-x: clip !important;
     position: relative;
     width: 100%;
     margin: 0;
@@ -448,7 +448,7 @@ if (!isset($activePage)) {
   h3 { font-size: clamp(1.4rem, 6vw, 2.2rem) !important; }
   
   /* Specific Fix for Home Metrics and Press Page Sections */
-  .track-metrics, .press-kit-grid, .press-guidelines-grid, .constituency-stats {
+  .press-kit-grid, .press-guidelines-grid, .constituency-stats {
     display: grid !important;
     grid-template-columns: 1fr !important;
     width: 100% !important;
@@ -456,11 +456,19 @@ if (!isset($activePage)) {
   }
   
   @media (min-width: 601px) {
-    .track-metrics, .constituency-stats { grid-template-columns: repeat(2, 1fr) !important; }
+    .constituency-stats { grid-template-columns: repeat(2, 1fr) !important; }
+  }
+  
+  @media (min-width: 901px) {
+    .track-metrics {
+      display: grid !important;
+      grid-template-columns: repeat(4, 1fr) !important;
+      width: 100% !important;
+      gap: 1.5rem !important;
+    }
   }
   
   @media (min-width: 1025px) {
-    .track-metrics { grid-template-columns: repeat(4, 1fr) !important; }
     .constituency-stats { grid-template-columns: repeat(2, 1fr) !important; }
     .press-kit-grid, .press-guidelines-grid { grid-template-columns: 1fr 1fr !important; }
   }
@@ -659,6 +667,18 @@ if (!isset($activePage)) {
     transform: translateY(20px);
   }
 
+  .slide-up-overshoot {
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22,1,0.36,1);
+  }
+  .slide-up-overshoot:not(.visible) {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  .slide-up-overshoot.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
   .initiative-card, .speech-card, .news-card, .project-card, .voice-card, .beyond-card, .ack-card, .testimonial-card, .map-card, .filter-card, .projects-card, .stat-card, .sports-card, .press-item {
     background: #fff;
     border: 1.5px solid rgba(201,144,43,0.1);
@@ -755,6 +775,7 @@ if (!isset($activePage)) {
     justify-content: center;
     z-index: 3;
     pointer-events: none;
+    mix-blend-mode: multiply;
   }
 
   .sig-anim-container {
@@ -776,27 +797,23 @@ if (!isset($activePage)) {
   }
 
   .sig-back {
-    /* Solid D11515 red with black stroke */
-    filter: url('#filter-red') 
-            drop-shadow(1px 0 0 black) drop-shadow(-1px 0 0 black) drop-shadow(0 1px 0 black) drop-shadow(0 -1px 0 black);
+    /* Solid red image, no additional stroke needed since the image has its own edges */
   }
 
   .sig-front-fill {
-    /* 4% D11515 red fill, no stroke */
-    filter: url('#filter-red');
-    opacity: 0.04;
+    /* Hidden to ensure the middle is transparent over the boss */
+    display: none;
   }
 
   .sig-front-stroke {
     position: absolute;
     inset: 0;
-    /* White fill + 50% black stroke -> multiply makes white transparent */
+    /* Turns the image white, and uses 4 safe drop-shadows to create a thick red stroke */
     filter: url('#filter-white') 
-            drop-shadow(1px 0 0 rgba(0,0,0,0.5)) 
-            drop-shadow(-1px 0 0 rgba(0,0,0,0.5)) 
-            drop-shadow(0 1px 0 rgba(0,0,0,0.5)) 
-            drop-shadow(0 -1px 0 rgba(0,0,0,0.5));
-    mix-blend-mode: multiply;
+            drop-shadow(2px 0 0 #D11515) 
+            drop-shadow(-2px 0 0 #D11515) 
+            drop-shadow(0 2px 0 #D11515) 
+            drop-shadow(0 -2px 0 #D11515);
   }
 
   .about-content-left {
@@ -809,7 +826,7 @@ if (!isset($activePage)) {
   }
   .about-quote-large {
     font-family: 'Fjalla One', sans-serif;
-    font-size: clamp(1.2rem, 1.8vw, 2rem);
+    font-size: clamp(1.5rem, 2vw, 2.5rem);
     color: #1A2332;
     line-height: 1.15;
     text-transform: uppercase;
@@ -851,7 +868,7 @@ if (!isset($activePage)) {
   .about-bottom-content p {
     font-family: 'Instrument Sans', sans-serif;
     font-weight: 500;
-    font-size: 0.75rem;
+    font-size: clamp(0.9rem, 1vw, 1.1rem);
     color: #ffffff;
     line-height: 1.6;
     margin-bottom: 20px;
@@ -859,7 +876,7 @@ if (!isset($activePage)) {
   .about-link-gold {
     font-family: 'Public Sans', sans-serif;
     font-weight: 600;
-    font-size: 0.85rem;
+    font-size: 1rem;
     background: linear-gradient(to right, #C69214 0%, #E6C200 35%, #C78207 75%, #D0A208 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -898,6 +915,31 @@ if (!isset($activePage)) {
     }
     .about-bottom-bar {
       padding: 24px 20px;
+    }
+    .about-bottom-content p {
+      font-size: 1.1rem;
+    }
+    .about-link-gold {
+      font-size: 1.2rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    footer {
+      background-size: cover !important;
+      background-position: 15% 16% !important;
+      padding: 3rem 5% 4rem !important;
+    }
+    .footer-grid {
+      grid-template-columns: 1.4fr 1fr !important;
+      gap: 2rem !important;
+    }
+    .footer-col:nth-child(1),
+    .footer-col:nth-child(4) {
+      grid-column: 1 / -1 !important;
+    }
+    .footer-col ul {
+      gap: 0.5rem !important;
     }
   }
 </style>
@@ -1391,3 +1433,31 @@ if (!isset($activePage)) {
   }
 </script>
 
+<!-- SVG Filters for Signature Coloring (Global) -->
+<svg style="position: absolute; width: 0; height: 0; overflow: hidden;" aria-hidden="true">
+  <defs>
+    <!-- Force pixels to #D11515 -->
+    <filter id="filter-red">
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.8196
+        0 0 0 0 0.0823
+        0 0 0 0 0.0823
+        0 0 0 1 0" />
+    </filter>
+    <!-- Force pixels to #FFFFFF -->
+    <filter id="filter-white">
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 1
+        0 0 0 0 1
+        0 0 0 0 1
+        0 0 0 1 0" />
+    </filter>
+    <!-- Creates a perfect 2px red outline around the signature -->
+    <filter id="red-outline">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="dilated" />
+      <feComposite in="dilated" in2="SourceAlpha" operator="out" result="outline" />
+      <feFlood flood-color="#D11515" result="redColor" />
+      <feComposite in="redColor" in2="outline" operator="in" />
+    </filter>
+  </defs>
+</svg>
