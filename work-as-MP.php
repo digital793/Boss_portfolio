@@ -675,6 +675,8 @@ $projectsJs = array_map(function($r) {
     .map-tabs-nav { padding: 0 20px; top: 0; }
     .map-main-wrap { padding: 0 20px 60px; flex-direction: column; }
     .right-panel { width: 100%; position: static; }
+    .right-panel:not(.visible) { display: none; }
+    .right-panel.visible { display: flex; }
   }
 
   .btn-view-map:hover { opacity: 0.9; }

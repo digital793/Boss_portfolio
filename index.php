@@ -907,7 +907,8 @@ $cmsMapProjects = cms_map_data();
     .map-tabs-mobile { display: block; }
     .map-main-wrap { padding: 0 20px 0; flex-direction: column; }
     .right-panel { width: 100% !important; min-width: 0 !important; position: static; box-sizing: border-box; }
-    .right-panel.visible { width: 100% !important; min-width: 0 !important; }
+    .right-panel:not(.visible) { display: none !important; }
+    .right-panel.visible { display: flex !important; width: 100% !important; min-width: 0 !important; }
     .impact-metrics-section { padding-top: 0; }
     .map-main-wrap:not(.panel-open) + .impact-metrics-section { margin-top: -4rem; }
   }
