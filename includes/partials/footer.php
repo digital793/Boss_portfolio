@@ -443,7 +443,7 @@ if (!isset($activePage)) {
   }
 
   /* Robust Typography Scaling */
-  h1, .hero-title { font-size: clamp(2.2rem, 10vw, 4.5rem) !important; line-height: 1.1 !important; }
+  h1 { font-size: clamp(2.2rem, 10vw, 4.5rem) !important; line-height: 1.1 !important; }
   h2, .section-title { font-size: clamp(1.8rem, 8vw, 3rem) !important; line-height: 1.2 !important; }
   h3 { font-size: clamp(1.4rem, 6vw, 2.2rem) !important; }
   

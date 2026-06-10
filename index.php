@@ -78,36 +78,36 @@ $cmsMapProjects = cms_map_data();
 
   /* Overlay for contrast */
   .hero-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(6,10,14,0.24) 0%, rgba(6,10,14,0.5) 100%);
-    z-index: 1;
+    display: none;
   }
 
   .hero-content {
     position: absolute;
     z-index: 2;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    max-width: 1100px;
-    color: #fff;
-    text-align: center;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.65); /* The dark shadow over the video */
+    mix-blend-mode: multiply; /* This allows the white text to punch a hole */
     display: flex;
     flex-direction: column;
-    gap: 0.6rem;
+    justify-content: flex-end;
     align-items: center;
+    padding-bottom: 20px;
+    overflow: hidden;
   }
 
   .hero-title {
     font-family: 'Fjalla One', sans-serif;
-    font-size: clamp(4rem, 10vw, 180px);
+    font-size: 12vw !important;
+    white-space: nowrap;
     line-height: 1;
     font-weight: 400;
-    color: #fff;
+    color: #fff !important; /* Pure white acts as a transparent window in multiply mode */
+    -webkit-text-stroke: 0;
     text-transform: uppercase;
     letter-spacing: 0;
-    text-shadow: 0 12px 32px rgba(0,0,0,0.65);
+    text-shadow: none;
     margin: 0;
     font-style: normal;
   }
@@ -124,7 +124,6 @@ $cmsMapProjects = cms_map_data();
   .hero-arrows, .hero-dots { display: none !important; }
 
   @media (max-width: 768px) {
-    .hero-title { font-size: 1.6rem; }
     .hero-content { bottom: 16px; }
   }
 
@@ -2310,21 +2309,22 @@ $cmsMapProjects = cms_map_data();
 <!-- HERO -->
 <section id="hero">
   <?php
-    // Prefer a featured hero if available, otherwise use the first entry
-    $heroRow = cms_featured_by_flag('hero_banners') ?? ($cmsHero[0] ?? null);
-    $mediaType = (string) ($heroRow['media_type'] ?? 'image');
-    $deskImg = $heroRow && $mediaType !== 'none' ? cms_media_img($heroRow) : '';
-    $mobImg = $heroRow && !empty($heroRow['mobile_image_path']) ? asset_public_url($heroRow['mobile_image_path']) : $deskImg;
-    $videoUrl = $mediaType === 'video' ? ($heroRow['video_url'] ?? '') : '';
-    $isLocalVideo = $videoUrl !== '' && !str_starts_with($videoUrl, 'http');
-    $titleText = $heroRow['title'] ?? '';
-    $subtitleText = $heroRow['subtitle'] ?? '';
+    // Hardcoded Hero override
+    $mediaType = 'video';
+    $deskImg = '';
+    $mobImg = '';
+    $videoUrl = 'Boss%20Website%20Assets/Home/Hero/videoplayback.mp4';
+    $mobVideoUrl = 'Boss%20Website%20Assets/Home/Hero/Mobile/hero_vid.mp4';
+    $isLocalVideo = true;
+    $titleText = 'dayanidhi maran';
+    $subtitleText = '';
   ?>
 
   <div class="hero-single">
     <?php if ($mediaType === 'video' && !empty($videoUrl)): ?>
       <?php if (str_contains($videoUrl, '.mp4') || str_ends_with($videoUrl, '.mp4')): ?>
         <video id="heroVideo" autoplay muted loop playsinline>
+          <source src="<?= h($isLocalVideo ? asset_public_url($mobVideoUrl) : $mobVideoUrl) ?>" media="(max-width: 768px)" type="video/mp4">
           <source src="<?= h($isLocalVideo ? asset_public_url($videoUrl) : $videoUrl) ?>" type="video/mp4">
           Your browser does not support the video tag.
         </video>
