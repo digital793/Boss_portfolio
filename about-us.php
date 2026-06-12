@@ -39,12 +39,20 @@ $abVoices = cms_list('voices_trust', 24);
 
     html { scroll-behavior: smooth; }
     body { font-family: var(--font-body); background: var(--cream); color: var(--text-dark); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    .mobile-br { display: none; }
+    .mobile-quote { display: none; }
+    @media (max-width: 960px) {
+      body { background-color: #ffffff !important; }
+      .hide-on-mobile { display: none !important; }
+      .mobile-quote { display: block; }
+      .desktop-quote { display: none; }
+    }
 
     /* ── NAV (Styles moved to shared footer) ── */
 
     /* ── HERO / INTRO ── */
     .about-hero {
-      background: url('<?= asset_public_url("Boss Website Assets/About us/About_bg_pattern.png") ?>') center/cover no-repeat;
+      background: url('<?= asset_public_url("Boss Website Assets/About us/About_bg_pattern.png") ?>') center/cover no-repeat !important;
       padding: 120px 0 0;
       position: relative;
     }
@@ -70,10 +78,10 @@ $abVoices = cms_list('voices_trust', 24);
       display: inline-block;
     }
     .about-name {
-      font-family: var(--font-display);
+      font-family: 'Fjalla One', sans-serif;
       font-size: clamp(32px, 5vw, 56px);
-      font-weight: 700;
-      color: var(--navy);
+      font-weight: 400;
+      color: #000000;
       margin-bottom: 24px;
       line-height: 1.1;
       text-transform: uppercase;
@@ -157,12 +165,14 @@ $abVoices = cms_list('voices_trust', 24);
     }
     .signature-overlay {
       position: absolute;
-      bottom: 0;
+      bottom: 25%;
       left: 50%;
-      transform: translateX(-50%);
-      width: 120%;
+      transform: translateX(-50%) scale(1.5);
+      width: 2800px;
+      max-width: none;
       z-index: 3;
       pointer-events: none;
+      transform-origin: center bottom;
     }
 
     @media (max-width: 960px) {
@@ -172,7 +182,7 @@ $abVoices = cms_list('voices_trust', 24);
       }
       .about-hero-inner {
         display: block;
-        padding: 0;
+        padding: 0 24px;
       }
       .about-visual-stats {
         display: grid;
@@ -195,11 +205,26 @@ $abVoices = cms_list('voices_trust', 24);
         width: 100%;
         max-width: 340px;
       }
+      .mobile-br { display: block; }
       .about-header-content {
         grid-column: 1 / -1;
         grid-row: 2;
-        padding: 0 24px;
+        padding: 0;
         margin-bottom: 40px;
+        text-align: center;
+      }
+      .about-name {
+        font-family: 'Fjalla One', sans-serif;
+        font-size: clamp(24px, 8vw, 36px);
+        font-weight: 400;
+        color: #000000;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+      }
+      .about-bio {
+        margin-left: auto;
+        margin-right: auto;
+        text-align: left;
       }
       .about-stats-left {
         grid-column: 1;
@@ -221,11 +246,13 @@ $abVoices = cms_list('voices_trust', 24);
         text-align: center;
       }
       .signature-overlay {
-        width: 140px;
-        bottom: 10px;
-        right: 0;
+        width: 250%;
+        max-width: 1000px;
+        bottom: 30%;
+        left: 50%;
+        transform: translateX(-50%);
+        right: auto;
       }
-      .about-name { font-size: 32px; }
     }
 
     /* ── OATH SECTION ── */
@@ -398,8 +425,7 @@ $abVoices = cms_list('voices_trust', 24);
     .timeline-mobile-nav {
       display: none;
       align-items: center;
-      justify-content: center;
-      gap: 30px;
+      justify-content: space-between;
       margin-bottom: 30px;
     }
     .tm-nav-btn {
@@ -416,10 +442,10 @@ $abVoices = cms_list('voices_trust', 24);
       font-size: 18px;
     }
     .tm-current-year {
-      font-family: var(--font-display);
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--navy);
+      font-family: 'Fjalla One', sans-serif;
+      font-size: 28px;
+      font-weight: 400;
+      color: #181F68;
     }
 
     /* Content Display */
@@ -462,7 +488,7 @@ $abVoices = cms_list('voices_trust', 24);
       transition: opacity 0.4s ease;
     }
     .tc-info {
-      padding: 0;
+      padding: 0 40px 0 0;
       position: relative;
     }
     .tc-title {
@@ -480,7 +506,6 @@ $abVoices = cms_list('voices_trust', 24);
       line-height: 1.8;
       color: var(--text-mid);
       margin-bottom: 30px;
-      max-width: 500px;
     }
     .tc-year-outline {
       font-family: var(--font-display);
@@ -493,7 +518,8 @@ $abVoices = cms_list('voices_trust', 24);
     }
 
     @media (max-width: 850px) {
-      .timeline-section { height: 500vh; } /* More scroll for mobile to read text */
+      .timeline-section { height: auto !important; }
+      .timeline-sticky-wrap { position: relative !important; height: auto !important; padding-top: 40px; padding-bottom: 40px; }
       .timeline-nav-wrap { display: none; }
       .timeline-mobile-nav { display: flex; }
       .timeline-slide {
@@ -504,9 +530,10 @@ $abVoices = cms_list('voices_trust', 24);
         padding-bottom: 40px;
       }
       .tc-visual { order: -1; max-width: 320px; aspect-ratio: 4/3; }
-      .tc-year-outline { font-size: 60px; margin-top: -20px; }
+      .tc-year-outline { display: none; }
       .tc-title { font-size: 24px; margin-bottom: 12px; }
       .tc-desc { font-size: 14px; margin-bottom: 20px; }
+      .tc-info { padding: 0; }
     }
 
     /* ── EDUCATION ── */
@@ -517,9 +544,10 @@ $abVoices = cms_list('voices_trust', 24);
     }
     .edu-sub { font-size: 14px; color: var(--text-mid); max-width: 480px; margin: 0 auto 40px; }
     .edu-separator { width: 100%; height: 1px; background: #DDDDDD; margin-bottom: 48px; }
-    .edu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 48px 80px; max-width: 900px; margin: 0 auto; margin-bottom: 48px; padding-left: 80px; padding-right: 40px; }
+    .edu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 48px 80px; max-width: 900px; margin: 0 auto; margin-bottom: 48px; padding-left: 160px; padding-right: 0px; }
     .edu-item { padding: 0; text-align: left; }
     .edu-num { 
+      font-family: 'Fjalla One', sans-serif;
       font-size: 13px; 
       background: linear-gradient(to right, #C69214 0%, #E6C200 35%, #C78207 75%, #D0A208 100%);
       -webkit-background-clip: text;
@@ -546,309 +574,437 @@ $abVoices = cms_list('voices_trust', 24);
     .edu-inst { font-family: 'Instrument Sans', sans-serif; font-size: 13px; color: #9A9A9A; }
 
     .edu-quote-section {
-      background-color: var(--cream);
+      background-color: var(--white);
       background-image: url('<?= asset_public_url("Boss Website Assets/About us/quote_bg_pattern.png") ?>');
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
       padding: 100px 24px;
     }
-    .edu-quote-wrap { margin: 0 auto; max-width: 900px; text-align: left; }
+    .edu-quote-wrap { margin: 0 auto; width: fit-content; max-width: 100%; text-align: left; position: relative; padding-bottom: 40px; transform: translateX(-100px); }
     .edu-quote-line { display: flex; align-items: flex-start; gap: 16px; }
-    .edu-quote-icon { font-size: 40px; color: #000000; line-height: 1; font-family: Georgia; flex-shrink: 0; }
-    .edu-quote { font-family: 'Fjalla One', sans-serif; font-size: clamp(24px, 4vw, 36px); font-weight: 400; color: #181F68; line-height: 1.3; margin-bottom: 20px; text-transform: uppercase; }
-    .edu-attr { font-size: 14px; color: #000000; text-align: right; }
+    .edu-quote-icon { font-size: 60px; color: #000000; line-height: 1; font-family: Georgia; flex-shrink: 0; }
+    .edu-quote { font-family: 'Fjalla One', sans-serif; font-size: clamp(32px, 5.5vw, 52px); font-weight: 400; color: #181F68; line-height: 1.3; margin-bottom: 0; text-transform: uppercase; }
+    .edu-quote-section.visible .stagger-line {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .edu-quote-section.visible .stagger-line:nth-child(1) { transition-delay: 0.2s; }
+    .edu-quote-section.visible .stagger-line:nth-child(3) { transition-delay: 0.4s; }
+    .edu-attr { font-size: 18px; color: #000000; text-align: right; position: absolute; right: -160px; bottom: 0; margin-bottom: 0; }
 
     /* ── TRACK RECORD ── */
-    .track-section {
-      background: var(--cream);
-      padding: 72px 48px;
+    #track-record {
+      padding: 4rem 5%;
+      background: #fff;
+      min-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
-    .track-inner { max-width: 1120px; margin: 0 auto; }
-    .track-header { text-align: center; margin-bottom: 32px; }
-    .track-header .section-eyebrow { text-align: center; }
-    .track-header h2 { font-family: var(--font-display); font-size: clamp(24px, 3vw, 34px); font-weight: 700; color: var(--navy); margin-bottom: 6px; }
-    .track-header p { font-size: 14px; color: var(--text-mid); }
-    .track-tabs { display: flex; gap: 10px; justify-content: center; margin-bottom: 40px; }
-    .track-tabs-mobile { display: none; width: 100%; max-width: 300px; margin: 0 auto 32px; }
-    .track-tabs-mobile select {
-      width: 100%; height: 42px; background: #fff; border: 1px solid rgba(13,27,42,0.1); border-radius: 8px;
-      color: var(--navy); padding: 0 12px; font-family: var(--font-body); font-size: 14px;
-      outline: none; cursor: pointer; appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230D1B2A' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
-      background-repeat: no-repeat; background-position: right 14px center;
+    .track-inner {
+      max-width: 1200px; margin: 0 auto; width: 100%;
     }
-    .track-tab { background: none; border: 1.5px solid var(--border); border-radius: 20px; padding: 8px 22px; font-size: 13px; font-family: var(--font-body); font-weight: 500; color: var(--text-mid); cursor: pointer; transition: all var(--transition); }
-    .track-tab.active { background: var(--gold-gradient); border: none; color: var(--white); font-weight: 600; }
-    .track-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--white); margin-bottom: 28px; }
-    .track-stat { padding: 32px 24px; text-align: center; border-right: 1px solid var(--border); }
-    .track-stat:last-child { border-right: none; }
-    .track-stat .val { 
-      font-family: var(--font-display); 
-      font-size: 40px; 
-      font-weight: 700; 
+    .section-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+    .section-eyebrow {
+      font-family: 'Public Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
       background: var(--gold-gradient);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      line-height: 1; 
-      margin-bottom: 6px; 
+      color: transparent;
+      display: inline-block;
+      margin-bottom: 1.2rem;
     }
-    .track-stat .lbl { font-size: 13px; color: var(--text-dark); font-weight: 500; margin-bottom: 3px; }
-    .track-stat .sub { font-size: 11px; color: var(--text-light); }
-    .track-cta { text-align: center; }
+    .section-title {
+      font-family: 'Fjalla One', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: #0D1B2A;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+    .section-sub {
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: rgba(109, 109, 109, 0.6);
+      letter-spacing: 0;
+    }
+    .track-tabs {
+      display: flex; justify-content: center; gap: 1rem;
+      margin-bottom: 3.5rem;
+      flex-wrap: wrap;
+    }
+    .track-tab {
+      padding: 1.2rem 2rem;
+      border: 1px solid #949494;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      background: #fff;
+      color: #787575;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .track-tab.active, .track-tab:hover {
+      background: var(--navy);
+      border-color: #F1A929;
+    }
+    .track-tab .tab-text {
+      transition: all 0.2s;
+    }
+    .track-tab.active .tab-text, .track-tab:hover .tab-text {
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+    .track-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      max-width: 1100px; margin: 0 auto 2.5rem;
+    }
+    .metric-card {
+      text-align: center;
+      padding: 1.5rem 0;
+      position: relative;
+      overflow: hidden;
+      background: transparent !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      border: none !important;
+      transform: none !important;
+    }
+    .metric-card:hover {
+      transform: none !important;
+      box-shadow: none !important;
+    }
+    .metric-card:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 15%;
+      bottom: 15%;
+      width: 2px;
+      background: #EAEAEA;
+    }
+    .metric-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--gold-gradient);
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+    .metric-card:hover::after { transform: scaleX(1); }
+    .metric-num {
+      font-family: 'Fjalla One', sans-serif;
+      font-size: 6.5rem;
+      font-weight: 400;
+      color: #181F68;
+      line-height: 1;
+      display: inline-block;
+      margin-bottom: 0.8rem;
+    }
+    .metric-label {
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #000;
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+    .metric-note {
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 0.85rem;
+      color: #747474;
+      display: block;
+    }
+    @media (max-width: 992px) {
+      .track-metrics { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+      .metric-card:nth-child(2)::before { display: none; }
+    }
     .btn-metrics { 
       background: var(--gold-gradient); 
       color: var(--white); border: none; border-radius: 4px; padding: 12px 28px; font-size: 13.5px; font-weight: 600; font-family: var(--font-body); cursor: pointer; letter-spacing: 0.04em; transition: opacity var(--transition); 
     }
     .btn-metrics:hover { opacity: 0.9; }
 
-    /* ── IN THE NEWS ── */
-    .news-section {
-      background: #FCFBF8;
-      padding: 3rem 5%;
-      border-top: 1px solid var(--border);
-      min-height: 80vh;
+    /* ── ACKNOWLEDGEMENTS ── */
+    .ack-section { background: var(--white); padding: 100px 48px 80px 48px; min-height: 80vh; display: flex; flex-direction: column; justify-content: center; }
+    .ack-inner { max-width: 1200px; margin: 0 auto; }
+    .ack-header { text-align: center; margin-bottom: 60px; }
+    .ack-header .section-eyebrow { text-align: center; color: var(--gold); text-transform: uppercase; font-weight: 600; letter-spacing: 0.05em; margin-bottom: 1.2rem; display: block; }
+    .ack-header h2 { font-family: 'Fjalla One', sans-serif; font-size: clamp(32px, 4vw, 48px); font-weight: 400; color: #000000; margin-bottom: 1.2rem; text-transform: uppercase; }
+    .ack-header p { font-family: 'Instrument Sans', sans-serif; font-size: 15px; color: #9A9A9A; max-width: 600px; margin: 0 auto; }
+    .ack-carousel-wrap { overflow: hidden; padding-bottom: 24px; padding-top: 16px; margin-top: -16px; }
+    .ack-carousel { display: flex; gap: 24px; transition: transform 0.4s ease; }
+    .ack-card {
+      flex: 0 0 calc(28% - 18px); min-width: 0;
+      background: #fff;
+      border: none;
+      box-shadow: 0 0 0 1px rgba(13,27,42,0.1); /* Use box-shadow for border to avoid inset issues with ::after */
+      border-radius: 12px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
-    .news-inner { max-width: 1200px; margin: 0 auto; width: 100%; }
-    .news-header { text-align: center; margin-bottom: 32px; }
-    .news-header h2 { font-family: var(--font-display); font-size: clamp(24px, 3vw, 34px); font-weight: 700; color: var(--navy); margin-bottom: 6px; }
-    .news-header p { font-size: 14px; color: var(--text-mid); }
-    .news-carousel-wrap { position: relative; overflow: hidden; width: 100%; }
-    .news-carousel { display: flex; gap: 20px; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
-    .news-card {
-      flex: 0 0 calc(33.333% - 14px); min-width: 300px;
-      padding: 1.5rem;
-      display: flex; flex-direction: column;
+    .ack-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
     }
-    .news-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--gold);
-      box-shadow: 0 10px 25px rgba(201,144,43,0.1);
+    .ack-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      border-radius: 12px;
+      border-top: 4px solid transparent;
+      background: linear-gradient(to right, #C69214 0%, #E6C200 35%, #C78207 75%, #D0A208 100%) border-box;
+      -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
     }
-    .news-source {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-mid);
-      margin-bottom: 1rem;
-      display: block;
-      padding-bottom: 0.75rem;
-      border-bottom: 1px solid rgba(0,0,0,0.05);
-    }
-    .news-headline {
-      font-family: var(--font-display);
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--navy);
-      line-height: 1.3;
-      margin-bottom: 1rem;
-      flex: 1;
-    }
-    .news-date {
-      font-size: 0.75rem;
-      color: var(--text-light);
-      display: block;
-      margin-bottom: 1.2rem;
-    }
-    .news-link {
-      font-size: 0.85rem;
-      background: var(--gold-gradient);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      text-decoration: none;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: gap 0.2s;
-    }
-    .news-link:hover { gap: 10px; text-decoration: none; }
-    .carousel-nav { display: flex; justify-content: center; gap: 10px; margin-top: 2rem; position: relative; z-index: 10; }
-    .carousel-btn {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 50%;
-      width: 44px; height: 44px;
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer; font-size: 1.2rem;
-      color: var(--navy);
-      transition: all 0.2s;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-      pointer-events: all;
-    }
-    .carousel-btn:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
-    .news-cta { text-align: center; margin-top: 2.5rem; }
-    .news-cta .btn-metrics {
-      display: inline-block;
-      padding: 0.85rem 2rem;
-      background: var(--gold-gradient);
-      color: #fff;
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 700;
-      border-radius: 6px;
-      transition: all 0.2s;
-      border: none;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(201,144,43,0.25);
-    }
-    .news-cta .btn-metrics:hover {
-      opacity: 0.9;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(201,144,43,0.4);
-    }
-
-    /* ── ACKNOWLEDGEMENTS ── */
-    .ack-section { background: var(--cream); padding: 72px 48px; }
-    .ack-inner { max-width: 1120px; margin: 0 auto; }
-    .ack-header { text-align: center; margin-bottom: 36px; }
-    .ack-header h2 { font-family: var(--font-display); font-size: clamp(24px, 3vw, 34px); font-weight: 700; color: var(--navy); margin-bottom: 6px; }
-    .ack-header p { font-size: 14px; color: var(--text-mid); max-width: 480px; margin: 0 auto; }
-    .ack-carousel-wrap { overflow: hidden; }
-    .ack-carousel { display: flex; gap: 20px; transition: transform 0.4s ease; }
-    .ack-card {
-      flex: 0 0 calc(25% - 15px); min-width: 0;
-      overflow: hidden;
-      padding: 1.5rem;
-    }
-    .ack-issuer { font-size: 12px; color: var(--text-mid); font-weight: 500; margin-bottom: 6px; }
-    .ack-award { font-family: var(--font-display); font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
-    .ack-year { 
-      font-size: 11px; 
-      background: var(--gold-gradient);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      font-weight: 700; 
-      margin-bottom: 10px; 
-      letter-spacing: 0.08em; 
-      display: inline-block;
-    }
-    .ack-img { width: 100%; aspect-ratio: 4/3; background: repeating-conic-gradient(#e0dbd0 0% 25%, #d0cab8 0% 50%) 0 0/20px 20px; }
-    .ack-desc { font-size: 12.5px; color: var(--text-mid); padding: 12px 0 0; line-height: 1.6; }
-    .ack-cta { text-align: center; margin-top: 28px; }
+    .ack-issuer { font-family: 'Fjalla One', sans-serif; text-transform: capitalize; font-size: 14px; color: #666; font-weight: 400; letter-spacing: 0.05em; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid rgba(0,0,0,0.06); }
+    .ack-award { font-family: 'Fjalla One', sans-serif; font-size: 20px; font-weight: 400; color: #000; margin-bottom: 6px; text-transform: uppercase; line-height: 1.15; }
+    .ack-year { font-family: 'Instrument Sans', sans-serif; font-size: 13px; font-weight: 700; background: linear-gradient(to right, #C69214 0%, #E6C200 35%, #C78207 75%, #D0A208 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 16px; display: inline-block; }
+    .ack-img { width: 100%; aspect-ratio: 4/3; border-radius: 8px; margin-bottom: 16px; background: repeating-conic-gradient(rgba(0,0,0,0.04) 0% 25%, transparent 0% 50%) 0 0/16px 16px; }
+    .ack-desc { font-family: 'Instrument Sans', sans-serif; font-size: 13px; color: #777; line-height: 1.5; margin-top: auto; }
+    .carousel-nav { display: flex; gap: 16px; justify-content: center; margin-top: 40px; }
+    .carousel-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.1); background: #fff; color: #000; display: flex; align-items: center; justify-content: center; font-size: 20px; cursor: pointer; transition: all 0.3s ease; }
+    .carousel-btn:hover { background: #000; color: #fff; border-color: #000; }
 
     /* ── MARAN QUOTE ── */
     .quote-band {
-      background: var(--cream);
-      padding: 0;
-      position: relative; overflow: hidden;
+      background-image: url('<?= asset_public_url("Boss Website Assets/About us/quote_bg_pattern.png") ?>');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      padding: 60px 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
     }
     .quote-band-inner {
-      max-width: 1120px; margin: 0 auto;
-      padding: 72px 48px;
-      display: flex; align-items: center; gap: 24px;
+      max-width: 960px; margin: 0 auto;
+      padding: 40px 24px;
+      display: flex; align-items: flex-start; gap: 16px;
     }
-    .quote-mark { font-family: var(--font-display); font-size: 80px; color: var(--navy); line-height: 0.8; flex-shrink: 0; margin-top: -10px; opacity: 0.15; }
-    .quote-text-wrap { }
-    .quote-main { font-family: var(--font-display); font-size: clamp(18px, 2.5vw, 28px); font-weight: 600; color: var(--text-dark); line-height: 1.45; margin-bottom: 14px; }
-    .quote-main em { font-style: italic; }
-    .quote-attribution { font-size: 14px; color: var(--text-mid); }
+    .quote-mark { font-size: 60px; color: #000000; line-height: 1; font-family: Georgia; flex-shrink: 0; margin-top: -8px; }
+    .quote-text-wrap { flex: 1; }
+    .quote-main { font-family: 'Fjalla One', sans-serif; font-size: clamp(32px, 5.5vw, 52px); font-weight: 400; color: #181F68; line-height: 1.3; margin-bottom: 24px; text-transform: uppercase; }
+    .stagger-line {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .quote-band.visible .stagger-line {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .quote-band.visible .stagger-line:nth-child(1) { transition-delay: 0.2s; }
+    .quote-band.visible .stagger-line:nth-child(3) { transition-delay: 0.4s; }
+    .quote-band.visible .stagger-line:nth-child(5) { transition-delay: 0.6s; }
+    .quote-attribution { font-size: 16px; color: #000; font-family: 'Instrument Sans', sans-serif; font-weight: 500; text-align: right; }
 
     /* ── SPORTS WING ── */
-    .sports-section { background: var(--navy); padding: 72px 48px; }
+    .sports-section { background: #111827; padding: 80px 48px; }
     .sports-inner { max-width: 1120px; margin: 0 auto; }
-    .sports-header { text-align: center; margin-bottom: 36px; }
+    .sports-header { text-align: center; margin-bottom: 48px; }
     .sports-header .section-eyebrow { 
       background: var(--gold-gradient);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 12px;
     }
-    .sports-header h2 { font-family: var(--font-display); font-size: clamp(24px, 3vw, 32px); font-weight: 700; color: var(--white); margin-bottom: 8px; }
-    .sports-header p { font-size: 14px; color: rgba(255,255,255,0.6); max-width: 480px; margin: 0 auto; }
-    .sports-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 28px; }
+    .sports-header h2 { font-family: 'Fjalla One', sans-serif; font-size: clamp(32px, 4vw, 48px); font-weight: 400; color: var(--white); margin-bottom: 16px; }
+    .sports-header p { font-size: 15px; color: rgba(255,255,255,0.6); max-width: 600px; margin: 0 auto; line-height: 1.5; }
+    
+    .sports-carousel-container { position: relative; margin-bottom: 36px; }
+    .sports-carousel-wrap { overflow: hidden; border-radius: 16px; }
+    .sports-cards { display: flex; gap: 0; transition: transform 0.4s ease; }
     .sports-card {
-      border-radius: 12px; overflow: hidden; position: relative;
-      aspect-ratio: 4/3;
-      background: repeating-conic-gradient(#1d2e42 0% 25%, #162233 0% 50%) 0 0/20px 20px;
-      cursor: pointer;
+      flex: 0 0 100%; min-width: 0;
+      position: relative;
+      aspect-ratio: 16/8;
+      background: #1d2e42;
     }
-    .sports-card-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(13,27,42,0.95) 0%, transparent 55%); }
-    .sports-card-badge { 
-      position: absolute; top: 12px; left: 12px; 
-      background: var(--gold-gradient); 
-      color: var(--white); font-size: 10px; font-weight: 600; letter-spacing: 0.1em; padding: 3px 10px; border-radius: 12px; 
+    .sports-carousel-btn {
+      width: 44px; height: 44px;
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border: none; border-radius: 50%; cursor: pointer; color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      transition: all 0.3s ease;
     }
-    .sports-card-content { position: absolute; bottom: 0; left: 0; right: 0; padding: 16px; }
-    .sports-card-name { font-family: var(--font-display); font-size: 16px; font-weight: 600; color: var(--white); margin-bottom: 4px; }
-    .sports-card-desc { font-size: 12px; color: rgba(255,255,255,0.65); line-height: 1.5; }
-    .sports-mini-stats { display: flex; gap: 0; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; overflow: hidden; margin-bottom: 36px; }
-    .sports-mini-stat { flex: 1; text-align: center; padding: 18px 12px; border-right: 1px solid rgba(255,255,255,0.1); }
+    .sports-carousel-btn:hover {
+      background: #fff;
+      color: var(--navy);
+      transform: scale(1.1);
+    }
+    .sports-card-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(17,24,39,0.95) 0%, transparent 60%); }
+    .sports-card-content { position: absolute; bottom: 0; left: 0; right: 0; padding: 40px; display: flex; justify-content: space-between; align-items: flex-end; }
+    .sports-card-text { max-width: 600px; }
+    .sports-card-name { font-family: 'Fjalla One', sans-serif; font-size: 36px; font-weight: 400; color: var(--white); margin-bottom: 8px; }
+    .sports-card-desc { font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.5; }
+    .sports-view-details { color: var(--white); font-weight: 600; font-size: 14px; text-decoration: none; display: flex; align-items: center; gap: 8px; font-family: 'Instrument Sans', sans-serif; }
+    .sports-view-details:hover { 
+      background: linear-gradient(to right, #C69214 0%, #E6C200 35%, #C78207 75%, #D0A208 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .sports-desc-mobile { display: none; }
+    @media (max-width: 768px) {
+      .sports-card { aspect-ratio: 4/6; }
+      .sports-card-overlay { background: linear-gradient(to top, rgba(17,24,39,0.6) 0%, transparent 60%); }
+      .sports-card-content { flex-direction: column; align-items: flex-start; padding: 24px 24px 16px 24px; gap: 10px; }
+      .sports-card-name { font-family: 'Fjalla One', sans-serif; font-size: 18px; font-weight: 400; margin-bottom: 0; }
+      .sports-card-desc { font-family: 'Instrument Sans', sans-serif; font-size: 13px; font-weight: 400; color: rgba(255,255,255,0.7); line-height: 1.5; margin-bottom: 0; }
+      .sports-view-details { font-size: 14px; font-weight: 600; color: #fff; align-self: flex-start; opacity: 1; }
+      .sports-carousel-btn { background: #fff !important; color: #000 !important; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 50%; box-shadow: 0 4px 12px rgba(0,0,0,0.15); backdrop-filter: none; -webkit-backdrop-filter: none; }
+      .sports-desc-desktop { display: none; }
+      .sports-desc-mobile { display: inline; }
+    }
+    
+    .sports-mini-stats { display: flex; width: max-content; margin: 0 auto 40px auto; background: #1a2332; border: 1px solid #2A2A2A; border-radius: 12px; overflow: hidden; }
+    .sports-mini-stat { text-align: center; padding: 20px 50px; border-right: none; }
     .sports-mini-stat:last-child { border-right: none; }
     .sports-mini-stat .val { 
-      font-family: var(--font-display); 
-      font-size: 22px; 
-      font-weight: 700; 
-      background: var(--gold-gradient);
+      font-family: 'Fjalla One', sans-serif; 
+      font-size: 20px; 
+      font-weight: 400; 
+      background: linear-gradient(to right, #C69214 0%, #E6C200 35%, #C78207 75%, #D0A208 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       margin-bottom: 2px; 
     }
-    .sports-mini-stat .lbl { font-size: 11px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.08em; }
-    .facilities-header { text-align: center; margin-bottom: 24px; }
-    .facilities-header h3 { font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--white); margin-bottom: 4px; }
-    .facilities-header p { font-size: 13px; color: rgba(255,255,255,0.5); }
-    .facilities-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; overflow: hidden; }
-    .facility-stat { padding: 24px; text-align: center; border-right: 1px solid rgba(255,255,255,0.1); }
-    .facility-stat:last-child { border-right: none; }
-    .facility-stat svg { width: 24px; height: 24px; fill: rgba(255,255,255,0.35); margin-bottom: 10px; }
-    .facility-stat .val { font-family: var(--font-display); font-size: 28px; font-weight: 700; color: var(--white); line-height: 1; margin-bottom: 4px; }
-    .facility-stat .lbl { font-size: 12px; color: rgba(255,255,255,0.5); }
+    .sports-mini-stat .lbl { font-size: 10px; color: rgba(255,255,255,0.5); font-weight: 500; text-transform: capitalize; }
+    
+    .sports-divider { border: none; border-top: 1px solid #2A2A2A; margin: 0 auto 40px auto; width: 100%; }
+    
+    .facilities-header { text-align: center; margin-bottom: 40px; }
+    .facilities-header h3 { font-family: 'Fjalla One', sans-serif; font-size: 32px; font-weight: 400; color: var(--white); margin-bottom: 8px; }
+    .facilities-header p { font-size: 14px; color: rgba(255,255,255,0.5); }
+    .facilities-grid { display: flex; width: max-content; margin: 0 auto; }
+    .facility-stat { padding: 12px 40px; text-align: center; position: relative; }
+    .facility-stat:not(:last-child)::after { content: ''; position: absolute; right: 0; top: 25%; bottom: 25%; width: 1px; background: rgba(255,255,255,0.05); }
+    .facility-stat img { width: 32px; height: 32px; margin-bottom: 16px; object-fit: contain; }
+    .facility-stat .val { 
+      font-family: 'Fjalla One', sans-serif; 
+      font-size: 36px; 
+      font-weight: 400; 
+      background: linear-gradient(to right, #C69214 0%, #E6C200 35%, #C78207 75%, #D0A208 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1; 
+      margin-bottom: 8px; 
+    }
+    .facility-stat .lbl { font-size: 12px; color: rgba(255,255,255,0.5); font-weight: 500; }
 
     /* ── BEYOND PARLIAMENT ── */
-    .beyond-section { background: var(--white); padding: 72px 48px; border-bottom: 1px solid var(--border); }
+    .beyond-section { background: var(--white); padding: 72px 48px; border-bottom: none; }
     .beyond-inner { max-width: 1120px; margin: 0 auto; }
     .beyond-header { text-align: center; margin-bottom: 36px; }
-    .beyond-header h2 { font-family: var(--font-display); font-size: clamp(24px, 3vw, 34px); font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .beyond-header h2 { font-family: 'Fjalla One', sans-serif; font-size: clamp(32px, 4vw, 48px); font-weight: 400; color: #000000; margin-bottom: 1.2rem; text-transform: uppercase; }
     .beyond-header p { font-size: 14px; color: var(--text-mid); }
     .beyond-carousel-wrap { overflow: hidden; }
     .beyond-carousel { display: flex; gap: 20px; transition: transform 0.4s ease; }
-    .beyond-card { flex: 0 0 calc(33.333% - 14px); min-width: 0; overflow: hidden; position: relative; cursor: pointer; padding: 1.5rem; }
+    .beyond-card { flex: 0 0 calc(40% - 14px); min-width: 0; overflow: hidden; position: relative; cursor: pointer; padding: 0; background: transparent !important; border: none !important; box-shadow: none !important; border-radius: 16px; }
     .beyond-img { width: 100%; aspect-ratio: 4/3; background: repeating-conic-gradient(#e0dbd0 0% 25%, #d0cab8 0% 50%) 0 0/20px 20px; position: relative; }
-    .beyond-badge { position: absolute; top: 12px; right: 12px; background: rgba(13,27,42,0.75); color: var(--white); font-size: 10px; font-weight: 600; padding: 3px 10px; border-radius: 12px; }
-    .beyond-card-body { padding: 14px 0 0; }
-    .beyond-card-title { font-family: var(--font-display); font-size: 14.5px; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
-    .beyond-card-sub { font-size: 13px; color: var(--text-mid); }
+    .beyond-badge { position: absolute; top: 16px; right: 16px; background: rgba(13,27,42,0.4); border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(4px); color: var(--white); font-size: 11px; font-weight: 500; padding: 4px 12px; border-radius: 20px; }
+    .beyond-card-body { position: absolute; bottom: 0; left: 0; right: 0; padding: 40px 24px 24px 24px; background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.6) 40%, transparent 100%); pointer-events: none; }
+    .beyond-card-title { font-family: var(--font-body); font-size: 20px; font-weight: 700; color: #ffffff; margin-bottom: 6px; letter-spacing: 0.02em; }
+    .beyond-card-sub { font-size: 13px; color: rgba(255,255,255,0.7); }
 
     /* ── MURASOLI LEGACY ── */
-    .legacy-section { background: var(--cream); padding: 72px 48px; }
+    .legacy-section { background: #ffffff; padding: 72px 10vw; }
+    .legacy-header { text-align: center; margin-bottom: 60px; max-width: 600px; margin-left: auto; margin-right: auto; }
+    .legacy-header .section-eyebrow { margin-bottom: 8px; display: block; }
+    .legacy-header h2 { font-family: 'Fjalla One', sans-serif; font-size: clamp(32px, 4vw, 48px); font-weight: 400; color: #000000; margin-bottom: 1.2rem; text-transform: uppercase; }
+    .legacy-header .tagline { font-size: 14px; color: var(--text-mid); }
     .legacy-inner { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: flex-start; }
-    .legacy-text .section-eyebrow { margin-bottom: 8px; }
-    .legacy-text h2 { font-family: var(--font-display); font-size: clamp(24px, 3vw, 34px); font-weight: 700; color: var(--navy); margin-bottom: 8px; }
-    .legacy-text .tagline { font-size: 14px; color: var(--text-mid); margin-bottom: 28px; }
-    .legacy-text p { font-size: 14px; color: var(--text-mid); line-height: 1.8; margin-bottom: 14px; }
+    .legacy-text p { font-size: 14px; color: var(--text-mid); line-height: 1.8; margin-bottom: 18px; }
     .legacy-photo-col { }
-    .legacy-photo-wrap { border-radius: 6px; overflow: hidden; aspect-ratio: 3/4; background: repeating-conic-gradient(#e0dbd0 0% 25%, #d0cab8 0% 50%) 0 0/20px 20px; position: relative; }
-    .legacy-photo-overlay { position: absolute; bottom: 0; left: 0; right: 0; background: var(--navy); padding: 14px 18px; }
-    .legacy-years { font-family: var(--font-display); font-size: 16px; font-weight: 600; color: var(--white); }
-    .legacy-meta { display: flex; justify-content: space-between; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.15); }
-    .legacy-meta-item .label { font-size: 11px; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 2px; }
-    .legacy-meta-item .val { 
-      font-size: 13px; 
-      background: var(--gold-gradient);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      font-weight: 700; 
-      display: inline-block;
+    .legacy-photo-wrap { border-radius: 12px; overflow: hidden; aspect-ratio: 1/1; background: repeating-conic-gradient(#e0dbd0 0% 25%, #d0cab8 0% 50%) 0 0/20px 20px; position: relative; margin-bottom: 24px; }
+    .legacy-photo-overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 100%); padding: 40px 18px 24px 18px; text-align: center; }
+    .legacy-years { font-family: 'Fjalla One', sans-serif; font-size: 36px; font-weight: 400; color: var(--white); }
+    .legacy-meta-box { display: flex; justify-content: space-between; align-items: center; padding: 18px 24px; border: 1px solid rgba(0,0,0,0.08); border-radius: 4px; margin-bottom: 12px; background: #fff; }
+    .legacy-meta-box .lbl { font-size: 13px; color: var(--text-mid); }
+    .legacy-meta-box .val { font-size: 13px; color: #C69214; font-weight: 500; }
+
+    /* ── VIDEO PLACEHOLDER ── */
+    .video-placeholder-section {
+      width: 100%;
+      min-height: 100vh;
+      padding: 60px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #ffffff;
+      background-image: 
+        linear-gradient(45deg, #f4f4f4 25%, transparent 25%, transparent 75%, #f4f4f4 75%, #f4f4f4),
+        linear-gradient(45deg, #f4f4f4 25%, transparent 25%, transparent 75%, #f4f4f4 75%, #f4f4f4);
+      background-size: 80px 80px;
+      background-position: 0 0, 40px 40px;
     }
-    .legacy-quote-wrap { margin-top: 28px; padding: 24px; background: var(--navy); border-radius: 6px; }
-    .legacy-quote { font-family: var(--font-display); font-size: 16px; font-style: italic; color: var(--white); line-height: 1.55; margin-bottom: 10px; }
-    .legacy-quote-attr { 
-      font-size: 12px; 
-      background: var(--gold-gradient);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      font-weight: 700; 
-      display: inline-block;
+    .video-quote-block {
+      max-width: 800px;
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+    }
+    .video-quote-icon {
+      flex: 0 0 32px;
+      margin-top: 4px;
+    }
+    .video-quote-icon svg {
+      width: 32px;
+      height: 32px;
+      fill: #000;
+    }
+    .video-quote-content h3 {
+      font-family: 'Fjalla One', sans-serif;
+      font-size: clamp(22px, 4vw, 32px);
+      margin: 0 0 16px 0;
+      line-height: 1.3;
+      color: #000;
+      letter-spacing: 0.5px;
+    }
+    .video-quote-author {
+      text-align: right;
+      font-family: 'Instrument Sans', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: #000;
+    }
+    @media (max-width: 600px) {
+      .video-placeholder-section { min-height: 450px; }
+      .video-quote-block { padding: 0; gap: 16px; }
+      .video-quote-icon { flex: 0 0 24px; margin-top: 2px; }
+      .video-quote-icon svg { width: 24px; height: 24px; }
     }
 
     /* ── VOICES / TESTIMONIALS ── */
     .voices-section {
-      background: #FCFBF8;
+      background: #ffffff;
       padding: 6rem 5%;
-      border-top: 1px solid var(--border);
+      border-top: none;
       min-height: 80vh;
       display: flex;
       flex-direction: column;
@@ -856,7 +1012,7 @@ $abVoices = cms_list('voices_trust', 24);
     }
     .voices-inner { max-width: 1200px; margin: 0 auto; width: 100%; }
     .voices-header { text-align: center; margin-bottom: 3rem; }
-    .voices-header h2 { font-family: var(--font-display); font-size: clamp(24px, 3vw, 34px); font-weight: 700; color: var(--navy); }
+    .voices-header h2 { font-family: 'Fjalla One', sans-serif; font-size: clamp(32px, 4vw, 48px); font-weight: 400; color: #000000; margin-bottom: 1.2rem; text-transform: uppercase; }
     .voices-carousel-wrap { overflow: hidden; width: 100%; }
     .voices-carousel { display: flex; gap: 24px; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
     .voice-card {
@@ -894,8 +1050,9 @@ $abVoices = cms_list('voices_trust', 24);
     }
     .voice-card:hover .voice-play { background: var(--gold-gradient); border: none; transform: scale(1.1); }
     .voice-play svg { width: 18px; height: 18px; fill: var(--white); margin-left: 3px; }
-    .voice-name { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--navy); margin: 0 0 4px; }
+    .voice-name { font-family: 'Instrument Sans', sans-serif; font-size: 1.05rem; font-weight: 700; color: var(--navy); margin: 0 0 4px; }
     .voice-location { 
+      font-family: 'Instrument Sans', sans-serif;
       font-size: 0.85rem; 
       background: var(--gold-gradient);
       -webkit-background-clip: text;
@@ -904,11 +1061,11 @@ $abVoices = cms_list('voices_trust', 24);
       margin-bottom: 12px; 
       display: inline-block;
     }
-    .voice-quote { font-size: 0.9rem; color: var(--text-mid); line-height: 1.6; font-style: italic; }
+    .voice-quote { font-family: 'Fjalla One', sans-serif; font-size: 18px; color: var(--text-mid); line-height: 1.6; font-style: normal; }
 
     /* ── CTA FINAL ── */
     .cta-final {
-      background: var(--cream);
+      background: #ffffff;
       padding: 80px 48px;
       text-align: center;
       position: relative; overflow: hidden;
@@ -919,7 +1076,7 @@ $abVoices = cms_list('voices_trust', 24);
     .cta-faces-left { left: 40px; }
     .cta-faces-right { right: 40px; }
     .face-illustration { width: 280px; height: 280px; opacity: 5.55; object-fit: contain; }
-    .cta-final h2 { font-family: var(--font-display); font-size: clamp(32px, 5vw, 52px); font-weight: 700; color: var(--navy); line-height: 1.15; margin-bottom: 16px; }
+    .cta-final h2 { font-family: 'Fjalla One', sans-serif; font-size: clamp(32px, 4vw, 48px); font-weight: 400; color: #000000; margin-bottom: 1.2rem; text-transform: uppercase; }
     .cta-final p { font-size: 14.5px; color: var(--text-mid); margin-bottom: 28px; }
     .cta-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
     .btn-primary { 
@@ -927,8 +1084,8 @@ $abVoices = cms_list('voices_trust', 24);
       color: var(--white); border: none; border-radius: 4px; padding: 13px 28px; font-size: 14px; font-weight: 600; font-family: var(--font-body); cursor: pointer; transition: background var(--transition); 
     }
     .btn-primary:hover { opacity: 0.9; }
-    .btn-secondary { background: none; color: var(--navy); border: 1.5px solid var(--border); border-radius: 4px; padding: 13px 28px; font-size: 14px; font-weight: 600; font-family: var(--font-body); cursor: pointer; transition: border-color var(--transition), color var(--transition); }
-    .btn-secondary:hover { border-color: var(--navy); }
+    .btn-secondary { background: none; color: var(--navy); border: 1px solid #0D1B2A; border-radius: 4px; padding: 13px 28px; font-size: 14px; font-weight: 600; font-family: var(--font-body); cursor: pointer; transition: border-color var(--transition), color var(--transition); }
+    .btn-secondary:hover { background: #0D1B2A; color: #ffffff; }
 
     /* ── FOOTER ── */
     /* ── ANIMATIONS ── */
@@ -941,11 +1098,13 @@ $abVoices = cms_list('voices_trust', 24);
 
     /* ── RESPONSIVE ── */
     @media (max-width: 960px) {
+      .sports-header h2 { font-size: clamp(18px, 6.8vw, 36px) !important; white-space: nowrap; letter-spacing: -1.5px; width: 100vw; margin: 0 0 12px 0; position: relative; left: 50%; transform: translateX(-50%); text-align: center; display: block; }
+      .sports-header { margin-bottom: 24px; }
       nav { height: 70px; }
       .nav-links, .nav-right { display: none; }
       .nav-hamburger { display: flex; }
       .about-photo-wrap { max-width: 100%; aspect-ratio: 4/3; }
-      .oath-section, .education-section, .track-section, .news-section, .ack-section, .beyond-section, .legacy-section, .voices-section, .cta-final, .sports-section { padding: 48px 24px; }
+      .oath-section, .education-section, .ack-section, .beyond-section, .legacy-section, .voices-section, .cta-final, .sports-section { padding: 48px 24px; }
       .oath-section { padding-bottom: 24px; }
       .timeline-inner { padding: 0 24px; }
       .timeline { grid-template-columns: 20px 1fr; }
@@ -954,24 +1113,137 @@ $abVoices = cms_list('voices_trust', 24);
       .tl-item.right { padding-left: 20px; }
       .timeline-line { grid-column: 1; }
       .tc-visual { margin: 0 auto; }
-      .edu-grid { grid-template-columns: 1fr; gap: 32px; }
-      .edu-item { border-bottom: none; }
-      .track-stats { grid-template-columns: repeat(2, 1fr); }
-      .track-tabs { display: none; }
-      .track-tabs-mobile { display: block; }
-      .track-stat:nth-child(2) { border-right: none; }
-      .track-stat:nth-child(3), .track-stat:nth-child(4) { border-top: 1px solid var(--border); }
+      .edu-grid { grid-template-columns: 1fr; gap: 32px; padding-left: 0; }
+      .edu-item { 
+        border-bottom: none; 
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 16px;
+        row-gap: 4px;
+        align-items: start;
+      }
+      .edu-num {
+        grid-column: 1;
+        grid-row: 1 / 4;
+        font-size: 26px;
+        background: none;
+        -webkit-text-fill-color: initial;
+        color: #b3b3b3;
+        font-family: 'Fjalla One', sans-serif;
+        line-height: 0.9;
+        margin: 0;
+      }
+      .edu-cat { grid-column: 2; grid-row: 1; margin-bottom: 0; }
+      .edu-degree { grid-column: 2; grid-row: 2; margin-bottom: 0; }
+      .edu-inst { grid-column: 2; grid-row: 3; margin-bottom: 0; }
+      .edu-quote-wrap { transform: translateX(0); width: 100%; padding-bottom: 24px; }
+      .edu-quote-line { gap: 12px; }
+      .edu-quote-icon { font-size: 44px; }
+      .edu-quote { font-size: clamp(20px, 6vw, 26px); }
+      .edu-attr { position: static; text-align: right; margin-top: 24px; }
+
+      .track-metrics { 
+        grid-template-columns: repeat(2, 1fr) !important; 
+        gap: 2.5rem 0 !important; 
+        padding-top: 1rem;
+      }
+      .track-metrics .metric-card {
+        padding: 0;
+      }
+      .track-metrics .metric-num { 
+        font-size: clamp(2.2rem, 8vw, 3.5rem) !important; 
+        margin-bottom: 0.2rem;
+      }
+      .track-metrics .metric-label { 
+        font-size: clamp(0.75rem, 3vw, 0.95rem) !important; 
+        white-space: nowrap; 
+        margin-bottom: 0.2rem;
+      }
+      .track-metrics .metric-note { 
+        font-size: clamp(0.6rem, 2.5vw, 0.85rem) !important; 
+        white-space: nowrap; 
+      }
+      .metric-card::before { display: none !important; }
+      .track-metrics > div:nth-child(odd) { 
+        padding: 0 2vw;
+        border-right: 1px solid #EAEAEA !important; 
+      }
+      .track-metrics > div:nth-child(even) { 
+        padding: 0 2vw;
+      }
+
       .sports-cards { grid-template-columns: 1fr; }
-      .facilities-grid { grid-template-columns: repeat(2, 1fr); }
-      .facility-stat:nth-child(2) { border-right: none; }
-      .facility-stat:nth-child(3), .facility-stat:nth-child(4) { border-top: 1px solid rgba(255,255,255,0.1); }
-      .legacy-inner { grid-template-columns: 1fr; gap: 36px; }
-      .news-card, .ack-card, .beyond-card, .voice-card { flex: 0 0 100%; }
+      
+      .sports-mini-stats { width: 100%; justify-content: space-evenly; padding: 24px 0; }
+      .sports-mini-stat { padding: 0; flex: 1; }
+      .sports-divider { display: none; }
+      
+      .facilities-header { padding: 0 16px; }
+      .facilities-grid { display: grid; grid-template-columns: repeat(2, 1fr); width: 100%; row-gap: 16px; }
+      .facility-stat { padding: 16px 8px; border: none !important; }
+      .facility-stat::after { display: none !important; }
+      .facility-stat:nth-child(odd)::after { display: block !important; content: ''; position: absolute; right: 0; top: 20%; bottom: 20%; width: 1px; background: rgba(255,255,255,0.1); }
+      .ack-carousel-wrap, .beyond-carousel-wrap, .voices-carousel-wrap {
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 24px;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+      }
+      .ack-carousel-wrap::-webkit-scrollbar, .beyond-carousel-wrap::-webkit-scrollbar, .voices-carousel-wrap::-webkit-scrollbar { display: none; }
+      .ack-carousel, .beyond-carousel, .voices-carousel {
+        transform: none !important;
+        transition: none !important;
+      }
+      
+      .legacy-section { background: rgba(255, 255, 255, 1) !important; padding: 48px 24px !important; }
+      .legacy-header { margin-bottom: 24px !important; }
+      .legacy-header .section-eyebrow { color: #D0A208 !important; font-weight: 600 !important; text-transform: uppercase !important; font-size: 13px !important; margin-bottom: 8px !important; letter-spacing: 0.5px !important; }
+      .legacy-header h2 { font-size: clamp(18px, 6.5vw, 24px) !important; white-space: nowrap !important; margin-bottom: 1.2rem !important; color: #000 !important; }
+      .legacy-header .tagline { font-size: 15px !important; line-height: 1.4 !important; color: #888 !important; }
+      .legacy-inner { display: flex !important; flex-direction: column-reverse !important; gap: 16px !important; }
+      .legacy-meta-box { border: 1px solid #E2E2E2 !important; border-radius: 4px !important; margin-bottom: 12px !important; }
+      .legacy-meta-box:last-child { margin-bottom: 0 !important; }
+      .legacy-photo-wrap { border-radius: 8px !important; width: 100% !important; margin-bottom: 12px !important; }
+      .legacy-photo-col { width: 100% !important; margin: 0 !important; }
+      .ack-card, .beyond-card, .voice-card { flex: 0 0 85%; scroll-snap-align: center; }
       .footer-inner { grid-template-columns: 1fr 1fr; gap: 28px; padding: 0 24px 40px; }
       .footer-bottom { padding: 16px 24px; }
-      .quote-band-inner { padding: 48px 24px; flex-direction: column; gap: 12px; }
-      .cta-faces { display: none; }
-      .cta-final { padding: 56px 24px; }
+      .quote-band { padding: 48px 0; }
+      .quote-band-inner { padding: 0 24px; flex-direction: row; gap: 16px; align-items: flex-start; }
+      .quote-main { font-size: clamp(20px, 6vw, 26px); }
+      .cta-final { padding: 56px 24px 80px 24px; display: flex; flex-wrap: wrap; justify-content: center; }
+      .cta-faces { display: flex !important; position: static; transform: none; width: 50%; justify-content: center; margin-bottom: 24px; padding: 0; }
+      .face-illustration { width: 100%; max-width: 220px; height: auto; object-fit: contain; opacity: 1; margin: 0 auto; transform: scale(1.2); transform-origin: bottom center; }
+      .cta-final-inner { width: 100%; order: 3; }
+      .cta-buttons { flex-direction: column; width: 100%; gap: 16px; }
+      .cta-buttons button { width: 100%; padding: 16px; font-size: 16px; }
+      .voices-section { border-top: none !important; }
+      .voice-name { font-family: 'Instrument Sans', sans-serif !important; }
+      .voice-location { font-family: 'Instrument Sans', sans-serif !important; }
+      .voice-quote { font-family: 'Fjalla One', sans-serif !important; font-style: normal !important; font-size: 17px !important; }
+      .about-bio { text-align: center; }
+      .track-tabs {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        margin-left: -2vw;
+        margin-right: -2vw;
+        padding: 0.5rem 2vw 1rem;
+        scroll-snap-type: x mandatory;
+        scroll-padding-left: 2vw;
+      }
+      .track-tabs::-webkit-scrollbar { display: none; }
+      .track-tab {
+        flex-shrink: 0;
+        padding: 0.8rem 1.5rem;
+        font-size: 0.95rem;
+        scroll-snap-align: start;
+      }
     }
     @media (max-width: 600px) {
       .about-stats { gap: 20px; }
@@ -986,12 +1258,12 @@ $abVoices = cms_list('voices_trust', 24);
 <?php $activePage = 'about'; require __DIR__ . '/includes/partials/header.php'; ?>
 
 <!-- ABOUT HERO -->
-<section class="about-hero" id="about-page-top">
+<section class="about-hero about-section" id="about-page-top">
   <div class="about-hero-inner">
     <div class="about-visual-stats fade-up">
       <div class="about-header-content fade-up">
         <p class="about-eyebrow">About</p>
-        <h1 class="about-name">Thiru Dayanidhi Maran</h1>
+        <h1 class="about-name">Thiru Dayanidhi<br class="mobile-br"> Maran</h1>
         <p class="about-bio">Dayanidhi Maran is one of India's most dynamic parliamentarians, having served as a two-time Union Minister and a five-time Member of Parliament from Central Chennai. His career spans over two decades of transformative public service.</p>
         <p class="about-bio">As the Union Minister of Communications and IT, he catalysed India's telecom revolution, bringing affordable mobile connectivity to millions. As Textiles Minister, he revitalised India's textile heritage while modernising the industry.</p>
       </div>
@@ -1009,9 +1281,20 @@ $abVoices = cms_list('voices_trust', 24);
 
       <div class="about-photo-col">
         <div class="about-photo-wrap">
-          <img src="<?= asset_public_url('Boss Website Assets/Home/About/Boss Portrait2.png') ?>" alt="Thiru Dayanidhi Maran">
-          <div class="signature-overlay">
-            <img src="<?= asset_public_url('Boss Website Assets/Home/About/boss_signature2.png') ?>" alt="Signature" style="width:100%; height:auto;">
+          <!-- Back layer -->
+          <div class="signature-overlay" style="z-index: 1;">
+            <div class="sig-anim-container" style="width: 100%; max-width: none;">
+              <img class="about-sig-img sig-back" src="<?= asset_public_url('Boss Website Assets/Home/About/signature_layer1.png') ?>" alt="Boss Signature Background">
+            </div>
+          </div>
+
+          <img src="<?= asset_public_url('Boss Website Assets/Home/About/Boss Portrait2.png') ?>" alt="Thiru Dayanidhi Maran" style="position:relative; z-index:2;">
+
+          <!-- Front layer -->
+          <div class="signature-overlay" style="z-index: 3; mix-blend-mode: multiply;">
+            <div class="sig-anim-container" style="width: 100%; max-width: none;">
+              <img class="about-sig-img sig-front-outline" src="<?= asset_public_url('Boss Website Assets/Home/About/signature_layer1.png') ?>" alt="Boss Signature Overlay Outline">
+            </div>
           </div>
         </div>
       </div>
@@ -1046,7 +1329,7 @@ $abVoices = cms_list('voices_trust', 24);
       <p class="oath-attr">- Thiru Dayanidhi Maran</p>
       <p class="oath-sub">Member of Parliament (18th Lok Sabha)</p>
       <div class="oath-signature" style="margin-top: 30px; text-align: center;">
-        <img src="<?= asset_public_url('Boss Website Assets/About us/signature.png') ?>" alt="Signature" style="max-width: 70px; width: 15%; height: auto;">
+        <img src="<?= asset_public_url('Boss Website Assets/About us/signature.png') ?>" alt="Signature" style="max-width: 160px; width: 35%; height: auto;">
       </div>
     </div>
   </div>
@@ -1111,76 +1394,62 @@ $abVoices = cms_list('voices_trust', 24);
     </div>
   </div>
   <div class="edu-separator" style="margin-bottom: 0;"></div>
+  <div style="height: 40px;" class="hide-on-mobile"></div>
 </section>
 
 <!-- QUOTE SECTION WITH PATTERN -->
-<section class="edu-quote-section">
+<section class="edu-quote-section fade-up">
   <div class="edu-quote-wrap">
     <div class="edu-quote-line">
       <div class="edu-quote-icon">❝</div>
-      <p class="edu-quote">Education is Not Preparation for Life,<br>Education is Life Itself</p>
+      <p class="edu-quote desktop-quote">
+        <span class="stagger-line">Education is Not Preparation for Life,</span><br>
+        <span class="stagger-line">Education is Life Itself</span>
+      </p>
+      <p class="edu-quote mobile-quote">
+        <span class="stagger-line">Education is Not Preparation</span><br>
+        <span class="stagger-line">for Life, Education is Life</span><br>
+        <span class="stagger-line">Itself</span>
+      </p>
     </div>
     <p class="edu-attr">– Dayanidhi Maran</p>
   </div>
 </section>
 
 <!-- TRACK RECORD -->
-<section class="track-section fade-up">
-  <div class="track-inner">
-    <div class="track-header">
-      <p class="section-eyebrow" style="text-align:center">Parliament Record</p>
-      <h2>Track Record</h2>
-      <p>Transparent. Consistent. Impactful.</p>
-    </div>
-    <div class="track-tabs">
-      <button class="track-tab" data-term="17">17th Lok Sabha</button>
-      <button class="track-tab active" data-term="18">18th Lok Sabha</button>
-    </div>
-    <div class="track-tabs-mobile">
-      <select id="trackSelectMobile">
-        <option value="17">17th Lok Sabha</option>
-        <option value="18" selected>18th Lok Sabha</option>
-      </select>
-    </div>
-    <div class="track-stats">
-      <div class="track-stat"><div class="val">87%</div><div class="lbl">Attendance Rate</div><div class="sub">Top 10% nationally</div></div>
-      <div class="track-stat"><div class="val">214</div><div class="lbl">Questions raised</div><div class="sub">Above session average</div></div>
-      <div class="track-stat"><div class="val">38</div><div class="lbl">Debates Participated</div><div class="sub">17th + 18th Lok Sabha</div></div>
-      <div class="track-stat"><div class="val">12</div><div class="lbl">Bills Supported</div><div class="sub">Across committees</div></div>
-    </div>
-    <!-- <div class="track-cta"><button class="btn-metrics">View All Metrics →</button></div> -->
+<section id="track-record" class="fade-up">
+  <div class="section-header">
+    <span class="section-eyebrow">Parliament Record</span>
+    <h2 class="section-title">Track Record</h2>
+    <p class="section-sub">Transparent. Consistent. Impactful.</p>
   </div>
-</section>
-
-<!-- IN THE NEWS -->
-<section class="news-section fade-up">
-  <div class="news-inner">
-    <div class="news-header">
-      <p class="section-eyebrow" style="text-align:center">Media Coverage</p>
-      <h2>In the News</h2>
-      <p>How India's leading publications cover Central Chennai's Member of Parliament.</p>
+  <div class="track-tabs">
+    <button class="track-tab active" onclick="switchTab(this,'term1')"><span class="tab-text">2024 - Present</span></button>
+    <button class="track-tab" onclick="switchTab(this,'term2')"><span class="tab-text">2019 - 2024</span></button>
+    <button class="track-tab" onclick="switchTab(this,'term3')"><span class="tab-text">2009 - 2014</span></button>
+    <button class="track-tab" onclick="switchTab(this,'term4')"><span class="tab-text">2004 - 2009</span></button>
+  </div>
+  <div class="track-metrics" id="track-metrics">
+    <div class="metric-card">
+      <span class="metric-num" data-target="87">87</span><span class="metric-num">%</span>
+      <span class="metric-label">Attendance Rate</span>
+      <span class="metric-note">Top 15% nationally</span>
     </div>
-    <div class="news-carousel-wrap">
-      <div class="news-carousel" id="newsCarousel">
-        <?php foreach ($abNews as $n):
-            $src = (string) ($n['subtitle'] ?? $n['tag'] ?? 'Media');
-            $nd = cms_format_date($n['published_on'] ?? null);
-            $nl = (string) ($n['link_url'] ?? '#');
-        ?>
-        <div class="news-card">
-          <span class="news-source"><?= h($src) ?></span>
-          <h5 class="news-headline"><?= h($n['title']) ?></h5>
-          <span class="news-date"><?= $nd !== '' ? h($nd) : '—' ?></span>
-          <a href="<?= h($nl) ?>" class="news-link"<?= str_starts_with($nl, 'http') ? ' target="_blank" rel="noopener"' : '' ?>>Stay Updated →</a>
-        </div>
-        <?php endforeach; ?>
-        <?php if (!$abNews): ?>
-        <div class="news-card"><span class="news-source">Admin</span><h3 class="news-headline">Add news items in Admin → In the News</h3><span class="news-date">—</span><a class="news-link" href="<?= h(site_url('admin/manage_in_the_news.php')) ?>">Open →</a></div>
-        <?php endif; ?>
-      </div>
+    <div class="metric-card">
+      <span class="metric-num" data-target="214">214</span>
+      <span class="metric-label">Questions raised</span>
+      <span class="metric-note">Above session average</span>
     </div>
-    <div class="carousel-nav"><button class="carousel-btn" id="newsPrev">‹</button><button class="carousel-btn" id="newsNext">›</button></div>
-    <div class="news-cta"><button class="btn-metrics">View All Coverage →</button></div>
+    <div class="metric-card">
+      <span class="metric-num" data-target="38">38</span>
+      <span class="metric-label">Debates Participated</span>
+      <span class="metric-note">17th + 18th Lok Sabha</span>
+    </div>
+    <div class="metric-card">
+      <span class="metric-num" data-target="12">12</span>
+      <span class="metric-label">Bills Supported</span>
+      <span class="metric-note">Across committees</span>
+    </div>
   </div>
 </section>
 
@@ -1221,10 +1490,20 @@ $abVoices = cms_list('voices_trust', 24);
 <!-- MARAN QUOTE BAND -->
 <div class="quote-band fade-up">
   <div class="quote-band-inner">
-    <div class="quote-mark">"</div>
+    <div class="quote-mark">❝</div>
     <div class="quote-text-wrap">
-      <p class="quote-main">Development is not a promise you make before an election. <em>It is an account you must be ready to render after it.</em></p>
-      <p class="quote-attribution">– Dayanidhi Maran, Parliament Session, 2023</p>
+      <p class="quote-main desktop-quote">
+        <span class="stagger-line">Development is not a promise you make before an</span><br>
+        <span class="stagger-line">election. It is an account you must be ready to</span><br>
+        <span class="stagger-line">render after it.</span>
+      </p>
+      <p class="quote-main mobile-quote">
+        <span class="stagger-line">Development is not a promise you make before an election.</span><br>
+        <span class="stagger-line">It is an account you must</span><br>
+        <span class="stagger-line">be ready to render</span><br>
+        <span class="stagger-line">after it.</span>
+      </p>
+      <p class="quote-attribution">- Dayanidhi Maran, Parliament Session, 2023</p>
     </div>
   </div>
 </div>
@@ -1237,50 +1516,65 @@ $abVoices = cms_list('voices_trust', 24);
       <h2>Built to Win, Built for Everyone.</h2>
       <p>Sport builds discipline, ambition, and community. Central Chennai's Sports Wing puts that belief into infrastructure, coaching, and careers.</p>
     </div>
-    <div class="sports-cards">
-      <?php foreach ($abSports as $sc):
-          $sim = cms_media_img($sc);
-      ?>
-      <div class="sports-card">
-        <?php if ($sim !== ''): ?>
-          <img src="<?= h($sim) ?>" alt="<?= h($sc['title']) ?>" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
-        <?php endif; ?>
-        <div class="sports-card-overlay"></div>
-        <span class="sports-card-badge"><?= h((string) ($sc['tag'] ?? 'Sports')) ?></span>
-        <div class="sports-card-content">
-          <p class="sports-card-name"><?= h($sc['title']) ?></p>
-          <p class="sports-card-desc"><?= h((string) ($sc['excerpt'] ?? '')) ?></p>
+    <div class="sports-carousel-container">
+      <button class="sports-carousel-btn" id="sportsPrev" style="position: absolute; left: 24px; top: 50%; transform: translateY(-50%); z-index: 10;">‹</button>
+      <button class="sports-carousel-btn" id="sportsNext" style="position: absolute; right: 24px; top: 50%; transform: translateY(-50%); z-index: 10;">›</button>
+      <div class="sports-carousel-wrap">
+        <div class="sports-cards" id="sportsCarousel">
+          <?php foreach ($abSports as $sc):
+              $sim = cms_media_img($sc);
+              $excerpt = (string) ($sc['excerpt'] ?? '');
+              $excerpt = str_replace(
+                  'Building a healthier, stronger Central Chennai through sports development and youth empowerment programs', 
+                  '<span class="sports-desc-desktop">Building a healthier, stronger Central Chennai through sports<br>development and youth empowerment programs</span><span class="sports-desc-mobile">Building a healthier, stronger Central Chennai through<br>sports development and youth empowerment programs</span>', 
+                  $excerpt
+              );
+          ?>
+          <div class="sports-card">
+            <?php if ($sim !== ''): ?>
+              <img src="<?= h($sim) ?>" alt="<?= h($sc['title']) ?>" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+            <?php endif; ?>
+            <div class="sports-card-overlay"></div>
+            <div class="sports-card-content">
+              <div class="sports-card-text">
+                <p class="sports-card-name"><?= h($sc['title']) ?></p>
+                <p class="sports-card-desc"><?= $excerpt ?></p>
+              </div>
+              <a href="#" class="sports-view-details">View details →</a>
+            </div>
+          </div>
+          <?php endforeach; ?>
+          <?php if (!$abSports): ?>
+          <div class="sports-card"><div class="sports-card-overlay"></div><div class="sports-card-content"><div class="sports-card-text"><p class="sports-card-name">Sports Wing</p><p class="sports-card-desc"><a href="<?= h(site_url('admin/manage_sports_wing.php')) ?>" style="color:rgba(255,255,255,0.9);">Add cards in Admin</a></p></div></div></div>
+          <?php endif; ?>
         </div>
       </div>
-      <?php endforeach; ?>
-      <?php if (!$abSports): ?>
-      <div class="sports-card"><div class="sports-card-overlay"></div><span class="sports-card-badge">Admin</span><div class="sports-card-content"><p class="sports-card-name">Sports Wing</p><p class="sports-card-desc"><a href="<?= h(site_url('admin/manage_sports_wing.php')) ?>" style="color:rgba(255,255,255,0.9);">Add cards in Admin</a></p></div></div>
-      <?php endif; ?>
     </div>
     <div class="sports-mini-stats">
-      <div class="sports-mini-stat"><div class="val">180+</div><div class="lbl">Annual Intake</div></div>
+      <div class="sports-mini-stat"><div class="val">180<span style="font-size: 0.6em; vertical-align: top; margin-left: 2px;">+</span></div><div class="lbl">Annual Intake</div></div>
       <div class="sports-mini-stat"><div class="val">6</div><div class="lbl">Tournaments</div></div>
       <div class="sports-mini-stat"><div class="val">Pro</div><div class="lbl">Coaching</div></div>
     </div>
+    <hr class="sports-divider">
     <div class="facilities-header">
       <h3>Facilities built for the game</h3>
       <p>Infrastructure that outlasts any tenure.</p>
     </div>
     <div class="facilities-grid">
       <div class="facility-stat">
-        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+        <img src="<?= asset_public_url('Boss Website Assets/About us/stadium-icon.svg') ?>" alt="Stadium">
         <div class="val">4</div><div class="lbl">Stadiums Upgraded</div>
       </div>
       <div class="facility-stat">
-        <svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+        <img src="<?= asset_public_url('Boss Website Assets/About us/groups-icon.svg') ?>" alt="Grounds">
         <div class="val">11</div><div class="lbl">Grounds Developed</div>
       </div>
       <div class="facility-stat">
-        <svg viewBox="0 0 24 24"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10z"/></svg>
+        <img src="<?= asset_public_url('Boss Website Assets/About us/floodlit-icon.svg') ?>" alt="Floodlit">
         <div class="val">8</div><div class="lbl">Floodlit Facilities</div>
       </div>
       <div class="facility-stat">
-        <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+        <img src="<?= asset_public_url('Boss Website Assets/About us/individuals-icon.svg') ?>" alt="Individuals">
         <div class="val">4954</div><div class="lbl">Individuals Aided</div>
       </div>
     </div>
@@ -1317,31 +1611,40 @@ $abVoices = cms_list('voices_trust', 24);
 
 <!-- MURASOLI MARAN LEGACY -->
 <section class="legacy-section fade-up">
+  <div class="legacy-header">
+    <p class="section-eyebrow">The Foundation</p>
+    <h2>The Murasoli Maran Legacy</h2>
+    <p class="tagline">The man who built the foundation Dayanidhi Maran continues to raise.</p>
+  </div>
   <div class="legacy-inner">
     <div class="legacy-text">
-      <p class="section-eyebrow">The Foundation</p>
-      <h2>The Murasoli Maran Legacy</h2>
-      <p class="tagline">The man who built the foundation Dayanidhi Maran continues to raise.</p>
       <p>Murasoli Maran served as a Cabinet Minister under three Prime Ministers – Indira Gandhi, Rajiv Gandhi, and Atal Bihari Vajpayee. He was one of the most consequential Tamil voices in national politics, known for his intellectual rigour and uncompromising advocacy for his people.</p>
       <p>He was the driving force behind the Murasoli newspaper, a publication that gave voice to the voiceless in Tamil Nadu for decades.</p>
       <p>As a journalist and editor, he shaped public opinion with the same force he brought to Parliament.</p>
       <p>His legacy in industrial and economic policy helped lay the groundwork for modern India's manufacturing base.</p>
       <p>He did not just hold office — he used every moment of it. It is that standard Dayanidhi Maran measures himself against every day.</p>
-      <div class="legacy-quote-wrap">
-        <p class="legacy-quote">"Speak for the people. Not just when they ask — but before they know they need someone to."</p>
-        <p class="legacy-quote-attr">– Murasoli Maran</p>
-      </div>
     </div>
     <div class="legacy-photo-col">
       <div class="legacy-photo-wrap">
         <div class="legacy-photo-overlay">
           <div class="legacy-years">1934 – 2003</div>
-          <div class="legacy-meta">
-            <div class="legacy-meta-item"><div class="label">Active Years</div><div class="val">1967 – 2003</div></div>
-            <div class="legacy-meta-item"><div class="label">Cabinet Minister</div><div class="val">3 Prime Ministers</div></div>
-          </div>
         </div>
       </div>
+      <div class="legacy-meta-box"><span class="lbl">Active Years</span><span class="val">1967 - 2003</span></div>
+      <div class="legacy-meta-box"><span class="lbl">Cabinet Minister</span><span class="val">3 Prime Ministers</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO PLACEHOLDER -->
+<section class="video-placeholder-section fade-up">
+  <div class="video-quote-block">
+    <div class="video-quote-icon">
+      <svg viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+    </div>
+    <div class="video-quote-content">
+      <h3>“Speak for the people. Not just when they ask - but before they know they need someone to.”</h3>
+      <div class="video-quote-author">- Murasoli Maran</div>
     </div>
   </div>
 </section>
@@ -1387,10 +1690,13 @@ $abVoices = cms_list('voices_trust', 24);
     <img src="<?= asset_public_url('Boss Website Assets/About us/Boss Art.png') ?>" alt="Boss Art" class="face-illustration">
   </div>
   <div class="cta-faces cta-faces-right">
-    <img src="<?= asset_public_url('Boss Website Assets/About us/Murasoli Maran art.png') ?>" alt="Murasoli Maran art" class="face-illustration">
+    <picture>
+      <source media="(max-width: 960px)" srcset="<?= asset_public_url('Boss Website Assets/About us/murasoli maran art-mobile.svg') ?>">
+      <img src="<?= asset_public_url('Boss Website Assets/About us/Murasoli Maran art.png') ?>" alt="Murasoli Maran art" class="face-illustration">
+    </picture>
   </div>
   <div class="cta-final-inner">
-    <h2>The Work Continues.</h2>
+    <h2>The Work<br>Continues.</h2>
     <p>Follow the constituency. Stay informed. Be part of Central Chennai's Story.</p>
     <div class="cta-buttons">
       <button class="btn-primary">Stay Updated →</button>
@@ -1405,14 +1711,14 @@ $abVoices = cms_list('voices_trust', 24);
 <script>
   // ── TIMELINE DATA ──
   const timelineEvents = [
-    { year: '1980', title: 'Entry to Politics', desc: 'Dayanidhi Maran’s political journey began in the late 1990s through active involvement with the Dravida Munnetra Kazhagam (DMK), one of Tamil Nadu’s major political parties founded by his grandfather, M. Karunanidhi. Before entering electoral politics, he worked closely within the party organization, supporting youth outreach, campaign coordination, and media communication initiatives. Being part of the influential Maran family, he was exposed early to public service and political strategy through his father, senior DMK leader Murasoli Maran. His consistent involvement in party activities and grassroots engagement gradually established him as a young emerging face within the DMK before his successful electoral debut in 2004.', img: '<?= asset_public_url("Boss Website Assets/Home/About/Boss Portrait2.png") ?>' },
-    { year: '1998', title: 'Political Foundation', desc: 'Working closely within the party organization, supporting youth outreach and media initiatives during a crucial period for the DMK.', img: '<?= asset_public_url("Boss Website Assets/Home/About/Boss Portrait2.png") ?>' },
-    { year: '2004', title: 'Elected to 14th Lok Sabha', desc: 'Made a successful electoral debut from Central Chennai and was appointed as Union Minister for Communications and Information Technology.', img: '<?= asset_public_url("Boss Website Assets/Home/About/Boss Portrait2.png") ?>' },
-    { year: '2007', title: 'Telecom Revolution', desc: 'Spearheaded the telecom revolution in India, making mobile telephony affordable for the common man and driving digital growth.', img: '<?= asset_public_url("Boss Website Assets/Home/About/Boss Portrait2.png") ?>' },
-    { year: '2009', title: 'Union Minister of Textiles', desc: 'Served as Union Minister of Textiles, focusing on modernizing the industry and supporting traditional weavers.', img: '<?= asset_public_url("Boss Website Assets/Home/About/Boss Portrait2.png") ?>' },
-    { year: '2014', title: 'Championing Chennai', desc: 'Continued dedicated service to the people of Central Chennai, advocating for infrastructure and urban development.', img: '<?= asset_public_url("Boss Website Assets/Home/About/Boss Portrait2.png") ?>' },
-    { year: '2019', title: 'Re-elected with Mandate', desc: 'Won with a significant margin, reflecting the deep trust and connection with the people of his constituency.', img: '<?= asset_public_url("Boss Website Assets/Home/About/Boss Portrait2.png") ?>' },
-    { year: '2024', title: '18th Lok Sabha', desc: 'Successfully re-elected to continue the mission of transformative development and public service for Central Chennai.', img: '<?= asset_public_url("Boss Website Assets/Home/About/Boss Portrait2.png") ?>' },
+    { year: '1980', title: 'Entry to Politics', desc: 'Dayanidhi Maran’s political journey began in the late 1990s through active involvement with the Dravida Munnetra Kazhagam (DMK), one of Tamil Nadu’s major political parties founded by his grandfather, M. Karunanidhi. Before entering electoral politics, he worked closely within the party organization, supporting youth outreach, campaign coordination, and media communication initiatives. Being part of the influential Maran family, he was exposed early to public service and political strategy through his father, senior DMK leader Murasoli Maran. His consistent involvement in party activities and grassroots engagement gradually established him as a young emerging face within the DMK before his successful electoral debut in 2004.', img: '<?= asset_public_url("Boss Website Assets/Home/About/BG Pattern.png") ?>' },
+    { year: '1998', title: 'Political Foundation', desc: 'Working closely within the party organization, supporting youth outreach and media initiatives during a crucial period for the DMK.', img: '<?= asset_public_url("Boss Website Assets/Home/About/BG Pattern.png") ?>' },
+    { year: '2004', title: 'Elected to 14th Lok Sabha', desc: 'Made a successful electoral debut from Central Chennai and was appointed as Union Minister for Communications and Information Technology.', img: '<?= asset_public_url("Boss Website Assets/Home/About/BG Pattern.png") ?>' },
+    { year: '2007', title: 'Telecom Revolution', desc: 'Spearheaded the telecom revolution in India, making mobile telephony affordable for the common man and driving digital growth.', img: '<?= asset_public_url("Boss Website Assets/Home/About/BG Pattern.png") ?>' },
+    { year: '2009', title: 'Union Minister of Textiles', desc: 'Served as Union Minister of Textiles, focusing on modernizing the industry and supporting traditional weavers.', img: '<?= asset_public_url("Boss Website Assets/Home/About/BG Pattern.png") ?>' },
+    { year: '2014', title: 'Championing Chennai', desc: 'Continued dedicated service to the people of Central Chennai, advocating for infrastructure and urban development.', img: '<?= asset_public_url("Boss Website Assets/Home/About/BG Pattern.png") ?>' },
+    { year: '2019', title: 'Re-elected with Mandate', desc: 'Won with a significant margin, reflecting the deep trust and connection with the people of his constituency.', img: '<?= asset_public_url("Boss Website Assets/Home/About/BG Pattern.png") ?>' },
+    { year: '2024', title: '18th Lok Sabha', desc: 'Successfully re-elected to continue the mission of transformative development and public service for Central Chennai.', img: '<?= asset_public_url("Boss Website Assets/Home/About/BG Pattern.png") ?>' },
   ];
 
   let currentTimelineIdx = 0;
@@ -1490,6 +1796,7 @@ $abVoices = cms_list('voices_trust', 24);
 
   // ── SCROLL TRIGGERED TIMELINE ──
   function handleTimelineScroll() {
+    if (window.innerWidth <= 850) return;
     const section = document.getElementById('journey');
     const track = document.getElementById('timelineTrack');
     if (!section || !track) return;
@@ -1530,7 +1837,16 @@ $abVoices = cms_list('voices_trust', 24);
     let next = currentTimelineIdx + dir;
     if (next < 0) next = timelineEvents.length - 1;
     if (next >= timelineEvents.length) next = 0;
-    scrollToTimelineIdx(next);
+    
+    if (window.innerWidth <= 850) {
+      currentTimelineIdx = next;
+      const track = document.getElementById('timelineTrack');
+      track.style.transform = `translateX(-${next * 100}%)`;
+      const mobileYear = document.getElementById('mobileYearDisplay');
+      if (mobileYear) mobileYear.textContent = timelineEvents[next].year;
+    } else {
+      scrollToTimelineIdx(next);
+    }
   }
 
   // ── CAROUSEL HELPER ──
@@ -1555,7 +1871,23 @@ $abVoices = cms_list('voices_trust', 24);
       idx = Math.max(0, Math.min(idx, maxIdx));
       
       const moveX = idx * (cardW + gap);
-      carousel.style.transform = `translateX(-${moveX}px)`;
+      if (window.innerWidth <= 960) {
+        carousel.parentElement.scrollTo({ left: moveX, behavior: 'smooth' });
+      } else {
+        carousel.style.transform = `translateX(-${moveX}px)`;
+      }
+    }
+
+    if (carousel.parentElement) {
+      carousel.parentElement.addEventListener('scroll', () => {
+        if (window.innerWidth <= 960) {
+          const cards = carousel.children;
+          if (!cards || cards.length === 0) return;
+          const cardW = cards[0].offsetWidth;
+          const gap = parseFloat(window.getComputedStyle(carousel).gap) || 0;
+          idx = Math.round(carousel.parentElement.scrollLeft / (cardW + gap));
+        }
+      }, { passive: true });
     }
     
     document.getElementById(prevId)?.addEventListener('click', (e) => { 
@@ -1579,14 +1911,31 @@ $abVoices = cms_list('voices_trust', 24);
   window.addEventListener('DOMContentLoaded', () => {
     initTimeline();
     
-    initCarousel('newsCarousel', 'newsPrev', 'newsNext');
     initCarousel('ackCarousel', 'ackPrev', 'ackNext');
     initCarousel('beyondCarousel', 'beyondPrev', 'beyondNext');
     initCarousel('voicesCarousel', 'voicesPrev', 'voicesNext');
+    initCarousel('sportsCarousel', 'sportsPrev', 'sportsNext');
     
     window.addEventListener('scroll', () => {
       requestAnimationFrame(handleTimelineScroll);
     });
+    
+    // Swipe support for timeline
+    let touchStartX = 0;
+    let touchEndX = 0;
+    const tlWrap = document.querySelector('.timeline-track-wrap');
+    if (tlWrap) {
+        tlWrap.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, {passive: true});
+        tlWrap.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            if (window.innerWidth <= 850) {
+                if (touchEndX < touchStartX - 50) navTimeline(1);
+                if (touchEndX > touchStartX + 50) navTimeline(-1);
+            }
+        }, {passive: true});
+    }
     
     // Initialize position and UI state on load
     handleTimelineScroll();
@@ -1596,45 +1945,53 @@ $abVoices = cms_list('voices_trust', 24);
   // Hamburger is handled globally by footer include (window.bossToggleMenu)
 
   // ── TRACK RECORD TABS ──
-  const trackData = {
-    '17': { attendance: '82%', questions: '178', debates: '29', bills: '9' },
-    '18': { attendance: '87%', questions: '214', debates: '38', bills: '12' }
+  const tabData = {
+    'term1': [87, 214, 38, 12],
+    'term2': [82, 189, 41, 9],
+    'term3': [79, 165, 35, 8],
+    'term4': [75, 150, 32, 6],
   };
-
-  function switchTrackTerm(term) {
-    const d = trackData[term];
-    const vals = document.querySelectorAll('.track-stat .val');
-    if (vals[0]) vals[0].textContent = d.attendance;
-    if (vals[1]) vals[1].textContent = d.questions;
-    if (vals[2]) vals[2].textContent = d.debates;
-    if (vals[3]) vals[3].textContent = d.bills;
+  function animateCounter(el, target) {
+    let start = 0;
+    const duration = 2000;
+    const startTime = performance.now();
+    function update(time) {
+      const elapsed = time - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const easeOutQuart = 1 - Math.pow(1 - progress, 4);
+      el.textContent = Math.floor(easeOutQuart * target);
+      if (progress < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
   }
-
-  document.querySelectorAll('.track-tab').forEach(btn => {
-    btn.addEventListener('click', function() {
-      document.querySelectorAll('.track-tab').forEach(b => b.classList.remove('active'));
-      this.classList.add('active');
-      const term = this.dataset.term;
-      const mobileSelect = document.getElementById('trackSelectMobile');
-      if (mobileSelect) mobileSelect.value = term;
-      switchTrackTerm(term);
-    });
-  });
-
-  const trackSelectMobile = document.getElementById('trackSelectMobile');
-  if (trackSelectMobile) {
-    trackSelectMobile.addEventListener('change', (e) => {
-      const term = e.target.value;
-      document.querySelectorAll('.track-tab').forEach(b => {
-        b.classList.toggle('active', b.dataset.term === term);
-      });
-      switchTrackTerm(term);
+  function switchTab(btn, key) {
+    document.querySelectorAll('.track-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    const nums = tabData[key];
+    const cards = document.querySelectorAll('.metric-card');
+    cards.forEach((card, i) => {
+      const el = card.querySelector('[data-target]');
+      if (el && nums[i]) {
+        el.dataset.target = nums[i];
+        animateCounter(el, nums[i]);
+      }
     });
   }
 
   // ── SCROLL OBSERVER ──
   const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    entries.forEach(e => { 
+      if (e.isIntersecting) { 
+        e.target.classList.add('visible'); 
+        if (!e.target.classList.contains('quote-band') && !e.target.classList.contains('edu-quote-section')) {
+          observer.unobserve(e.target); 
+        }
+      } else {
+        if (e.target.classList.contains('quote-band') || e.target.classList.contains('edu-quote-section')) {
+          e.target.classList.remove('visible');
+        }
+      }
+    });
   }, { threshold: 0.12 });
   document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
 

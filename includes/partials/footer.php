@@ -679,7 +679,7 @@ if (!isset($activePage)) {
     transform: translateY(0);
   }
 
-  .initiative-card, .speech-card, .news-card, .project-card, .voice-card, .beyond-card, .ack-card, .testimonial-card, .map-card, .filter-card, .projects-card, .stat-card, .sports-card, .press-item {
+  .initiative-card, .speech-card, .news-card, .project-card, .voice-card, .beyond-card, .ack-card, .testimonial-card, .map-card, .filter-card, .projects-card, .stat-card, .press-item {
     background: #fff;
     border: 1.5px solid rgba(201,144,43,0.1);
     border-radius: 12px;
@@ -687,7 +687,7 @@ if (!isset($activePage)) {
     transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
     will-change: transform;
   }
-  .initiative-card:hover, .speech-card:hover, .news-card:hover, .project-card:hover, .voice-card:hover, .beyond-card:hover, .ack-card:hover, .testimonial-card:hover, .map-card:hover, .filter-card:hover, .projects-card:hover, .stat-card:hover, .sports-card:hover, .press-item:hover {
+  .initiative-card:hover, .speech-card:hover, .news-card:hover, .project-card:hover, .voice-card:hover, .beyond-card:hover, .ack-card:hover, .testimonial-card:hover, .map-card:hover, .filter-card:hover, .projects-card:hover, .stat-card:hover, .press-item:hover {
     transform: translateY(-5px);
     border-color: #C9902B;
     box-shadow: 0 10px 25px rgba(201,144,43,0.1);
@@ -800,21 +800,12 @@ if (!isset($activePage)) {
     /* Solid red image, no additional stroke needed since the image has its own edges */
   }
 
-  .sig-front-fill {
-    /* Hidden to ensure the middle is transparent over the boss */
-    display: none;
+  .sig-front-outline {
+    /* Always visible transparent outline on top of the portrait */
+    filter: url('#black-outline');
   }
 
-  .sig-front-stroke {
-    position: absolute;
-    inset: 0;
-    /* Turns the image white, and uses 4 safe drop-shadows to create a thick red stroke */
-    filter: url('#filter-white') 
-            drop-shadow(2px 0 0 #D11515) 
-            drop-shadow(-2px 0 0 #D11515) 
-            drop-shadow(0 2px 0 #D11515) 
-            drop-shadow(0 -2px 0 #D11515);
-  }
+
 
   .about-content-left {
     position: absolute;
@@ -922,6 +913,8 @@ if (!isset($activePage)) {
     .about-link-gold {
       font-size: 1.2rem;
     }
+    
+
   }
 
   @media (max-width: 768px) {
@@ -1452,12 +1445,12 @@ if (!isset($activePage)) {
         0 0 0 0 1
         0 0 0 1 0" />
     </filter>
-    <!-- Creates a perfect 2px red outline around the signature -->
-    <filter id="red-outline">
-      <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="dilated" />
+    <!-- Creates a perfect 1px black outline around the signature -->
+    <filter id="black-outline">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="0.5" result="dilated" />
       <feComposite in="dilated" in2="SourceAlpha" operator="out" result="outline" />
-      <feFlood flood-color="#D11515" result="redColor" />
-      <feComposite in="redColor" in2="outline" operator="in" />
+      <feFlood flood-color="#000000" result="blackColor" />
+      <feComposite in="blackColor" in2="outline" operator="in" />
     </filter>
   </defs>
 </svg>

@@ -2293,12 +2293,18 @@ $cmsMapProjects = cms_map_data();
     text-decoration: none;
   }
 
+  br.mobile-br { display: none; }
   @media (max-width: 768px) {
+    .hero-title {
+      text-align: center !important;
+      font-size: 22vw !important;
+    }
     .reach-contact-methods { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
     .reach-card { padding: 2rem; }
     .reach-card-container { margin-top: -100px; width: 90%; }
     .reach-image-container { height: 380px; }
     br.desktop-br { display: none; }
+    br.mobile-br { display: block; }
   }
 </style>
 </head>
@@ -2313,10 +2319,10 @@ $cmsMapProjects = cms_map_data();
     $mediaType = 'video';
     $deskImg = '';
     $mobImg = '';
-    $videoUrl = 'Boss%20Website%20Assets/Home/Hero/videoplayback.mp4';
+    $videoUrl = 'Boss%20Website%20Assets/Home/Hero/Mobile/hero_vid.mp4';
     $mobVideoUrl = 'Boss%20Website%20Assets/Home/Hero/Mobile/hero_vid.mp4';
     $isLocalVideo = true;
-    $titleText = 'dayanidhi maran';
+    $titleText = 'dayanidhi<br class="mobile-br"> maran';
     $subtitleText = '';
   ?>
 
@@ -2355,7 +2361,7 @@ $cmsMapProjects = cms_map_data();
 
     <div class="hero-overlay"></div>
     <div class="hero-content">
-      <?php if ($titleText !== ''): ?><h1 class="hero-title"><?= h($titleText) ?></h1><?php endif; ?>
+      <?php if ($titleText !== ''): ?><h1 class="hero-title"><?= $titleText ?></h1><?php endif; ?>
       <?php if ($subtitleText !== ''): ?><p class="hero-sub"><?= h($subtitleText) ?></p><?php endif; ?>
     </div>
   </div>
@@ -2366,7 +2372,7 @@ $cmsMapProjects = cms_map_data();
   <!-- Back Signature Layer (Red Fill) -->
   <div class="about-signature-wrap-back">
     <div class="sig-anim-container">
-      <img class="about-sig-img sig-back" src="<?= asset_public_url('Boss Website Assets/Home/About/boss_signature2.png') ?>" alt="Boss Signature Background">
+      <img class="about-sig-img sig-back" src="<?= asset_public_url('Boss Website Assets/Home/About/signature_layer1.png') ?>" alt="Boss Signature Background">
     </div>
   </div>
   
@@ -2383,11 +2389,10 @@ $cmsMapProjects = cms_map_data();
     <img class="about-portrait-large" src="<?= asset_public_url('Boss Website Assets/Home/About/Boss Portrait2.png') ?>" alt="Thiru. Dayanidhi Maran">
   </div>
 
-  <!-- Front Signature Layer (4% Red Fill, 50% Black Stroke) -->
+  <!-- Front Signature Layer -->
   <div class="about-signature-wrap-front">
     <div class="sig-anim-container">
-      <img class="about-sig-img sig-front-fill" src="<?= asset_public_url('Boss Website Assets/Home/About/boss_signature2.png') ?>" alt="Boss Signature Overlay Fill">
-      <img class="about-sig-img sig-front-stroke" src="<?= asset_public_url('Boss Website Assets/Home/About/boss_signature2.png') ?>" alt="Boss Signature Overlay Stroke">
+      <img class="about-sig-img sig-front-outline" src="<?= asset_public_url('Boss Website Assets/Home/About/signature_layer1.png') ?>" alt="Boss Signature Overlay Outline">
     </div>
   </div>
 
