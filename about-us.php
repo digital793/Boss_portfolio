@@ -87,7 +87,7 @@ $abVoices = cms_list('voices_trust', 24);
       text-transform: uppercase;
     }
     .about-bio {
-      font-size: 15px;
+      font-size: 18px;
       line-height: 1.8;
       color: var(--text-mid);
       margin-bottom: 24px;
@@ -1096,6 +1096,96 @@ $abVoices = cms_list('voices_trust', 24);
     .delay-2 { animation-delay: 0.22s; }
     .delay-3 { animation-delay: 0.34s; }
 
+    /* ── HERO ENTRANCE CHOREOGRAPHY ── */
+    @keyframes heroClipReveal {
+      0%   { opacity: 1; clip-path: inset(0 100% 0 0); }
+      100% { opacity: 1; clip-path: inset(0 0% 0 0); }
+    }
+    @keyframes heroPhotoRise {
+      from { opacity: 0; transform: translateY(60px) scale(0.95); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes heroSlideFromLeft {
+      from { opacity: 0; transform: translateX(-40px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes heroSlideFromRight {
+      from { opacity: 0; transform: translateX(40px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Container override — no default fadeUp on hero wrapper */
+    .hero-entrance.fade-up,
+    .hero-entrance.fade-up:not(.visible) {
+      opacity: 1;
+      transform: none;
+    }
+    .hero-entrance.fade-up.visible {
+      animation: none;
+    }
+
+    /* Children hidden until entrance triggers */
+    .hero-entrance .about-eyebrow,
+    .hero-entrance .about-name,
+    .hero-entrance .about-bio,
+    .hero-entrance .about-photo-col,
+    .hero-entrance .about-stats-left,
+    .hero-entrance .about-stats-right {
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    /* 1 · Eyebrow — fade up */
+    .hero-entrance.visible .about-eyebrow {
+      animation: fadeUp 0.5s ease forwards;
+    }
+
+    /* 2 · Name — clip reveal left → right */
+    .hero-entrance.visible .about-name {
+      animation: heroClipReveal 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: 0.2s;
+    }
+
+    /* 3 · Bio paragraphs — staggered fade up */
+    .hero-entrance.visible .about-bio {
+      animation: fadeUp 0.55s ease forwards;
+      animation-delay: 0.5s;
+    }
+    .hero-entrance.visible .about-bio + .about-bio {
+      animation-delay: 0.65s;
+    }
+
+    /* 4 · Photo — rise up with subtle scale */
+    .hero-entrance.visible .about-photo-col {
+      animation: heroPhotoRise 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: 0.4s;
+    }
+
+    /* 5 · Stats — slide in from sides */
+    .hero-entrance.visible .about-stats-left {
+      animation: heroSlideFromLeft 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: 0.8s;
+    }
+    .hero-entrance.visible .about-stats-right {
+      animation: heroSlideFromRight 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: 0.9s;
+    }
+
+    /* Reduced motion — show everything immediately */
+    @media (prefers-reduced-motion: reduce) {
+      .hero-entrance .about-eyebrow,
+      .hero-entrance .about-name,
+      .hero-entrance .about-bio,
+      .hero-entrance .about-photo-col,
+      .hero-entrance .about-stats-left,
+      .hero-entrance .about-stats-right {
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+        animation: none !important;
+      }
+    }
+
     /* ── RESPONSIVE ── */
     @media (max-width: 960px) {
       .sports-header h2 { font-size: clamp(18px, 6.8vw, 36px) !important; white-space: nowrap; letter-spacing: -1.5px; width: 100vw; margin: 0 0 12px 0; position: relative; left: 50%; transform: translateX(-50%); text-align: center; display: block; }
@@ -1260,8 +1350,8 @@ $abVoices = cms_list('voices_trust', 24);
 <!-- ABOUT HERO -->
 <section class="about-hero about-section" id="about-page-top">
   <div class="about-hero-inner">
-    <div class="about-visual-stats fade-up">
-      <div class="about-header-content fade-up">
+    <div class="about-visual-stats fade-up hero-entrance">
+      <div class="about-header-content">
         <p class="about-eyebrow">About</p>
         <h1 class="about-name">Thiru Dayanidhi<br class="mobile-br"> Maran</h1>
         <p class="about-bio">Dayanidhi Maran is one of India's most dynamic parliamentarians, having served as a two-time Union Minister and a five-time Member of Parliament from Central Chennai. His career spans over two decades of transformative public service.</p>
@@ -1270,42 +1360,30 @@ $abVoices = cms_list('voices_trust', 24);
 
       <div class="about-stats-left">
         <div class="about-stat">
-          <div class="val">4×</div>
+          <div class="val" data-count="4" data-suffix="×">4×</div>
           <div class="lbl">Elected MP</div>
         </div>
         <div class="about-stat">
-          <div class="val">20+</div>
+          <div class="val" data-count="20" data-suffix="+">20+</div>
           <div class="lbl">Years of Service</div>
         </div>
       </div>
 
       <div class="about-photo-col">
         <div class="about-photo-wrap">
-          <!-- Back layer -->
-          <div class="signature-overlay" style="z-index: 1;">
-            <div class="sig-anim-container" style="width: 100%; max-width: none;">
-              <img class="about-sig-img sig-back" src="<?= asset_public_url('Boss Website Assets/Home/About/signature_layer1.png') ?>" alt="Boss Signature Background">
-            </div>
-          </div>
 
-          <img src="<?= asset_public_url('Boss Website Assets/Home/About/Boss Portrait2.png') ?>" alt="Thiru Dayanidhi Maran" style="position:relative; z-index:2;">
+          <img src="<?= asset_public_url('Boss Website Assets/About us/boss_about.png') ?>" alt="Thiru Dayanidhi Maran" style="position:relative; z-index:2;">
 
-          <!-- Front layer -->
-          <div class="signature-overlay" style="z-index: 3; mix-blend-mode: multiply;">
-            <div class="sig-anim-container" style="width: 100%; max-width: none;">
-              <img class="about-sig-img sig-front-outline" src="<?= asset_public_url('Boss Website Assets/Home/About/signature_layer1.png') ?>" alt="Boss Signature Overlay Outline">
-            </div>
-          </div>
         </div>
       </div>
 
       <div class="about-stats-right">
         <div class="about-stat">
-          <div class="val">2×</div>
+          <div class="val" data-count="2" data-suffix="×">2×</div>
           <div class="lbl">Union Minister</div>
         </div>
         <div class="about-stat">
-          <div class="val">15 L</div>
+          <div class="val" data-count="15" data-suffix=" L">15 L</div>
           <div class="lbl">Citizens Served</div>
         </div>
       </div>
@@ -1939,6 +2017,56 @@ $abVoices = cms_list('voices_trust', 24);
     
     // Initialize position and UI state on load
     handleTimelineScroll();
+
+    // ── HERO STAT COUNTER ──
+    function animateHeroStat(el) {
+      const target = parseInt(el.dataset.count);
+      const suffix = el.dataset.suffix || '';
+      const duration = 1500;
+      const startTime = performance.now();
+      function tick(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const ease = 1 - Math.pow(1 - progress, 4); // easeOutQuart
+        el.textContent = Math.floor(ease * target) + suffix;
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    const heroEl = document.querySelector('.hero-entrance');
+    if (heroEl) {
+      const heroObs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            // Sync with stats slide-in (0.8s delay + ~0.3s into anim)
+            setTimeout(() => {
+              document.querySelectorAll('.about-stat .val[data-count]').forEach(animateHeroStat);
+            }, 1100);
+            heroObs.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      heroObs.observe(heroEl);
+    }
+
+    // ── HERO BACKGROUND PARALLAX ──
+    const heroSec = document.querySelector('.about-hero');
+    if (heroSec && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      let pxTicking = false;
+      window.addEventListener('scroll', () => {
+        if (pxTicking) return;
+        pxTicking = true;
+        requestAnimationFrame(() => {
+          const sy = window.scrollY || 0;
+          if (sy <= heroSec.offsetHeight) {
+            const offset = Math.round(sy * 0.03);
+            heroSec.style.setProperty('background-position', 'center calc(50% + ' + offset + 'px)', 'important');
+          }
+          pxTicking = false;
+        });
+      }, { passive: true });
+    }
   });
 
   // Remove old timeline builder if exists

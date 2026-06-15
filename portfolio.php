@@ -17,8 +17,8 @@ require_once __DIR__ . '/includes/bootstrap.php';
   :root {
     --navy: #0d1b2e;
     --navy-mid: #152236;
-    --cream: #f5f0e8;
-    --off-white: #faf8f4;
+    --cream: #ffffff;
+    --off-white: #ffffff;
     --gold: #C9902B;
     --gold-gradient: linear-gradient(to right, #C69214 0%, #E6C200 35%, #C78207 75%, #D0A208 100%);
     --gold-light: #e0b060;
@@ -61,31 +61,49 @@ require_once __DIR__ . '/includes/bootstrap.php';
   /* ══════════════════════════════
      SHARED UTILITIES
   ══════════════════════════════ */
+  .section-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+  }
   .section-eyebrow {
-    font-size: 0.72rem;
-    letter-spacing: 0.2em;
+    font-family: 'Public Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
     text-transform: uppercase;
+    letter-spacing: 0.1em;
     background: var(--gold-gradient);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    font-weight: 600;
-    margin-bottom: 0.8rem;
+    color: transparent;
     display: inline-block;
+    margin-bottom: 1.2rem;
   }
-  .section-title   { font-family: var(--font-display); font-size: 2.2rem; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem; }
-  .section-sub     { font-size: 0.85rem; color: var(--text-light); letter-spacing: 0.04em; }
-  .section-header  { text-align: center; margin-bottom: 3rem; }
+  .section-title {
+    font-family: 'Fjalla One', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: #0D1B2A;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+  .section-sub {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: rgba(109, 109, 109, 0.6);
+    letter-spacing: 0;
+  }
   .btn-outline {
     display: inline-block; padding: 0.75rem 2.2rem;
-    border: 2px solid var(--gold); color: var(--gold-dark);
+    border: 2px solid transparent; background-image: linear-gradient(white, white), var(--gold-gradient); background-origin: border-box; background-clip: padding-box, border-box; color: var(--gold-dark);
     text-decoration: none; font-size: 0.82rem; font-weight: 600;
     letter-spacing: 0.08em; text-transform: uppercase;
     transition: all 0.2s; background: transparent; cursor: pointer; font-family: inherit;
   }
-  .btn-outline:hover { background: var(--gold); color: #fff; }
+  .btn-outline:hover { background: var(--gold-gradient); color: #fff; }
   .btn-solid {
     display: inline-block; padding: 0.75rem 2rem;
-    background: var(--gold); color: #fff; border: none;
+    background: var(--gold-gradient); color: #fff; border: none;
     font-size: 0.82rem; font-weight: 600; letter-spacing: 0.06em;
     cursor: pointer; font-family: inherit; text-decoration: none; transition: background 0.2s;
   }
@@ -102,7 +120,7 @@ require_once __DIR__ . '/includes/bootstrap.php';
   .page-hero::before {
     content: '';
     position: absolute; inset: 0;
-    background: radial-gradient(circle at 80% 40%, rgba(200,150,62,0.09) 0%, transparent 60%);
+    background: none;
     pointer-events: none;
   }
   .page-hero-inner {
@@ -110,8 +128,8 @@ require_once __DIR__ . '/includes/bootstrap.php';
     padding: 4.5rem 5% 4rem;
     display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem;
   }
-  .page-hero-text .page-eyebrow { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 0.9rem; display: block; }
-  .page-hero-text h1 { font-family: var(--font-display); font-size: clamp(2.4rem, 4vw, 3.4rem); font-weight: 700; line-height: 1.1; color: var(--navy); }
+  .page-hero-text .page-eyebrow { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 600; margin-bottom: 0.9rem; display: block; }
+  .page-hero-text h1 { font-family: var(--font-display); font-size: clamp(10px, 1vw, 12px); font-weight: 200; line-height: 1.1; color: var(--navy); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0px; }
   .page-hero-text p  { font-size: 0.9rem; color: var(--text-mid); line-height: 1.75; max-width: 480px; margin-top: 1.2rem; }
   .page-hero-nav { display: flex; gap: 0.5rem; flex-shrink: 0; }
   .page-nav-link {
@@ -170,7 +188,8 @@ require_once __DIR__ . '/includes/bootstrap.php';
     transition: border-color 0.3s, background 0.3s;
     z-index: 1;
   }
-  .timeline-entry:hover .timeline-dot { border-color: var(--gold); background: var(--gold); }
+  .timeline-entry:hover .timeline-dot,
+  .timeline-entry.active .timeline-dot { border-color: transparent; background: var(--gold-gradient); }
 
   /* year badge */
   .timeline-badge {
@@ -183,13 +202,14 @@ require_once __DIR__ . '/includes/bootstrap.php';
     padding: 0.3rem 1rem;
     margin-bottom: 1rem;
   }
-  .timeline-badge.present { background: var(--gold); color: var(--navy); }
+  .timeline-badge.present { background: var(--gold-gradient); color: var(--navy); }
   .timeline-badge.beyond  { background: var(--text-light); color: #fff; }
 
   .timeline-role {
-    font-family: var(--font-display);
-    font-size: 1.1rem; font-weight: 700;
-    color: var(--navy); margin-bottom: 0.25rem;
+    font-family: 'Fjalla One', sans-serif;
+    font-size: 1.1rem; font-weight: 400;
+    color: #0D1B2A; margin-bottom: 0.25rem;
+    text-transform: uppercase;
   }
   .timeline-org {
     font-size: 0.85rem; color: var(--text-mid);
@@ -224,7 +244,8 @@ require_once __DIR__ . '/includes/bootstrap.php';
   }
   .milestones-list li::before {
     content: '·';
-    font-size: 1.4rem; color: var(--gold); line-height: 1.2; flex-shrink: 0;
+    font-size: 1.4rem; line-height: 1.2; flex-shrink: 0;
+    background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   }
 
   /* "By Positions held" sub-header */
@@ -234,9 +255,10 @@ require_once __DIR__ . '/includes/bootstrap.php';
     color: var(--text-light); margin-bottom: 0.5rem;
   }
   .by-position-title {
-    font-family: var(--font-display);
-    font-size: 1.35rem; font-weight: 700;
-    color: var(--navy); margin-bottom: 2rem;
+    font-family: 'Fjalla One', sans-serif;
+    font-size: 1.35rem; font-weight: 400;
+    color: #0D1B2A; margin-bottom: 2rem;
+    text-transform: uppercase;
     padding-bottom: 1rem; border-bottom: 1px solid var(--border);
   }
 
@@ -255,9 +277,9 @@ require_once __DIR__ . '/includes/bootstrap.php';
     width: 36px; height: 36px;
     display: flex; align-items: center; justify-content: center;
     margin-bottom: 1rem;
-    color: var(--gold);
+    position: relative;
   }
-  .achievement-icon svg { width: 28px; height: 28px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+  .achievement-icon svg { width: 28px; height: 28px; stroke: url(#goldGradientSVG); fill: none; stroke-width: 1.5; }
   .achievement-heading {
     font-size: 0.72rem; font-weight: 700;
     letter-spacing: 0.1em; text-transform: uppercase;
@@ -274,79 +296,106 @@ require_once __DIR__ . '/includes/bootstrap.php';
      TRACK RECORD
   ══════════════════════════════ */
   #track-record {
-    padding: 6rem 5%;
+    padding: 4rem 5%;
+    background: #fff;
     min-height: 80vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    background: var(--off-white);
   }
+
   .track-inner {
     max-width: 1200px; margin: 0 auto; width: 100%;
   }
   .track-tabs {
-    display: flex; justify-content: center; gap: 0.5rem;
-    margin-bottom: 3rem;
+    display: flex; justify-content: center; gap: 1rem;
+    margin-bottom: 3.5rem;
+    flex-wrap: wrap;
   }
   .track-tab {
-    padding: 0.45rem 1.4rem;
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    font-size: 0.8rem;
+    padding: 1.2rem 2rem;
+    border: 1px solid #949494;
+    border-radius: 30px;
+    font-size: 1rem;
     cursor: pointer;
     background: #fff;
-    color: var(--text-mid);
+    color: #787575;
     font-weight: 500;
     transition: all 0.2s;
   }
-  .track-tab.active {
+  .track-tab.active, .track-tab:hover {
     background: var(--navy);
-    color: #fff;
-    border-color: var(--navy);
+    border-color: #F1A929;
+  }
+  .track-tab .tab-text {
+    transition: all 0.2s;
+  }
+  .track-tab.active .tab-text, .track-tab:hover .tab-text {
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
   }
   .track-metrics {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 2rem;
-    max-width: 900px; margin: 0 auto 2.5rem;
+    max-width: 1100px; margin: 0 auto 2.5rem;
   }
   .metric-card {
     text-align: center;
-    padding: 2rem 1rem;
+    padding: 1.5rem 0;
     position: relative;
     overflow: hidden;
+    background: transparent !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    border: none !important;
+    transform: none !important;
+  }
+  .metric-card:hover {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+  .metric-card:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 15%;
+    bottom: 15%;
+    width: 2px;
+    background: #EAEAEA;
   }
   .metric-card::after {
     content: '';
     position: absolute;
     bottom: 0; left: 0; right: 0;
     height: 3px;
-    background: var(--gold);
+    background: var(--gold-gradient);
     transform: scaleX(0);
     transition: transform 0.3s;
   }
   .metric-card:hover::after { transform: scaleX(1); }
   .metric-num {
-    font-family: var(--font-display);
-    font-size: 3rem;
-    font-weight: 700;
-    color: var(--navy);
+    font-family: 'Fjalla One', sans-serif;
+    font-size: 6.5rem;
+    font-weight: 400;
+    color: #181F68;
     line-height: 1;
     display: inline-block;
-    margin-bottom: 0.4rem;
+    margin-bottom: 0.8rem;
   }
   .metric-label {
-    font-size: 0.78rem;
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 0.95rem;
     font-weight: 600;
-    color: var(--text-dark);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    margin-bottom: 0.2rem;
+    color: #000;
+    margin-bottom: 0.4rem;
     display: block;
   }
   .metric-note {
-    font-size: 0.72rem;
-    color: var(--text-light);
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 0.85rem;
+    color: #747474;
     display: block;
   }
   .track-cta {
@@ -369,19 +418,88 @@ require_once __DIR__ . '/includes/bootstrap.php';
     .nav-hamburger { display: flex; }
     .mobile-menu { top: 70px; }
     .page-hero-inner { flex-direction: column; align-items: flex-start; gap: 1.5rem; padding: 3rem 5% 2.5rem; }
-    .achievement-grid { grid-template-columns: 1fr 1fr; }
-    .track-metrics { grid-template-columns: 1fr 1fr; }
+    .achievement-grid {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 16px;
+      padding-bottom: 16px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .achievement-grid::-webkit-scrollbar { display: none; }
+    .achievement-card {
+      flex: 0 0 85%;
+      scroll-snap-align: start;
+    }
+    .track-tabs {
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      margin-left: -2vw;
+      margin-right: -2vw;
+      padding: 0.5rem 2vw 1rem;
+      scroll-snap-type: x mandatory;
+      scroll-padding-left: 2vw;
+    }
+    .track-tabs::-webkit-scrollbar { display: none; }
+    .track-tab {
+      flex-shrink: 0;
+      padding: 0.8rem 1.5rem;
+      font-size: 0.95rem;
+      scroll-snap-align: start;
+    }
+    .track-metrics { 
+      grid-template-columns: repeat(2, 1fr); 
+      gap: 2.5rem 0; 
+      padding-top: 1rem;
+    }
+    .track-metrics .metric-card {
+      padding: 0;
+    }
+    .track-metrics .metric-num { 
+      font-size: clamp(2.2rem, 8vw, 3.5rem); 
+      margin-bottom: 0.2rem;
+    }
+    .track-metrics .metric-label { 
+      font-size: clamp(0.75rem, 3vw, 0.95rem); 
+      white-space: nowrap; 
+      margin-bottom: 0.2rem;
+    }
+    .track-metrics .metric-note { 
+      font-size: clamp(0.6rem, 2.5vw, 0.85rem); 
+      white-space: nowrap; 
+    }
+    .metric-card::before { display: none !important; }
+    
+    .track-metrics > div:nth-child(odd) { 
+      padding: 0 2vw;
+      border-right: 1px solid #EAEAEA !important; 
+    }
+    .track-metrics > div:nth-child(even) { 
+      padding: 0 2vw;
+    }
     .footer-grid { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 600px) {
-    .achievement-grid { grid-template-columns: 1fr; }
-    .track-metrics { grid-template-columns: 1fr 1fr; }
+
     .footer-grid { grid-template-columns: 1fr; }
     .footer-bottom { flex-direction: column; text-align: center; }
   }
 </style>
 </head>
 <body>
+<svg style="width:0;height:0;position:absolute;" aria-hidden="true" focusable="false">
+  <linearGradient id="goldGradientSVG" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#C69214" />
+    <stop offset="35%" stop-color="#E6C200" />
+    <stop offset="75%" stop-color="#C78207" />
+    <stop offset="100%" stop-color="#D0A208" />
+  </linearGradient>
+</svg>
 
 <?php $activePage = 'portfolio'; require __DIR__ . '/includes/partials/header.php'; ?>
 
@@ -704,19 +822,20 @@ require_once __DIR__ . '/includes/bootstrap.php';
     <p class="section-sub">Transparent. Consistent. Impactful.</p>
   </div>
   <div class="track-tabs reveal">
-    <button class="track-tab active" onclick="switchTab(this,'18th')">18th Lok Sabha</button>
-    <button class="track-tab" onclick="switchTab(this,'17th')">17th Lok Sabha</button>
-    <button class="track-tab" onclick="switchTab(this,'16th')">16th Lok Sabha</button>
+    <button class="track-tab active" onclick="switchTab(this,'term1')"><span class="tab-text">2024 - Present</span></button>
+    <button class="track-tab" onclick="switchTab(this,'term2')"><span class="tab-text">2019 - 2024</span></button>
+    <button class="track-tab" onclick="switchTab(this,'term3')"><span class="tab-text">2009 - 2014</span></button>
+    <button class="track-tab" onclick="switchTab(this,'term4')"><span class="tab-text">2004 - 2009</span></button>
   </div>
   <div class="track-metrics" id="track-metrics">
     <div class="metric-card reveal">
-      <span class="metric-num" data-target="87">0</span><span class="metric-num" style="font-size:2rem">%</span>
+      <span class="metric-num" data-target="87">0</span><span class="metric-num">%</span>
       <span class="metric-label">Attendance Rate</span>
-      <span class="metric-note">Top 5% nationally</span>
+      <span class="metric-note">Top 15% nationally</span>
     </div>
     <div class="metric-card reveal reveal-delay-1">
       <span class="metric-num" data-target="214">0</span>
-      <span class="metric-label">Questions Raised</span>
+      <span class="metric-label">Questions raised</span>
       <span class="metric-note">Above session average</span>
     </div>
     <div class="metric-card reveal reveal-delay-2">
@@ -730,9 +849,6 @@ require_once __DIR__ . '/includes/bootstrap.php';
       <span class="metric-note">Across committees</span>
     </div>
   </div>
-  <!-- <div class="track-cta reveal">
-    <button class="btn-outline">View All Metrics →</button>
-  </div> -->
 </section>
 
 <?php require __DIR__ . '/includes/partials/footer.php'; ?>
@@ -745,6 +861,21 @@ require_once __DIR__ . '/includes/bootstrap.php';
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
   }, { threshold: 0.1 });
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  /* ── Timeline mobile active state ── */
+  const timelineObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('active');
+      } else {
+        e.target.classList.remove('active');
+      }
+    });
+  }, { threshold: 0.6, rootMargin: "-10% 0px -40% 0px" });
+  // threshold 0.6 + rootMargin makes it trigger nicely when it hits the middle-ish of screen
+  if (window.innerWidth <= 900) {
+    document.querySelectorAll('.timeline-entry').forEach(el => timelineObserver.observe(el));
+  }
 
   /* ── Counter animation ── */
   function animateCounter(el, target) {
@@ -777,9 +908,10 @@ require_once __DIR__ . '/includes/bootstrap.php';
 
   /* ── Track record tabs ── */
   const tabData = {
-    '18th': [87, 214, 38, 12],
-    '17th': [82, 189, 41, 9],
-    '16th': [79, 165, 35, 8],
+    'term1': [87, 214, 38, 12],
+    'term2': [82, 189, 41, 9],
+    'term3': [79, 165, 35, 8],
+    'term4': [75, 150, 32, 6],
   };
   function switchTab(btn, key) {
     document.querySelectorAll('.track-tab').forEach(t => t.classList.remove('active'));
@@ -796,7 +928,7 @@ require_once __DIR__ . '/includes/bootstrap.php';
   }
   // trigger counters on first tab switch if already visible
   const activeTab = document.querySelector('.track-tab.active');
-  if(activeTab) switchTab(activeTab, '18th');
+  if(activeTab) switchTab(activeTab, 'term1');
 
   /* ── Page-nav smooth scroll ── */
   document.querySelectorAll('.page-nav-link').forEach(link => {

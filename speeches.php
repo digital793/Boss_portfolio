@@ -59,10 +59,8 @@ require_once __DIR__ . '/includes/bootstrap.php';
 
   /* ── HERO ── */
   .hero {
-    background:
-      radial-gradient(circle at top left, rgba(18, 58, 108, 0.35), transparent 42%),
-      linear-gradient(135deg, #07111f 0%, #0a1c31 45%, #081726 100%);
-    padding: 118px 48px 52px;
+    background: #0D1B2A;
+    padding: 120px 48px 80px;
     position: relative;
     overflow: hidden;
   }
@@ -71,47 +69,45 @@ require_once __DIR__ . '/includes/bootstrap.php';
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(115deg, rgba(255,255,255,0.02) 0%, transparent 35%),
+      radial-gradient(circle at right, rgba(201,144,43,0.06) 0%, transparent 50%),
       repeating-linear-gradient(
         -28deg,
-        rgba(255,255,255,0.02) 0,
-        rgba(255,255,255,0.02) 1px,
+        rgba(255,255,255,0.015) 0,
+        rgba(255,255,255,0.015) 1px,
         transparent 1px,
-        transparent 18px
+        transparent 24px
       );
     pointer-events: none;
   }
   .hero-inner {
-    max-width: 1200px;
+    max-width: 1280px;
     margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
+    display: flex;
     align-items: center;
-    gap: 100px;
+    gap: 80px;
     position: relative;
     z-index: 1;
   }
   .hero-text {
-    max-width: 600px;
+    flex: 1;
+    max-width: 580px;
   }
   .hero-label {
     font-size: 11px;
     font-weight: 700;
     letter-spacing: .12em;
     text-transform: uppercase;
-    background: var(--gold-gradient);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--gold);
     margin-bottom: 24px;
     display: inline-block;
   }
   .hero-title {
     font-family: var(--font-display);
-    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-size: 52px;
     font-weight: 700;
     line-height: 1.1;
     color: var(--white);
-    margin-bottom: 24px;
+    margin-bottom: 20px;
   }
   .hero-title .gold {
     background: var(--gold-gradient);
@@ -121,34 +117,35 @@ require_once __DIR__ . '/includes/bootstrap.php';
     margin-top: 4px;
   }
   .hero-desc {
-    color: rgba(255,255,255,0.5);
-    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    font-size: 15px;
     line-height: 1.6;
-    max-width: 520px;
-    margin-top: 24px;
+    margin-top: 20px;
   }
   .hero-stats {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px 0;
+    grid-template-columns: repeat(3, 1fr);
     margin-left: auto;
-    width: 100%;
-    max-width: 440px;
   }
   .stat {
-    padding: 0 30px;
-    text-align: center;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    padding: 0 40px;
+    border-right: 1px solid rgba(255,255,255,0.1);
+    text-align: center;
   }
-  .stat:nth-child(even) {
-    border-left: 1px solid rgba(255,255,255,0.1);
+  .stat:last-child {
+    border-right: none;
+    padding-right: 0;
+  }
+  .stat:first-child {
+    padding-left: 0;
   }
   .stat-num {
     font-family: var(--font-display);
-    font-size: 2.2rem;
+    font-size: 44px;
     font-weight: 700;
     background: var(--gold-gradient);
     -webkit-background-clip: text;
@@ -159,14 +156,7 @@ require_once __DIR__ . '/includes/bootstrap.php';
   .stat-label {
     font-size: 14px;
     color: var(--white);
-    line-height: 1.3;
     font-weight: 600;
-    margin-bottom: 4px;
-  }
-  .stat-sub {
-    font-size: 12px;
-    color: rgba(255,255,255,0.4);
-    font-weight: 400;
   }
 
   /* ── SECTION ── */
@@ -191,116 +181,177 @@ require_once __DIR__ . '/includes/bootstrap.php';
   .featured-card {
     display: flex;
     gap: 0;
-    border-radius: 12px;
+    border-radius: 10px;
     overflow: hidden;
-    border: 1px solid #e8e8e8;
-    background: var(--white);
-    box-shadow: 0 4px 24px rgba(0,0,0,.07);
+    border: 1px solid #f0f0f0;
+    background: #FCFBF8;
+    box-shadow: 0 8px 30px rgba(0,0,0,.04);
     transition: box-shadow .3s;
+    min-height: 480px;
   }
-  .featured-card:hover { box-shadow: 0 8px 40px rgba(0,0,0,.13); }
+  .featured-card:hover { box-shadow: 0 12px 40px rgba(0,0,0,.08); }
   .featured-img {
-    width: 380px;
-    min-height: 260px;
-    object-fit: cover;
-    flex-shrink: 0;
+    width: 45%;
     position: relative;
     overflow: hidden;
   }
-  .featured-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
-  .featured-card:hover .featured-img img { transform: scale(1.04); }
+  .featured-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .play-icon {
     position: absolute;
-    bottom: 12px;
-    left: 12px;
-    width: 32px;
-    height: 32px;
-    background: rgba(0,0,0,.55);
-    border-radius: 6px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 48px;
+    height: 48px;
+    background: #ffffff;
+    border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
   }
-  .play-icon svg { width: 14px; height: 14px; fill: white; }
-  .featured-body { padding: 36px 40px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .play-icon svg { width: 20px; height: 20px; stroke: #333; fill: none; }
+  .featured-body { padding: 48px 56px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
   .tag {
-    display: inline-block;
+    display: inline-flex;
     align-self: flex-start;
-    padding: 3px 10px;
-    border-radius: 4px;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: .04em;
-    text-transform: uppercase;
-    margin-bottom: 16px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    margin-bottom: 24px;
   }
-  .tag-parliament { background: #e8f1fb; color: #1a5a9a; }
+  .tag-parliament { background: #eef2ff; color: #3730a3; }
   .tag-sports { background: #e8f7ee; color: #1a7a40; }
   .tag-infra { background: #fdf5e8; color: #8a6010; }
   .tag-healthcare { background: #fde8e8; color: #8a2020; }
   .featured-heading {
     font-family: var(--font-display);
-    font-size: 1.5rem;
-    font-weight: 700;
-    line-height: 1.3;
-    color: var(--dark);
-    margin-bottom: 14px;
+    font-size: clamp(10px, 1vw, 12px);
+    font-weight: 200;
+    line-height: 1.25;
+    color: #0d1b2a;
+    letter-spacing: 0px;
+    text-transform: capitalize;
+    margin-bottom: 20px;
   }
   .featured-desc {
-    font-size: 14px;
-    color: #666;
-    line-height: 1.7;
-    margin-bottom: 28px;
+    font-size: 15px;
+    color: #888;
+    line-height: 1.6;
+    margin-bottom: 48px;
   }
-  .card-meta { display: flex; align-items: center; gap: 20px; }
-  .card-date { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: #999; }
-  .card-date svg { width: 13px; height: 13px; stroke: #bbb; fill: none; }
-  .btn-share {
-    display: flex; align-items: center; gap: 6px;
-    background: none; border: none; color: #777; font-size: 13px; cursor: pointer; font-family: inherit;
-    padding: 0; transition: color .2s;
+  .card-meta { display: flex; align-items: center; gap: 32px; }
+  .card-date { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #888; font-weight: 500; }
+  .card-date svg { width: 14px; height: 14px; stroke: #999; fill: none; }
+  
+  /* Vanilla JS Social Button translation */
+  .social-btn-container {
+    position: relative;
+    height: 40px;
+    display: flex;
+    align-items: center;
   }
-  .btn-share:hover { color: var(--dark); }
-  .btn-share svg { width: 14px; height: 14px; stroke: currentColor; fill: none; }
+  .btn-share-main {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--white); border: 1px solid rgba(0,0,0,0.1); border-radius: 6px;
+    color: var(--dark); font-size: 13.5px; font-weight: 600; cursor: pointer; font-family: inherit;
+    padding: 0 16px; height: 40px; transition: opacity 0.2s ease-in-out, background 0.2s;
+    white-space: nowrap; min-width: 120px; justify-content: center;
+  }
+  .btn-share-main svg { width: 14px; height: 14px; stroke: currentColor; fill: none; }
+  .btn-share-main:hover { background: #f9f9f9; }
+
+  .social-btn-expanded {
+    position: absolute;
+    top: 0; left: 0;
+    height: 40px;
+    display: flex;
+    overflow: hidden;
+    width: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: width 0.3s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.2s;
+    background: #000;
+    border-radius: 6px;
+  }
+  .social-btn-container:hover .btn-share-main {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .social-btn-container:hover .social-btn-expanded {
+    width: 160px; /* 4 * 40px */
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .social-icon-btn {
+    width: 40px; height: 40px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: transparent; border: none; border-right: 1px solid rgba(255,255,255,0.1);
+    color: var(--white); cursor: pointer; transition: background 0.2s, transform 0.15s;
+  }
+  .social-icon-btn:last-child { border-right: none; }
+  .social-icon-btn:hover { background: rgba(255,255,255,0.1); }
+  .social-icon-btn:active { transform: scale(0.85); }
+  .social-icon-btn svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.2s; }
+  .social-icon-btn:hover svg { stroke: url(#goldGradientSVG); }
+
   .btn-read {
-    display: flex; align-items: center; gap: 6px;
+    display: flex; align-items: center; gap: 8px;
     background: none; border: none; color: var(--dark); font-size: 13.5px; font-weight: 600;
-    cursor: pointer; font-family: inherit; padding: 0; margin-left: auto;
-    transition: color .2s; text-decoration: none;
+    cursor: pointer; font-family: inherit; padding: 0;
+    transition: color .2s, opacity .2s; text-decoration: none;
   }
-  .btn-read:hover { color: var(--gold); }
-  .btn-read svg { width: 16px; height: 16px; stroke: currentColor; fill: none; transition: transform .2s; }
-  .btn-read:hover svg { transform: translateX(3px); }
+  .btn-read:hover { 
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .btn-read svg { width: 14px; height: 14px; stroke: currentColor; fill: none; transition: transform .2s; }
+  .btn-read:hover svg { 
+    stroke: #C78207; 
+    transform: translateX(3px); 
+  }
 
   /* ── SPEECH GRID ── */
   .speech-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 8px; }
+  .speech-slider-arrows { display: none; }
   .speech-card {
     border-radius: 10px;
     overflow: hidden;
     border: 1px solid #ebebeb;
-    background: var(--white);
+    background: #FCFBF8;
     transition: box-shadow .3s, transform .3s;
     cursor: pointer;
+    display: flex;
+    flex-direction: column;
   }
   .speech-card:hover { box-shadow: 0 6px 30px rgba(0,0,0,.1); transform: translateY(-3px); }
-  .card-img-wrap { position: relative; overflow: hidden; height: 180px; }
+  .card-img-wrap { position: relative; overflow: hidden; height: 220px; flex-shrink: 0; }
   .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
   .speech-card:hover .card-img-wrap img { transform: scale(1.06); }
-  .card-body { padding: 18px 20px 20px; }
-  .card-title { font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; color: var(--dark); margin-bottom: 8px; line-height: 1.35; }
-  .card-desc { font-size: 13px; color: #777; line-height: 1.6; margin-bottom: 16px; }
-  .card-footer { display: flex; align-items: center; justify-content: space-between; }
+  .card-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+  .card-title { font-family: var(--font-display); font-size: 18px; font-weight: 400; color: #000; margin-bottom: 12px; line-height: 1.3; }
+  .card-desc { font-size: 13px; color: #888; line-height: 1.6; margin-bottom: 32px; }
+  .card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
 
   /* ── VIEW ALL ── */
   .view-all-wrap { text-align: center; margin-top: 48px; }
   .btn-view-all {
     display: inline-flex; align-items: center; gap: 8px;
-    border: 1.5px solid var(--dark);
-    background: none; color: var(--dark);
-    padding: 12px 32px; border-radius: 6px;
-    font-size: 14px; font-weight: 600; font-family: inherit;
-    cursor: pointer; transition: all .25s;
+    font-family: var(--font-body);
+    font-weight: 600;
+    color: #181F68;
+    font-size: 0.9rem;
     text-decoration: none;
+    transition: all 0.25s ease;
+    border: 1.5px solid #181F68;
+    border-radius: 8px;
+    padding: 0.7rem 2rem;
   }
-  .btn-view-all:hover { background: var(--dark); color: var(--white); }
+  .btn-view-all:hover { 
+    background: #181F68; 
+    color: #fff; 
+    border-color: #181F68; 
+  }
 
   /* ── RECORD BAND ── */
   .record-band {
@@ -389,11 +440,17 @@ require_once __DIR__ . '/includes/bootstrap.php';
     .nav-links, .nav-right { display: none; }
     .nav-hamburger { display: flex; }
 
-    .hero { padding: 102px 20px 36px; }
+    .hero { 
+      padding: 102px 20px 36px; 
+      min-height: 70vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
     .hero-inner {
-      grid-template-columns: 1fr;
-      gap: 28px;
-      align-items: start;
+      flex-direction: column;
+      gap: 32px;
+      align-items: flex-start;
     }
     .hero-text { max-width: 100%; }
     .hero-title {
@@ -406,8 +463,8 @@ require_once __DIR__ . '/includes/bootstrap.php';
     }
     .hero-stats {
       margin-left: 0;
-      max-width: 100%;
-      gap: 0;
+      width: 100%;
+      gap: 16px;
     }
     .stat {
       min-height: 54px;
@@ -429,7 +486,41 @@ require_once __DIR__ . '/includes/bootstrap.php';
     .card-meta { flex-wrap: wrap; gap: 12px; }
     .btn-read { margin-left: 0; }
 
-    .speech-grid { grid-template-columns: 1fr; }
+    .speech-slider-container { overflow: hidden; width: 100%; }
+    .speech-grid {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 16px;
+      padding-bottom: 16px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .speech-grid::-webkit-scrollbar { display: none; }
+    
+    .speech-card {
+      flex: 0 0 92%;
+      scroll-snap-align: center;
+    }
+
+    .speech-slider-arrows {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .speech-arrow {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.1);
+      background: #fff;
+      display: flex; align-items: center; justify-content: center;
+      color: #333;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .speech-arrow:active { background: #f0f0f0; }
 
     .record-band { padding: 56px 20px; }
     .record-inner { flex-direction: column; gap: 40px; }
@@ -490,6 +581,14 @@ require_once __DIR__ . '/includes/bootstrap.php';
 </style>
 </head>
 <body>
+<svg style="width:0;height:0;position:absolute;" aria-hidden="true" focusable="false">
+  <linearGradient id="goldGradientSVG" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#C69214" />
+    <stop offset="35%" stop-color="#E6C200" />
+    <stop offset="75%" stop-color="#C78207" />
+    <stop offset="100%" stop-color="#D0A208" />
+  </linearGradient>
+</svg>
 
 <?php $activePage = 'speeches'; require __DIR__ . '/includes/partials/header.php'; ?>
 
@@ -497,48 +596,37 @@ require_once __DIR__ . '/includes/bootstrap.php';
 <section class="hero" id="hero">
   <div class="hero-inner">
     <div class="hero-text">
-      <p class="hero-label fade-up">Parliamentary Record</p>
-      <h1 class="hero-title fade-up delay-1">Not just present.<span class="gold">Consistently vocal.</span></h1>
-      <p class="hero-desc fade-up delay-2">Across two Lok Sabha terms, Maran’s participation record places him among the most active MPs nationally - not just for attendance, but for the quality and frequency of floor contributions.</p>
+      <p class="hero-label fade-up">PARLIAMENTARY SPEECHES</p>
+      <h1 class="hero-title fade-up delay-1">Every Word Spoken.<span class="gold">Every Stand Taken</span></h1>
+      <p class="hero-desc fade-up delay-2">The complete record of Dayanidhi Maran's speeches, questions, and debates in Parliament – indexed, searchable, and in his own words.</p>
     </div>
     <div class="hero-stats fade-up delay-3">
       <div class="stat">
         <div class="stat-num">142+</div>
         <div class="stat-label">Speeches on record</div>
-        <div class="stat-sub">Speeches on record</div>
       </div>
       <div class="stat">
         <div class="stat-num">214</div>
         <div class="stat-label">Questions Raised</div>
-        <div class="stat-sub">Questions Raised</div>
       </div>
       <div class="stat">
         <div class="stat-num">38</div>
         <div class="stat-label">Debates participated</div>
-        <div class="stat-sub">Debates participated</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num">38</div>
-        <div class="stat-label">Debates participated</div>
-        <div class="stat-sub">Debates participated</div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- FEATURED SPEECH -->
-<section class="section" style="background: #fafafa;">
-  <div class="section-inner">
-    <h2 class="section-title fade-up">Featured Speech</h2>
+<section class="section" style="background: #ffffff;">
+  <div class="section-inner" style="max-width: 1160px;">
+    <h2 class="section-title fade-up" style="margin-bottom: 48px; font-family: var(--font-display); font-size: clamp(10px, 1vw, 12px); font-weight: 200; color: #0d1b2a; text-transform: uppercase; letter-spacing: 0px; text-align: center;">Featured Speech</h2>
 
     <?php
     // Fetch latest active speech for the featured section
     $featSp = null;
     $allActiveSpeeches = cms_list('speeches', null, true);
     if (!empty($allActiveSpeeches)) {
-        // Since cms_list sorts by sort_order and then ID, we can assume the latest or highest sort order
-        // But for "latest update", we should probably sort by published_on or ID desc if possible.
-        // For now, we take the first one from the list (which is sort_order asc) or use cms_list_featured_first
         $featFirst = cms_list_featured_first('speeches', 1);
         $featSp = $featFirst[0] ?? null;
     }
@@ -549,31 +637,49 @@ require_once __DIR__ . '/includes/bootstrap.php';
     ?>
     <div class="featured-card fade-up">
       <div class="featured-img">
-        <?php if ($featImg !== ''): ?>
-        <img src="<?= h($featImg) ?>" alt="">
-        <?php else: ?>
-        <img src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?w=800&q=80" alt="Featured speech">
-        <?php endif; ?>
+        <img src="Boss Website Assets/Speeches/speech1.png" alt="Featured speech">
         <div class="play-icon">
-          <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
         </div>
       </div>
       <div class="featured-body">
-        <span class="tag tag-parliament"><?= h($featSp ? (string) ($featSp['tag'] ?? 'Parliament') : 'Parliament') ?></span>
-        <h3 class="featured-heading"><?= h($featSp ? $featSp['title'] : 'Add speeches in Admin') ?></h3>
-        <p class="featured-desc"><?= h($featSp ? (string) ($featSp['excerpt'] ?? '') : 'Manage content under Admin → Speeches.') ?></p>
+        <span class="tag tag-parliament">Parliament</span>
+        <h3 class="featured-heading">Budget Session 2026 - Urban Development & Central Chennai's Infrastructure Needs</h3>
+        <p class="featured-desc">A comprehensive address to the Lok Sabha laying out the case for accelerated infrastructure investment in Central Chennai - covering road networks, stormwater management, and digital public infrastructure. One of his longest floor speeches of the 18th term.</p>
         <div class="card-meta">
           <span class="card-date">
             <svg viewBox="0 0 24 24" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            <?= $featDate !== '' ? h($featDate) : '—' ?>
+            <?= $featDate !== '' ? h($featDate) : 'Feb 1, 2026' ?>
           </span>
-          <button type="button" class="btn-share">
-            <svg viewBox="0 0 24 24" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-            Share
-          </button>
+          
+          <div class="social-btn-container">
+            <button type="button" class="btn-share-main">
+              <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+              Share
+            </button>
+            <div class="social-btn-expanded">
+              <!-- Twitter / X -->
+              <button class="social-icon-btn" aria-label="Share on Twitter" onclick="alert('Shared on Twitter!')">
+                <svg viewBox="0 0 24 24"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg>
+              </button>
+              <!-- Instagram -->
+              <button class="social-icon-btn" aria-label="Share on Instagram" onclick="alert('Shared on Instagram!')">
+                <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+              </button>
+              <!-- LinkedIn -->
+              <button class="social-icon-btn" aria-label="Share on LinkedIn" onclick="alert('Shared on LinkedIn!')">
+                <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+              </button>
+              <!-- Copy Link -->
+              <button class="social-icon-btn" aria-label="Copy link" onclick="navigator.clipboard.writeText(window.location.href); alert('Link copied!');">
+                <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+              </button>
+            </div>
+          </div>
+
           <a class="btn-read" href="<?= h($featLink) ?>"<?= ($featSp && str_starts_with($featLink, 'http')) ? ' target="_blank" rel="noopener"' : '' ?>>
-            Read More
-            <svg viewBox="0 0 24 24" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg>
+            Play Now
+            <svg viewBox="0 0 24 24" stroke-width="2"><polygon points="5 3 19 12 5 21"></polygon></svg>
           </a>
         </div>
       </div>
@@ -582,13 +688,14 @@ require_once __DIR__ . '/includes/bootstrap.php';
 </section>
 
 <!-- ALL SPEECHES -->
-<section class="section">
+<section class="section" style="background: #ffffff;">
   <div class="section-inner">
-    <h2 class="section-title fade-up">All Speeches</h2>
+    <h2 class="section-title fade-up" style="margin-bottom: 24px; font-family: var(--font-display); font-size: clamp(10px, 1vw, 12px); font-weight: 200; color: #0d1b2a; text-transform: uppercase; letter-spacing: 0px; text-align: center;">All Speeches</h2>
     <p class="section-sub fade-up">Every word spoken in Parliament, a stand taken for Central Chennai</p>
 
-    <div class="speech-grid" id="speechGrid">
-      <?php
+    <div class="speech-slider-container">
+      <div class="speech-grid" id="speechGrid">
+        <?php
       $speechRows = cms_list('speeches', null, true);
       foreach ($speechRows as $sp):
           $sim = cms_media_img($sp);
@@ -611,16 +718,17 @@ require_once __DIR__ . '/includes/bootstrap.php';
           <?php else: ?>
           <img src="https://images.unsplash.com/photo-1549923746-c502d488b3ea?w=600&q=80" alt="">
           <?php endif; ?>
-          <div class="play-icon"><svg viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg></div>
+          <div class="play-icon">
+            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+          </div>
         </div>
         <div class="card-body">
           <span class="tag <?= h($tagClass) ?>"><?= h((string) ($sp['tag'] ?? 'Parliament')) ?></span>
           <h4 class="card-title"><?= h($sp['title']) ?></h4>
           <p class="card-desc"><?= h((string) ($sp['excerpt'] ?? '')) ?></p>
           <div class="card-footer">
-            <span class="card-date"><svg viewBox="0 0 24 24" stroke="#bbb" stroke-width="2" fill="none" width="13" height="13"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg> <?= $sdate !== '' ? h($sdate) : '—' ?></span>
-            <button type="button" class="btn-share"><svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="currentColor" width="13" height="13"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
-            <a href="<?= h($slink) ?>" class="btn-read" style="font-size:12.5px;"<?= str_starts_with($slink, 'http') ? ' target="_blank" rel="noopener"' : '' ?>>Read More <svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="currentColor" width="13" height="13"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg></a>
+            <span class="card-date"><svg viewBox="0 0 24 24" stroke="#bbb" stroke-width="2" fill="none" width="14" height="14"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> <?= $sdate !== '' ? h($sdate) : '—' ?></span>
+            <a href="<?= h($slink) ?>" class="btn-read"<?= str_starts_with($slink, 'http') ? ' target="_blank" rel="noopener"' : '' ?>>Play Now <svg viewBox="0 0 24 24" stroke-width="2"><polygon points="5 3 19 12 5 21"></polygon></svg></a>
           </div>
         </div>
       </div>
@@ -628,6 +736,15 @@ require_once __DIR__ . '/includes/bootstrap.php';
       <?php if (!$speechRows): ?>
       <p style="grid-column:1/-1;padding:2rem;text-align:center;color:#888;">No speeches in database. <a href="<?= h(site_url('admin/manage_speeches.php')) ?>">Add in Admin</a>.</p>
       <?php endif; ?>
+      </div>
+    </div>
+    <div class="speech-slider-arrows">
+      <button class="speech-arrow prev" id="speechPrev" aria-label="Previous">
+        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="1.5" fill="none"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <button class="speech-arrow next" id="speechNext" aria-label="Next">
+        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="1.5" fill="none"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
     </div>
 
     <div class="view-all-wrap fade-up">
@@ -636,34 +753,7 @@ require_once __DIR__ . '/includes/bootstrap.php';
   </div>
 </section>
 
-<!-- PARLIAMENTARY RECORD BAND -->
-<section class="record-band">
-  <div class="record-inner">
-    <div class="record-text fade-up">
-      <p class="record-label">Parliamentary Record</p>
-      <h2 class="record-title">Not just present.<br><span class="gold">Consistently vocal.</span></h2>
-      <p class="record-desc">Across two Lok Sabha terms, Maran's participation record places him among the most active MPs nationally — not just for attendance, but for the quality and frequency of floor contributions.</p>
-    </div>
-    <div class="record-stats fade-up">
-      <div class="record-stat">
-        <div class="record-num">142+</div>
-        <div class="record-slabel">Speeches on record</div>
-      </div>
-      <div class="record-stat">
-        <div class="record-num">214</div>
-        <div class="record-slabel">Questions Raised</div>
-      </div>
-      <div class="record-stat">
-        <div class="record-num">38</div>
-        <div class="record-slabel">Debates participated</div>
-      </div>
-      <div class="record-stat">
-        <div class="record-num">38</div>
-        <div class="record-slabel">Debates participated</div>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <!-- FOOTER -->
 <?php require __DIR__ . '/includes/partials/footer.php'; ?>
@@ -692,6 +782,57 @@ require_once __DIR__ . '/includes/bootstrap.php';
       nav.style.borderBottomColor = 'rgba(200,150,62,0.2)';
     }
   });
+
+  // Mobile Slider controls
+  const sGrid = document.getElementById('speechGrid');
+  const sPrev = document.getElementById('speechPrev');
+  const sNext = document.getElementById('speechNext');
+  if (sGrid && sPrev && sNext) {
+    let sIdx = 0;
+    
+    function updateSpeechCarousel() {
+      const cards = sGrid.children;
+      if (!cards || cards.length === 0) return;
+      
+      const containerW = sGrid.parentElement.offsetWidth;
+      const cardW = cards[0].offsetWidth;
+      const gap = parseFloat(window.getComputedStyle(sGrid).gap) || 0;
+      
+      const visibleCount = Math.floor((containerW + gap) / (cardW + gap)) || 1;
+      const total = cards.length;
+      // In CSS grid fallback we might have non-card children, but assuming only cards
+      let actualCards = 0;
+      for (let i=0; i<cards.length; i++) { if (cards[i].classList.contains('speech-card')) actualCards++; }
+      const maxIdx = Math.max(0, actualCards - visibleCount);
+      
+      sIdx = Math.max(0, Math.min(sIdx, maxIdx));
+      
+      const moveX = sIdx * (cardW + gap);
+      sGrid.scrollTo({ left: moveX, behavior: 'smooth' });
+    }
+
+    sGrid.addEventListener('scroll', () => {
+      const cards = sGrid.children;
+      if (!cards || cards.length === 0) return;
+      const cardW = cards[0].offsetWidth;
+      const gap = parseFloat(window.getComputedStyle(sGrid).gap) || 0;
+      sIdx = Math.round(sGrid.scrollLeft / (cardW + gap));
+    }, { passive: true });
+
+    sPrev.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (sIdx > 0) {
+        sIdx--;
+        updateSpeechCarousel();
+      }
+    });
+    sNext.addEventListener('click', (e) => {
+      e.preventDefault();
+      sIdx++;
+      updateSpeechCarousel();
+    });
+    window.addEventListener('resize', updateSpeechCarousel);
+  }
 </script>
 </body>
 </html>

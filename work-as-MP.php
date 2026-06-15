@@ -54,60 +54,75 @@ $projectsJs = array_map(function($r) {
     /* ── HERO ── */
     .hero {
       position: relative;
-      min-height: 460px;
-      background: var(--navy);
-      display: flex; align-items: flex-end;
+      min-height: 100vh;
+      background-color: #cccccc;
+      display: flex; align-items: center; justify-content: center;
       overflow: hidden;
-      padding-top: 78px;
     }
     .hero-checker {
       position: absolute; inset: 0;
       background-image:
-        linear-gradient(45deg, rgba(255,255,255,0.04) 25%, transparent 25%),
-        linear-gradient(-45deg, rgba(255,255,255,0.04) 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.04) 75%),
-        linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.04) 75%);
-      background-size: 40px 40px;
-      background-position: 0 0, 0 20px, 20px -20px, -20px 0px;
+        linear-gradient(45deg, #ffffff 25%, transparent 25%),
+        linear-gradient(-45deg, #ffffff 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #ffffff 75%),
+        linear-gradient(-45deg, transparent 75%, #ffffff 75%);
+      background-size: 80px 80px;
+      background-position: 0 0, 0 40px, 40px -40px, -40px 0px;
+      z-index: 0;
     }
     .hero-overlay {
       position: absolute; inset: 0;
-      background: linear-gradient(to top, rgba(13,27,42,0.98) 0%, rgba(13,27,42,0.6) 60%, transparent 100%);
+      background: rgba(0, 0, 0, 0.4); /* Shadow effect over the background */
+      z-index: 1;
     }
     .hero-content {
       position: relative; z-index: 2;
-      padding: 0 80px 56px;
-      max-width: 760px;
+      padding: 0 20px;
+      max-width: 1000px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
     }
     .hero-eyebrow {
-      display: flex; align-items: center; gap: 12px;
-      font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
-      color: rgba(255,255,255,0.55); font-weight: 500; margin-bottom: 20px;
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold); font-weight: 600; margin-bottom: 24px;
     }
     .hero-eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold-gradient); flex-shrink: 0; }
     .hero-eyebrow .sep { width: 1px; height: 14px; background: rgba(255,255,255,0.2); }
-    .hero h1 { font-family: var(--font-display); font-size: clamp(36px, 5vw, 58px); font-weight: 700; color: var(--white); line-height: 1.1; margin-bottom: 6px; }
+    .hero h1 { font-family: var(--font-display); font-size: clamp(40px, 6vw, 68px); font-weight: 700; color: var(--white); line-height: 1.1; margin-bottom: 20px; letter-spacing: 1px; }
     .hero h1 span {
       background: var(--gold-gradient);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      font-style: italic; display: block;
+      font-style: normal; display: block;
+      text-transform: uppercase;
     }
-    .hero-sub { font-size: 14px; color: rgba(255,255,255,0.6); max-width: 480px; margin: 16px 0 32px; line-height: 1.7; }
-    .hero-stats { display: flex; gap: 36px; flex-wrap: wrap; }
+    .hero-sub { font-size: 15px; color: rgba(255,255,255,0.7); max-width: 580px; margin: 0 auto 40px; line-height: 1.7; }
+    .hero-stats { 
+      display: flex; 
+      justify-content: center; 
+      align-items: center; 
+      gap: 36px; 
+      flex-wrap: nowrap; 
+      white-space: nowrap; 
+      width: 100%;
+    }
     .hero-stat { text-align: center; }
     .hero-stat .val {
       font-family: var(--font-display);
-      font-size: 24px;
+      font-size: 28px;
       font-weight: 700;
       background: var(--gold-gradient);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       line-height: 1;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
-    .hero-stat .lbl { font-size: 11px; color: rgba(255,255,255,0.5); letter-spacing: 0.06em; text-transform: uppercase; }
-    .hero-stat-divider { width: 1px; background: rgba(255,255,255,0.15); align-self: stretch; margin: 4px 0; }
+    .hero-stat .lbl { font-size: 11px; color: rgba(255,255,255,0.6); letter-spacing: 0.06em; text-transform: uppercase; }
+    .hero-stat-divider { width: 1px; height: 40px; background: rgba(255,255,255,0.15); align-self: center; margin: 0; }
 
   /* ── CONSTITUENCY MAP ── */
   .map-tabs-nav {
@@ -116,7 +131,7 @@ $projectsJs = array_map(function($r) {
     display: flex;
     align-items: center;
     padding: 0 80px;
-    position: sticky;
+    position: static;
     top: 70px; /* Adjusted for main nav height */
     z-index: 100;
   }
@@ -124,10 +139,10 @@ $projectsJs = array_map(function($r) {
     display: flex;
     gap: 0;
     width: 100%;
-    justify-content: center;
+    justify-content: space-between;
   }
   .period-tab {
-    padding: 0 28px;
+    padding: 0;
     height: 58px;
     border: none;
     background: transparent;
@@ -138,10 +153,18 @@ $projectsJs = array_map(function($r) {
     cursor: pointer;
     white-space: nowrap;
     transition: color 0.2s;
-    border-bottom: 2px solid transparent;
     position: relative;
     display: flex;
     align-items: center;
+  }
+  .period-tab::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold-gradient);
+    opacity: 0;
+    transition: opacity 0.2s;
   }
   .period-tab:hover {
     background: var(--gold-gradient);
@@ -154,7 +177,9 @@ $projectsJs = array_map(function($r) {
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     color: transparent;
-    border-bottom-color: #C9902B;
+  }
+  .period-tab.active::after {
+    opacity: 1;
   }
 
   .map-tabs-mobile {
@@ -189,12 +214,13 @@ $projectsJs = array_map(function($r) {
   }
   .map-hero-section h1 {
     font-family: var(--font-display);
-    font-size: 32px;
-    font-weight: 700;
+    font-size: 25px;
+    font-weight: 400;
     line-height: 1.1;
-    letter-spacing: -0.54px;
-    margin-bottom: 16px;
-    color: #0D1B2A;
+    letter-spacing: -0.4px;
+    margin-bottom: 12px;
+    color: #000000;
+    text-transform: uppercase;
   }
   .map-hero-section p {
     font-size: 14px;
@@ -674,7 +700,7 @@ $projectsJs = array_map(function($r) {
   @media (max-width: 1024px) {
     .map-tabs-nav { padding: 0 20px; top: 0; }
     .map-main-wrap { padding: 0 20px 60px; flex-direction: column; }
-    .right-panel { width: 100%; position: static; }
+    .right-panel, .right-panel.visible { width: 100%; min-width: 0; position: static; box-sizing: border-box; }
     .right-panel:not(.visible) { display: none; }
     .right-panel.visible { display: flex; }
   }
@@ -756,80 +782,73 @@ $projectsJs = array_map(function($r) {
       .stats-header h2 { font-size: 36px; line-height: 48px; }
     }
     @media (max-width: 640px) {
-      .stats-grid { grid-template-columns: 1fr; }
-      .stat-card::after { display: none; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .stat-card:nth-child(odd)::after { display: block; }
+      .stat-card:nth-child(even)::after { display: none; }
+      .stat-card .val { font-size: clamp(20px, 6vw, 32px); margin-bottom: 8px; }
+      .stat-card .label { font-size: clamp(9px, 2.7vw, 13px); margin-bottom: 6px; white-space: nowrap; letter-spacing: -0.2px; }
+      .stat-card .sub { font-size: clamp(8px, 2vw, 10px); white-space: nowrap; letter-spacing: -0.1px; }
+      .stats-header h2 { font-size: 22px !important; white-space: nowrap; letter-spacing: -0.5px; text-align: center; margin-left: auto; margin-right: auto; }
     }
 
     /* ── LOK SABHA CONTENT ── */
     .ls-content {
-      background: var(--cream);
+      background: var(--white);
       padding: 64px 32px;
     }
     .ls-content-inner { max-width: 1120px; margin: 0 auto; }
-    .ls-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 40px; margin-bottom: 48px; flex-wrap: wrap; }
-    .ls-header-left { max-width: 580px; }
-    .ls-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(201,146,43,0.12); border: 1px solid rgba(201,146,43,0.3); border-radius: 20px; padding: 4px 14px; font-size: 11px; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; margin-bottom: 12px; }
-    .ls-badge .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--gold-gradient); animation: pulse 1.8s infinite; }
-    @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.3); } }
-    .ls-term {
-      background: var(--gold-gradient);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      font-weight: 600;
-      margin-bottom: 8px;
-      display: inline-block;
-    }
-    .ls-heading { font-family: var(--font-display); font-size: clamp(26px, 3vw, 38px); font-weight: 700; color: var(--navy); line-height: 1.2; margin-bottom: 16px; }
-    .ls-desc { font-size: 14.5px; color: var(--text-mid); line-height: 1.75; }
-    .ls-header-right { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--white); min-width: 280px; }
-    .ls-mini-stat { padding: 18px 22px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .ls-mini-stat:nth-child(2n) { border-right: none; }
-    .ls-mini-stat:nth-child(3), .ls-mini-stat:nth-child(4) { border-bottom: none; }
-    .ls-mini-stat .v {
-      font-family: var(--font-display);
-      font-size: 22px;
-      font-weight: 700;
-      background: var(--gold-gradient);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      line-height: 1;
-      margin-bottom: 4px;
-    }
-    .ls-mini-stat .l { font-size: 12px; color: var(--text-mid); }
 
-    /* ── PROJECT TABS ── */
-    .project-tabs { display: flex; gap: 0; margin-bottom: 32px; border-bottom: 1px solid var(--border); }
-    .project-tab { background: none; border: none; font-family: var(--font-body); font-size: 14px; font-weight: 500; color: var(--text-light); cursor: pointer; padding: 10px 20px; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color var(--transition), border-color var(--transition); }
-    .project-tab.active { color: var(--navy); border-bottom-color: var(--gold); font-weight: 600; }
-    .project-tab:hover { color: var(--text-dark); }
 
     /* ── PROJECT GRID ── */
     .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 32px; }
     .project-card {
       overflow: hidden;
       cursor: pointer;
+      background: #FCFBF8;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+      transition: transform var(--transition), box-shadow var(--transition);
     }
-    .project-card:hover { }
+    .project-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
     .project-img {
       width: 100%; aspect-ratio: 16/9;
       background: repeating-conic-gradient(#e0dbd0 0% 25%, #d0cab8 0% 50%) 0 0 / 20px 20px;
       position: relative;
     }
     .project-img-overlay { position: absolute; inset: 0; background: rgba(13,27,42,0.04); }
-    .project-body { padding: 16px 18px; }
-    .project-cat { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 6px; }
-    .project-name { font-family: var(--font-display); font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 6px; line-height: 1.3; }
-    .project-desc { font-size: 13px; color: var(--text-mid); line-height: 1.6; margin-bottom: 12px; }
-    .project-footer { display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
-    .project-cost { color: var(--gold); font-weight: 600; letter-spacing: 0.04em; }
-    .project-year { color: var(--text-light); }
+    .project-body { padding: 24px; }
+    .project-cat {
+      font-family: var(--font-body);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 12px;
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .project-name { font-family: var(--font-display); font-size: 18px; font-weight: 400; color: #000; margin-bottom: 12px; line-height: 1.3; }
+    .project-desc { font-size: 14px; color: #A0A0A0; line-height: 1.6; margin-bottom: 0; }
+    .project-footer { display: flex; justify-content: space-between; align-items: center; font-size: 13px; border-top: 1px solid #EEEEEE; padding-top: 16px; margin-top: 20px; }
+    .project-cost {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .project-year { color: #A0A0A0; }
 
     .load-more-wrap { text-align: center; margin-top: 8px; }
-    .btn-load { background: none; border: 1.5px solid var(--border); border-radius: 4px; padding: 11px 32px; font-size: 13.5px; font-weight: 600; font-family: var(--font-body); color: var(--navy); cursor: pointer; letter-spacing: 0.04em; transition: border-color var(--transition), color var(--transition); }
-    .btn-load:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-load {
+      background: none; border: none; padding: 11px 32px; font-size: 13.5px; font-weight: 700;
+      font-family: var(--font-body); cursor: pointer; letter-spacing: 0.04em;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+    .btn-load:hover { transform: translateY(-3px) scale(1.05); }
 
     /* ── INVESTMENT BY SECTOR ── */
     .investment-section {
@@ -838,9 +857,32 @@ $projectsJs = array_map(function($r) {
     }
     .investment-inner { max-width: 1120px; margin: 0 auto; }
     .investment-header { margin-bottom: 40px; }
-    .investment-header .section-eyebrow { text-align: left; }
-    .investment-header h2 { font-family: var(--font-display); font-size: clamp(26px, 3vw, 36px); font-weight: 700; color: var(--navy); margin-bottom: 8px; }
-    .investment-header p { font-size: 14px; color: var(--text-mid); }
+    .investment-header .section-eyebrow {
+      text-align: left;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+      margin-bottom: 16px;
+    }
+    .investment-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(10px, 1vw, 12px);
+      font-weight: 200;
+      color: #0d1b2a;
+      text-transform: uppercase;
+      letter-spacing: 0px;
+      margin-bottom: 12px;
+    }
+    .investment-header p {
+      font-size: 14px;
+      color: rgba(109,109,109,0.6);
+      line-height: 1.7;
+    }
 
     .sector-bars { display: flex; flex-direction: column; gap: 28px; }
     .sector-row { display: grid; grid-template-columns: 200px 1fr auto; align-items: center; gap: 24px; }
@@ -849,19 +891,27 @@ $projectsJs = array_map(function($r) {
     .sector-bar-wrap { height: 8px; background: var(--cream-dark); border-radius: 4px; overflow: hidden; }
     .sector-bar { height: 100%; border-radius: 4px; width: 0; transition: width 1.2s cubic-bezier(0.4,0,0.2,1); }
     .sector-amount { font-family: var(--font-display); font-size: 16px; font-weight: 600; color: var(--text-dark); white-space: nowrap; min-width: 90px; text-align: right; }
-    .sector-divider { height: 1px; background: var(--border); }
+    .sector-divider { height: 1px; background: #E5E3DE; }
 
     /* ── CTA BAND ── */
     .cta-band {
-      background: var(--cream);
+      background: var(--white);
       padding: 80px 32px;
       text-align: center;
-      border-top: 1px solid var(--border);
+      border-top: none;
     }
-    .cta-band h2 { font-family: var(--font-display); font-size: clamp(28px, 4vw, 44px); font-weight: 700; color: var(--navy); line-height: 1.2; margin-bottom: 14px; }
+    .cta-band h2 {
+      font-family: var(--font-display);
+      font-size: clamp(10px, 1vw, 12px);
+      font-weight: 200;
+      color: #0d1b2a;
+      text-transform: uppercase;
+      letter-spacing: 0px;
+      margin-bottom: 14px;
+    }
     .cta-band p { font-size: 15px; color: var(--text-mid); margin-bottom: 28px; max-width: 500px; margin-left: auto; margin-right: auto; }
     .btn-report { background: var(--gold); color: var(--white); border: none; border-radius: 4px; padding: 14px 32px; font-size: 14px; font-weight: 600; font-family: var(--font-body); cursor: pointer; letter-spacing: 0.04em; transition: background var(--transition), transform 0.15s ease; }
-    .btn-report:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .btn-report:hover { transform: translateY(-1px); }
 
     /* ── FOOTER ── */
     /* ── ANIMATIONS ── */
@@ -891,12 +941,14 @@ $projectsJs = array_map(function($r) {
       .tabs-wrapper { display: none; }
       .map-tabs-mobile { display: block; }
       .map-tabs-nav { padding: 0; }
+      .investment-header { text-align: center; }
+      .investment-header .section-eyebrow { text-align: center; }
     }
     @media (max-width: 600px) {
       .projects-grid { grid-template-columns: 1fr; }
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
       .footer-inner { grid-template-columns: 1fr; }
       .ls-header-right { min-width: unset; }
+      .map-hero-section h1 { font-size: clamp(20px, 6vw, 26px) !important; letter-spacing: -0.2px; text-align: center; margin-left: auto; margin-right: auto; margin-bottom: 12px; }
     }
   </style>
 </head>
@@ -911,12 +963,10 @@ $projectsJs = array_map(function($r) {
   <div class="hero-content fade-up">
     <div class="hero-eyebrow">
       <span class="dot"></span>
-      Central Chennai
-      <span class="sep"></span>
-      Live Record
+      CENTRAL CHENNAI &nbsp;&nbsp; LIVE RECORD
     </div>
-    <h1>Two Decades of Work.<span>One Constituency.</span></h1>
-    <p class="hero-sub">Every project, every rupee, every intervention — from the 14th Lok Sabha to the 18th. This is the public record of Dayanidhi Maran's work in Central Chennai.</p>
+    <h1>Two Decades of Work.<span>ONE CONSTITUENCY.</span></h1>
+    <p class="hero-sub">Every project, every rupee, every intervention - from the 14th Lok Sabha to the 18th.</p>
     <div class="hero-stats">
       <div class="hero-stat"><div class="val">20+</div><div class="lbl">Years of Service</div></div>
       <div class="hero-stat-divider"></div>
@@ -924,7 +974,7 @@ $projectsJs = array_map(function($r) {
       <div class="hero-stat-divider"></div>
       <div class="hero-stat"><div class="val">300+</div><div class="lbl">Projects Delivered</div></div>
       <div class="hero-stat-divider"></div>
-      <div class="hero-stat"><div class="val">2×</div><div class="lbl">Union Minister</div></div>
+      <div class="hero-stat"><div class="val">2x</div><div class="lbl">Union Minister</div></div>
     </div>
   </div>
 </section>
@@ -948,11 +998,12 @@ $projectsJs = array_map(function($r) {
   </div>
 </nav>
 
+<div style="background-color: #ffffff;">
 <!-- MAP HERO -->
 <div class="map-hero-section">
-  <div class="hero-label">Constituency Development</div>
-  <h1>Work as a Public Servant</h1>
-  <p>Explore the projects and initiatives transforming Central Chennai.<br>Click on any marker to learn more.</p>
+  <div class="hero-label">CONSTITUENCY MAP</div>
+  <h1 style="color: #000000; font-family: var(--font-display);">Central Chennai - Ward by Ward</h1>
+  <p>Click any ward to explore completed projects, ongoing works, and investment figures.<br>Use the filters to focus by category.</p>
   <div class="hero-rule"></div>
 </div>
 
@@ -962,7 +1013,7 @@ $projectsJs = array_map(function($r) {
   <!-- MAP -->
   <div class="map-card">
     <div id="map-container">
-      <svg id="mainMap" viewBox="0 0 739 566" xmlns="http://www.w3.org/2000/svg" style="overflow:visible">
+      <svg id="mainMap" viewBox="-5 -5 749 576" xmlns="http://www.w3.org/2000/svg" style="overflow:visible">
 
         <!-- ANNA NAGAR -->
         <path class="cpath" data-id="annanagar"
@@ -1122,6 +1173,7 @@ $projectsJs = array_map(function($r) {
     </div>
   </div>
 </div>
+</div>
 
 <!-- MODAL -->
 <div class="modal-overlay" id="modalOverlay">
@@ -1172,11 +1224,7 @@ $projectsJs = array_map(function($r) {
     <h2>Central Chennai - Ward by Ward</h2>
   </div>
   <div class="stats-grid fade-up delay-2">
-    <div class="stat-card">
-      <div class="val">142+</div>
-      <div class="label">Years of Service</div>
-      <div class="sub">Years of Service</div>
-    </div>
+
     <div class="stat-card">
       <div class="val">₹2400 Cr</div>
       <div class="label">Infrastructure Investment</div>
@@ -1187,11 +1235,7 @@ $projectsJs = array_map(function($r) {
       <div class="label">Projects Delivered</div>
       <div class="sub">Projects Delivered</div>
     </div>
-    <div class="stat-card">
-      <div class="val">18</div>
-      <div class="label">Union Minister</div>
-      <div class="sub">Union Minister</div>
-    </div>
+
     <div class="stat-card">
       <div class="val">24+</div>
       <div class="label">Health Facilities</div>
@@ -1202,16 +1246,7 @@ $projectsJs = array_map(function($r) {
       <div class="label">Parliament Questions</div>
       <div class="sub">Parliament Questions</div>
     </div>
-    <div class="stat-card">
-      <div class="val">17+</div>
-      <div class="label">Parks &amp; Sports Grounds</div>
-      <div class="sub">Built / renovated</div>
-    </div>
-    <div class="stat-card">
-      <div class="val">6 km+</div>
-      <div class="label">Stormwater Drains</div>
-      <div class="sub">New drainage network</div>
-    </div>
+
   </div>
 </section>
 
@@ -1219,37 +1254,13 @@ $projectsJs = array_map(function($r) {
 <section class="ls-content">
   <div class="ls-content-inner">
 
-    <!-- Lok Sabha switcher tabs -->
-   <!-- <div class="project-tabs" id="lsProjectTabs">
-      <button class="project-tab active" data-term="18">18th Lok Sabha</button>
-      <button class="project-tab" data-term="17">17th Lok Sabha</button>
-    </div>-->
-
-    <div id="lsContentArea">
-      <!-- 18th LS content -->
-      <div class="ls-header fade-up">
-        <div class="ls-header-left">
-          <div class="ls-badge"><span class="pulse"></span>18th Lok Sabha · Ongoing</div>
-          <div class="ls-term">2024 – Present</div>
-          <h2 class="ls-heading">The Strongest Mandate.<br>The Largest Ambition</h2>
-          <p class="ls-desc">Returned with a decisive victory in 2024, Maran launched the most comprehensive infrastructure push Central Chennai has seen — focusing on flood resilience, digital access, and connecting under-served wards that previous governments had bypassed.</p>
-        </div>
-        <div class="ls-header-right">
-          <div class="ls-mini-stat"><div class="v">20+</div><div class="l">Years of Service</div></div>
-          <div class="ls-mini-stat"><div class="v">₹780 Cr</div><div class="l">Allocated</div></div>
-          <div class="ls-mini-stat"><div class="v">87%</div><div class="l">Parliament attendance</div></div>
-          <div class="ls-mini-stat"><div class="v">38</div><div class="l">Questions raised</div></div>
-        </div>
-      </div>
-
-      <?php if (!empty($projectsJs)): ?>
-      <p class="section-eyebrow" style="margin-bottom:16px">Featured Projects</p>
-      <div class="projects-grid" id="projectsGrid">
-        <!-- Projects rendered by JS -->
-      </div>
-      <div class="load-more-wrap"><button class="btn-load" id="loadMoreBtn">Load More</button></div>
-      <?php endif; ?>
+    <?php if (!empty($projectsJs)): ?>
+    <p class="section-eyebrow fade-up" style="margin-bottom:24px; text-transform:uppercase; font-size:11px; letter-spacing:0.1em; font-weight:700; background:var(--gold-gradient); -webkit-background-clip:text; -webkit-text-fill-color:transparent; display:inline-block;">Featured Projects</p>
+    <div class="projects-grid" data-grid="projectsGrid">
+      <!-- Projects rendered by JS -->
     </div>
+    <div class="load-more-wrap fade-up"><button class="btn-load" data-btn="loadMoreBtn">Load More</button></div>
+    <?php endif; ?>
 
   </div>
 </section>
@@ -1293,31 +1304,38 @@ $projectsJs = array_map(function($r) {
   // ── RENDER PROJECTS ──
   let shown = 6;
   function renderGridProjects() {
-    const grid = document.getElementById('projectsGrid');
-    grid.innerHTML = '';
-    projects.slice(0, shown).forEach(p => {
-      grid.innerHTML += `
-        <div class="project-card fade-up visible">
-          <div class="project-img" style="${p.img ? `background-image:url(${JSON.stringify(p.img)});background-size:cover;background-position:center;` : ''}"><div class="project-img-overlay"></div></div>
-          <div class="project-body">
-            <p class="project-cat">${p.cat}</p>
-            <h5 class="project-name">${p.name}</h5>
-            <p class="project-desc">${p.desc}</p>
-            <div class="project-footer">
-              <span class="project-cost">${p.cost}</span>
-              <span class="project-year">${p.year}</span>
+    document.querySelectorAll('.projects-grid[data-grid="projectsGrid"]').forEach(grid => {
+      grid.innerHTML = '';
+      projects.slice(0, shown).forEach(p => {
+        grid.innerHTML += `
+          <div class="project-card fade-up visible">
+            <div class="project-img" style="${p.img ? `background-image:url(${JSON.stringify(p.img)});background-size:cover;background-position:center;` : ''}"><div class="project-img-overlay"></div></div>
+            <div class="project-body">
+              <p class="project-cat">${p.cat}</p>
+              <h5 class="project-name">${p.name}</h5>
+              <p class="project-desc">${p.desc}</p>
+              <div class="project-footer">
+                <span class="project-cost">${p.cost}</span>
+                <span class="project-year">${p.year}</span>
+              </div>
             </div>
-          </div>
-        </div>`;
+          </div>`;
+      });
     });
-    document.getElementById('loadMoreBtn').style.display = shown >= projects.length ? 'none' : 'inline-block';
+    document.querySelectorAll('.btn-load[data-btn="loadMoreBtn"]').forEach(btn => {
+      btn.style.display = shown >= projects.length ? 'none' : 'inline-block';
+    });
   }
   renderGridProjects();
 
-  document.getElementById('loadMoreBtn').addEventListener('click', () => {
-    shown += 3;
-    renderGridProjects();
+  document.querySelectorAll('.btn-load[data-btn="loadMoreBtn"]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      shown += 3;
+      renderGridProjects();
+    });
   });
+
+
 
   // ── RENDER SECTORS ──
   function renderSectors() {
@@ -1561,10 +1579,23 @@ $projectsJs = array_map(function($r) {
     if (overlay) overlay.classList.add("open");
   }
 
-  // Map path clicks
-  document.querySelectorAll(".cpath").forEach(p =>
-    p.addEventListener("click", () => selectC(p.dataset.id))
-  );
+  // Map path clicks & hover stroke fix
+  document.querySelectorAll(".cpath").forEach(p => {
+    p.addEventListener("click", () => selectC(p.dataset.id));
+    p.addEventListener("mouseenter", function() {
+      const clone = this.cloneNode(true);
+      clone.classList.add("hover-clone");
+      clone.style.pointerEvents = "none";
+      clone.style.fill = "none";
+      clone.style.stroke = "#C9902B";
+      clone.style.strokeWidth = "1.5px";
+      this.parentNode.appendChild(clone);
+    });
+    p.addEventListener("mouseleave", function() {
+      const clones = this.parentNode.querySelectorAll(".hover-clone");
+      clones.forEach(c => c.remove());
+    });
+  });
 
   // Filter chips
   document.querySelectorAll(".chip").forEach(c => {

@@ -1657,26 +1657,23 @@ $cmsMapProjects = cms_map_data();
     box-shadow: none !important;
   }
   .test-play {
-    width: 60px;
-    height: 60px;
+    width: 54px;
+    height: 54px;
     border-radius: 50%;
-    border: 2px solid var(--gold);
+    border: 2.5px solid var(--gold);
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(0,0,0,0.2);
+    background: rgba(13,27,42,0.4);
     cursor: pointer;
     transition: all 0.3s;
+    z-index: 2;
   }
-  /* Triangle for play button */
-  .test-play::after {
-    content: '';
-    width: 0;
-    height: 0;
-    border-top: 10px solid transparent;
-    border-bottom: 10px solid transparent;
-    border-left: 15px solid var(--gold);
-    margin-left: 5px;
+  .test-play svg {
+    width: 18px;
+    height: 18px;
+    fill: var(--white, #ffffff);
+    margin-left: 3px;
   }
   .testimonial-card:hover {
     transform: translateY(-5px) !important;
@@ -1686,8 +1683,9 @@ $cmsMapProjects = cms_map_data();
     background: transparent !important;
   }
   .testimonial-card:hover .test-play {
+    background: var(--gold-gradient);
+    border: none;
     transform: scale(1.1);
-    background: rgba(201,144,43,0.2);
   }
   
   .test-body {
@@ -2386,7 +2384,7 @@ $cmsMapProjects = cms_map_data();
   </div>
 
   <div class="about-portrait-wrap reveal reveal-delay-2">
-    <img class="about-portrait-large" src="<?= asset_public_url('Boss Website Assets/Home/About/Boss Portrait2.png') ?>" alt="Thiru. Dayanidhi Maran">
+    <img class="about-portrait-large" src="<?= asset_public_url('Boss Website Assets/About us/boss 4 chill 1.png') ?>" alt="Thiru. Dayanidhi Maran">
   </div>
 
   <!-- Front Signature Layer -->
@@ -3060,7 +3058,7 @@ $cmsMapProjects = cms_map_data();
               echo 'background:#08101e';
           }
         ?>">
-          <div class="test-play"></div>
+          <div class="test-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
         </div>
         <div class="test-body">
           <div class="test-name"><?= h($tv['title']) ?></div>
