@@ -1773,7 +1773,8 @@ $cmsMapProjects = cms_map_data();
   .contact-row {
     display: flex; gap: 0.8rem; align-items: flex-start;
   }
-  .contact-icon { color: var(--gold); font-size: 1rem; margin-top: 2px; flex-shrink: 0; }
+  .contact-icon { font-size: 1rem; margin-top: 2px; flex-shrink: 0; }
+  .contact-icon svg path, .contact-icon svg g { stroke: url(#goldGradient); }
   .contact-val-label {
     font-size: 0.75rem;
     text-transform: uppercase;
@@ -1826,7 +1827,10 @@ $cmsMapProjects = cms_map_data();
   .form-group input:focus,
   .form-group select:focus,
   .form-group textarea:focus {
-    border-color: var(--gold);
+    border-color: transparent;
+    background-image: linear-gradient(#FCFBF8, #FCFBF8), var(--gold-gradient);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
   }
   .form-group textarea { height: 120px; resize: vertical; }
   .form-submit {
@@ -1842,7 +1846,7 @@ $cmsMapProjects = cms_map_data();
     cursor: pointer;
     transition: background 0.2s;
   }
-  .form-submit:hover { background: var(--gold); }
+  .form-submit:hover { background: var(--gold-gradient); }
 
   /* ── TIMELINE BAR ── */
   .timeline-bar {
@@ -2307,6 +2311,17 @@ $cmsMapProjects = cms_map_data();
 </style>
 </head>
 <body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C69214" />
+      <stop offset="35%" stop-color="#E6C200" />
+      <stop offset="75%" stop-color="#C78207" />
+      <stop offset="100%" stop-color="#D0A208" />
+    </linearGradient>
+  </defs>
+</svg>
 
 <?php $activePage = 'home'; require __DIR__ . '/includes/partials/header.php'; ?>
 
@@ -3136,7 +3151,7 @@ $cmsMapProjects = cms_map_data();
           <div>
             <span class="contact-val-label">Office</span>
             <span class="contact-val">Annaigana Community Centre, Anna Nagar, Chennai – 600040</span>
-            <span style="font-size:0.78rem;color:var(--gold);display:block;margin-top:0.2rem;">Open Monday–Saturday, 9 AM – 5 PM</span>
+            <span style="font-size:0.78rem;background:var(--gold-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;color:transparent;display:block;margin-top:0.2rem;">Open Monday–Saturday, 9 AM – 5 PM</span>
           </div>
         </div>
         <div class="contact-row">
