@@ -1279,12 +1279,7 @@ $projectsJs = array_map(function($r) {
   </div>
 </section>
 
-<!-- CTA -->
-<section class="cta-band fade-up">
-  <h2>The Full Record is Public</h2>
-  <p>Every project, every vote, every question raised — documented and available.</p>
-  <button class="btn-report">Download Full Report</button>
-</section>
+
 
 <?php require __DIR__ . '/includes/partials/footer.php'; ?>
 

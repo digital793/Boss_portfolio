@@ -19,6 +19,7 @@ require_once __DIR__ . '/includes/bootstrap.php';
       --navy-light: #162233;
       --navy-mid: #1d2e42;
       --gold: #c9922b;
+      --gold-gradient: linear-gradient(to right, #C69214 0%, #E6C200 35%, #C78207 75%, #D0A208 100%);
       --gold-light: #e8ab45;
       --cream: #f7f4ef;
       --cream-dark: #ede9e1;
@@ -63,8 +64,9 @@ require_once __DIR__ . '/includes/bootstrap.php';
       background: rgba(255,255,255,0.08);
     }
     .press-hero-inner { max-width: 1120px; margin: 0 auto; position: relative; z-index: 1; }
-    .hero-eyebrow { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 16px; }
-    .press-hero h1 { font-family: var(--font-display); font-size: clamp(32px, 5vw, 52px); font-weight: 700; color: var(--white); line-height: 1.1; margin-bottom: 16px; }
+    .hero-eyebrow { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 600; margin-bottom: 16px; display: inline-block; }
+    .press-hero h1 { font-family: var(--font-display); font-size: 25px; font-weight: 400; color: var(--white); line-height: 1.1; margin-bottom: 12px; letter-spacing: -0.4px; text-transform: uppercase; }
+    .press-hero h1 span { background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .press-hero p { font-size: 15px; color: rgba(255,255,255,0.6); max-width: 560px; line-height: 1.75; }
 
     /* ── MAIN CONTENT AREA ── */
@@ -89,7 +91,7 @@ require_once __DIR__ . '/includes/bootstrap.php';
       top: 100px;
       box-shadow: 0 20px 40px rgba(0,0,0,0.15);
     }
-    .download-card .kit-eyebrow { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 16px; }
+    .download-card .kit-eyebrow { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 600; margin-bottom: 16px; display: inline-block; }
     .download-card h2 { font-family: var(--font-display); font-size: clamp(22px, 2.5vw, 28px); font-weight: 700; color: var(--white); line-height: 1.25; margin-bottom: 12px; }
     .download-card .kit-desc { font-size: 13.5px; color: rgba(255,255,255,0.55); line-height: 1.7; margin-bottom: 28px; }
 
@@ -109,7 +111,7 @@ require_once __DIR__ . '/includes/bootstrap.php';
 
     .btn-download-main {
       width: 100%; padding: 16px;
-      background: var(--gold); color: var(--white);
+      background: var(--gold-gradient); color: var(--white);
       border: none; border-radius: 8px;
       font-family: var(--font-body); font-size: 14px; font-weight: 700;
       cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;
@@ -134,11 +136,11 @@ require_once __DIR__ . '/includes/bootstrap.php';
     .guideline-item:first-child { border-top: 1px solid var(--border); }
     .g-num {
       font-family: var(--font-display); font-size: 20px; font-weight: 700;
-      color: var(--gold); line-height: 1.2; flex-shrink: 0; min-width: 28px;
+      background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1.2; flex-shrink: 0; min-width: 28px;
     }
     .g-content h4 { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 8px; line-height: 1.3; }
     .g-content p { font-size: 14px; color: var(--text-mid); line-height: 1.75; }
-    .g-content .g-highlight { color: var(--gold); font-weight: 600; }
+    .g-content .g-highlight { background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 600; }
 
     /* Full Guidelines Row */
     .full-guidelines-row {
@@ -155,7 +157,7 @@ require_once __DIR__ . '/includes/bootstrap.php';
       cursor: pointer; transition: all var(--transition);
       text-decoration: none;
     }
-    .btn-download-pdf:hover { border-color: var(--gold); color: var(--gold); box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+    .btn-download-pdf:hover { border-color: var(--gold); background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
     .btn-download-pdf svg { width: 16px; height: 16px; fill: currentColor; }
 
     /* ── ANIMATIONS ── */
@@ -198,7 +200,7 @@ require_once __DIR__ . '/includes/bootstrap.php';
 <section class="press-hero" id="press-kit-top">
   <div class="press-hero-inner fade-up">
     <p class="hero-eyebrow">Constituency Map</p>
-    <h1>Central Chennai –<br>Ward by Ward</h1>
+    <h1>Central Chennai –<br><span>Ward by Ward</span></h1>
     <p>Official assets, media guidelines, and contact details for journalists, photographers, and broadcasters covering Central Chennai and Thiru Dayanidhi Maran.</p>
   </div>
 </section>

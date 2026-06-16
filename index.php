@@ -531,10 +531,6 @@ $cmsMapProjects = cms_map_data();
     fill: #000;
   }
 
-  /* Force Pins to use gradient color via CSS if possible, otherwise fallback to gold */
-  .dynamic-pin path {
-    fill: #C9902B;
-  }
 
   .pin-group { transition: opacity 0.22s; }
   .pin-group.hidden { opacity: 0; pointer-events: none; }
