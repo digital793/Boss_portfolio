@@ -979,6 +979,7 @@ $projectsJs = array_map(function($r) {
   </div>
 </section>
 
+<?php if (false): /* ══ MAP SECTION HIDDEN ══ */ ?>
 <!-- PERIOD TABS NAV -->
 <nav class="map-tabs-nav">
   <div class="tabs-wrapper">
@@ -1216,6 +1217,7 @@ $projectsJs = array_map(function($r) {
     </div>
   </div>
 </div>
+<?php endif; /* ══ END MAP SECTION HIDDEN ══ */ ?>
 
 <!-- DARK STATS BAND -->
 <section class="stats-band">

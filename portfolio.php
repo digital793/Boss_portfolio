@@ -159,7 +159,7 @@ require_once __DIR__ . '/includes/bootstrap.php';
   /* ══════════════════════════════
      POSITIONS HELD  (timeline)
   ══════════════════════════════ */
-  #positions { padding: 5rem 0 4rem; background: var(--off-white); }
+  #positions { padding: 8rem 0 4rem; background: var(--off-white); }
   .positions-wrap { max-width: 1100px; margin: 0 auto; padding: 0 5%; }
 
   .positions-header { margin-bottom: 3.5rem; }
@@ -503,6 +503,7 @@ require_once __DIR__ . '/includes/bootstrap.php';
 
 <?php $activePage = 'portfolio'; require __DIR__ . '/includes/partials/header.php'; ?>
 
+<?php if(false): /* HIDDEN PAGE HERO */ ?>
 <!-- ══ PAGE HERO ══ -->
 <section class="page-hero">
   <div class="page-hero-inner">
@@ -518,6 +519,7 @@ require_once __DIR__ . '/includes/bootstrap.php';
     </div>
   </div>
 </section>
+<?php endif; ?>
 
 <!-- ══ POSITIONS HELD ══ -->
 <section id="positions">
@@ -637,7 +639,8 @@ require_once __DIR__ . '/includes/bootstrap.php';
       </ul>
     </div>
 
-    <!-- ── Member of Parliament (2004 – 2009) ── -->
+<!-- 
+    <!- - ── Member of Parliament (2004 – 2009) ── - ->
     <div class="position-group reveal">
       <p class="by-position-label">By Positions held</p>
       <h3 class="by-position-title">Member of Parliament (2004 – 2009)</h3>
@@ -666,7 +669,7 @@ require_once __DIR__ . '/includes/bootstrap.php';
       </div>
     </div>
 
-    <!-- ── Union IT & Telecom Minister (2004 – 2009) ── -->
+    <!- - ── Union IT & Telecom Minister (2004 – 2009) ── - ->
     <div class="position-group reveal">
       <p class="by-position-label">By Positions held</p>
       <h3 class="by-position-title">Union IT &amp; Telecom Minister (2004 – 2009)</h3>
@@ -695,7 +698,7 @@ require_once __DIR__ . '/includes/bootstrap.php';
       </div>
     </div>
 
-    <!-- ── Member of Parliament (2009 – 2014) ── -->
+    <!- - ── Member of Parliament (2009 – 2014) ── - ->
     <div class="position-group reveal">
       <p class="by-position-label">By Positions held</p>
       <h3 class="by-position-title">Member of Parliament (2009 – 2014)</h3>
@@ -724,7 +727,7 @@ require_once __DIR__ . '/includes/bootstrap.php';
       </div>
     </div>
 
-    <!-- ── Union Textile Minister (2009 – 2011) ── -->
+    <!- - ── Union Textile Minister (2009 – 2011) ── - ->
     <div class="position-group reveal">
       <p class="by-position-label">By Positions held</p>
       <h3 class="by-position-title">Union Textile Minister (2009 – 2011)</h3>
@@ -753,7 +756,7 @@ require_once __DIR__ . '/includes/bootstrap.php';
       </div>
     </div>
 
-    <!-- ── Member of Parliament (2019 – 2024) ── -->
+    <!- - ── Member of Parliament (2019 – 2024) ── - ->
     <div class="position-group reveal">
       <p class="by-position-label">By Positions held</p>
       <h3 class="by-position-title">Member of Parliament (2019 – 2024)</h3>
@@ -782,7 +785,7 @@ require_once __DIR__ . '/includes/bootstrap.php';
       </div>
     </div>
 
-    <!-- ── Member of Parliament (2024 – Present) ── -->
+    <!- - ── Member of Parliament (2024 – Present) ── - ->
     <div class="position-group reveal">
       <p class="by-position-label">By Positions held</p>
       <h3 class="by-position-title">Member of Parliament (2024 – Present)</h3>
@@ -810,11 +813,12 @@ require_once __DIR__ . '/includes/bootstrap.php';
         </div>
       </div>
     </div>
+-->
 
   </div>
 </section>
 
-<!-- ══ TRACK RECORD ══ -->
+<!-- ══ TRACK RECORD ══ 
 <section id="track-record">
   <div class="section-header reveal">
     <span class="section-eyebrow">Parliament Record</span>
@@ -850,6 +854,8 @@ require_once __DIR__ . '/includes/bootstrap.php';
     </div>
   </div>
 </section>
+-->
+
 
 <?php require __DIR__ . '/includes/partials/footer.php'; ?>
 

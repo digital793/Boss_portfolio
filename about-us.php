@@ -505,7 +505,7 @@ $abVoices = cms_list('voices_trust', 24);
       font-size: 15px;
       line-height: 1.8;
       color: var(--text-mid);
-      margin-bottom: 30px;
+      margin-bottom: 190px;
     }
     .tc-year-outline {
       font-family: var(--font-display);
@@ -922,7 +922,7 @@ $abVoices = cms_list('voices_trust', 24);
     .beyond-inner { max-width: 1120px; margin: 0 auto; }
     .beyond-header { text-align: center; margin-bottom: 36px; }
     .beyond-header h2 { font-family: 'Fjalla One', sans-serif; font-size: clamp(32px, 4vw, 48px); font-weight: 400; color: #000000; margin-bottom: 1.2rem; text-transform: uppercase; }
-    .beyond-header p { font-size: 14px; color: var(--text-mid); }
+    .beyond-header p { font-family: 'Instrument Sans', sans-serif; font-size: 15px; color: #9A9A9A; max-width: 600px; margin: 0 auto; }
     .beyond-carousel-wrap { overflow: hidden; }
     .beyond-carousel { display: flex; gap: 20px; transition: transform 0.4s ease; }
     .beyond-card { flex: 0 0 calc(40% - 14px); min-width: 0; overflow: hidden; position: relative; cursor: pointer; padding: 0; background: transparent !important; border: none !important; box-shadow: none !important; border-radius: 16px; }
@@ -937,7 +937,7 @@ $abVoices = cms_list('voices_trust', 24);
     .legacy-header { text-align: center; margin-bottom: 60px; max-width: 600px; margin-left: auto; margin-right: auto; }
     .legacy-header .section-eyebrow { margin-bottom: 8px; display: block; }
     .legacy-header h2 { font-family: 'Fjalla One', sans-serif; font-size: clamp(32px, 4vw, 48px); font-weight: 400; color: #000000; margin-bottom: 1.2rem; text-transform: uppercase; }
-    .legacy-header .tagline { font-size: 14px; color: var(--text-mid); }
+    .legacy-header .tagline { font-family: 'Instrument Sans', sans-serif; font-size: 15px; color: #9A9A9A; max-width: 600px; margin: 0 auto; }
     .legacy-inner { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: flex-start; }
     .legacy-text p { font-size: 14px; color: var(--text-mid); line-height: 1.8; margin-bottom: 18px; }
     .legacy-photo-col { }
@@ -1058,7 +1058,7 @@ $abVoices = cms_list('voices_trust', 24);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       font-weight: 700; 
-      margin-bottom: 12px; 
+      margin-bottom: 4px; 
       display: inline-block;
     }
     .voice-quote { font-family: 'Fjalla One', sans-serif; font-size: 18px; color: var(--text-mid); line-height: 1.6; font-style: normal; }
@@ -1077,7 +1077,7 @@ $abVoices = cms_list('voices_trust', 24);
     .cta-faces-right { right: 40px; }
     .face-illustration { width: 280px; height: 280px; opacity: 5.55; object-fit: contain; }
     .cta-final h2 { font-family: 'Fjalla One', sans-serif; font-size: clamp(32px, 4vw, 48px); font-weight: 400; color: #000000; margin-bottom: 1.2rem; text-transform: uppercase; }
-    .cta-final p { font-size: 14.5px; color: var(--text-mid); margin-bottom: 28px; }
+    .cta-final p { font-family: 'Instrument Sans', sans-serif; font-size: 15px; color: #9A9A9A; max-width: 600px; margin: 0 auto 28px; }
     .cta-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
     .btn-primary { 
       background: var(--gold-gradient); 
@@ -1399,7 +1399,7 @@ $abVoices = cms_list('voices_trust', 24);
     
     <div class="oath-container">
       <p class="oath-text" id="oath-text">
-        “I, Dayanidhi Maran, do swear in the name of God that I will bear true faith and allegiance to the Constitution of India as by law established, that I will uphold the sovereignty and integrity of India, that I will faithfully and conscientiously discharge my duties as a Minister for the Union and that I will do right to all manner of people in accordance with the Constitution and the law, without fear or favour, affection or ill-will.”
+        “I, Dayanidhi Maran, having been elected a member of the House of the People, solemnly affirm that I will bear true faith and allegiance to the Constitution of India as by law established, that I will uphold the sovereignty and integrity of India and that I will faithfully discharge the duty upon which I am about to enter”
       </p>
     </div>
 
@@ -1494,7 +1494,7 @@ $abVoices = cms_list('voices_trust', 24);
   </div>
 </section>
 
-<!-- TRACK RECORD -->
+<!-- TRACK RECORD 
 <section id="track-record" class="fade-up">
   <div class="section-header">
     <span class="section-eyebrow">Parliament Record</span>
@@ -1530,6 +1530,7 @@ $abVoices = cms_list('voices_trust', 24);
     </div>
   </div>
 </section>
+-->
 
 <!-- ACKNOWLEDGEMENTS -->
 <section class="ack-section fade-up">
@@ -1590,9 +1591,12 @@ $abVoices = cms_list('voices_trust', 24);
 <section class="sports-section fade-up">
   <div class="sports-inner">
     <div class="sports-header">
-      <p class="section-eyebrow">Sports Wing</p>
+      <p class="section-eyebrow">Dmk Sports Development Wing</p>
       <h2>Built to Win, Built for Everyone.</h2>
-      <p>Sport builds discipline, ambition, and community. Central Chennai's Sports Wing puts that belief into infrastructure, coaching, and careers.</p>
+      <p>
+        <span class="sports-desc-desktop">Sport builds discipline, ambition, and community.<br>Join the DMK Sports Development Wing in it's efforts to make sports &amp;<br>infrastructure more accessible to all.</span>
+        <span class="sports-desc-mobile">Sport builds discipline, ambition, and community.<br>Join the DMK Sports Development Wing in it's efforts to make sports &amp; infrastructure more accessible to all.</span>
+      </p>
     </div>
     <div class="sports-carousel-container">
       <button class="sports-carousel-btn" id="sportsPrev" style="position: absolute; left: 24px; top: 50%; transform: translateY(-50%); z-index: 10;">‹</button>
@@ -1696,11 +1700,8 @@ $abVoices = cms_list('voices_trust', 24);
   </div>
   <div class="legacy-inner">
     <div class="legacy-text">
-      <p>Murasoli Maran served as a Cabinet Minister under three Prime Ministers – Indira Gandhi, Rajiv Gandhi, and Atal Bihari Vajpayee. He was one of the most consequential Tamil voices in national politics, known for his intellectual rigour and uncompromising advocacy for his people.</p>
-      <p>He was the driving force behind the Murasoli newspaper, a publication that gave voice to the voiceless in Tamil Nadu for decades.</p>
-      <p>As a journalist and editor, he shaped public opinion with the same force he brought to Parliament.</p>
-      <p>His legacy in industrial and economic policy helped lay the groundwork for modern India's manufacturing base.</p>
-      <p>He did not just hold office — he used every moment of it. It is that standard Dayanidhi Maran measures himself against every day.</p>
+      <p>Murasoli Maran served as a Cabinet Minister under three Prime Ministers and was the voice of the DMK in Delhi for over 30 years. He was one of the most powerful voices in national politics, known for his intellectual rigour and uncompromising advocacy for his people. His fierce stand against the first-world countries and their one sided demands at WTO Doha, helped secure and safegaurd the rights of not just India, but all developing nations.</p>
+      <p>As a journalist and editor, he shaped public opinion with the same force he brought to Parliament.  As a screenwriter and film-maker, he used the celluloid to pose questions to the conscience of the masses. A multi-talented individual who used all of his energies for progressing the Dravidian vision, his legacy in policy making helped lay the groundwork for modern India's technological revolution and manufacturing surge.</p>
     </div>
     <div class="legacy-photo-col">
       <div class="legacy-photo-wrap">
@@ -1744,7 +1745,7 @@ $abVoices = cms_list('voices_trust', 24);
           <div class="voice-video" style="<?= $vbg ?>"><div class="voice-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
           <div class="voice-name"><?= h($v['title']) ?></div>
           <div class="voice-location"><?= h((string) ($v['subtitle'] ?? '')) ?></div>
-          <div class="voice-quote">"<?= h((string) ($v['excerpt'] ?? $v['body'] ?? '')) ?>"</div>
+          <div class="voice-quote"><?= h((string) ($v['excerpt'] ?? $v['body'] ?? '')) ?></div>
         </div>
         <?php endforeach; ?>
         <?php if (!$abVoices): ?>
@@ -1752,7 +1753,7 @@ $abVoices = cms_list('voices_trust', 24);
           <div class="voice-video"><div class="voice-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
           <div class="voice-name">Admin</div>
           <div class="voice-location">—</div>
-          <div class="voice-quote">"Add voices and short descriptions in <a href="<?= h(site_url('admin/manage_voices_trust.php')) ?>">Admin</a>"</div>
+          <div class="voice-quote">Add voices and short descriptions in <a href="<?= h(site_url('admin/manage_voices_trust.php')) ?>">Admin</a></div>
         </div>
         <?php endif; ?>
       </div>
@@ -1789,14 +1790,14 @@ $abVoices = cms_list('voices_trust', 24);
 <script>
   // ── TIMELINE DATA ──
   const timelineEvents = [
-    { year: '1980', title: 'Entry to Politics', desc: 'Dayanidhi Maran’s political journey began in the late 1990s through active involvement with the Dravida Munnetra Kazhagam (DMK), one of Tamil Nadu’s major political parties founded by his grandfather, M. Karunanidhi. Before entering electoral politics, he worked closely within the party organization, supporting youth outreach, campaign coordination, and media communication initiatives. Being part of the influential Maran family, he was exposed early to public service and political strategy through his father, senior DMK leader Murasoli Maran. His consistent involvement in party activities and grassroots engagement gradually established him as a young emerging face within the DMK before his successful electoral debut in 2004.', img: '<?= asset_public_url("Boss Website Assets/Home/About/BG Pattern.png") ?>' },
-    { year: '1998', title: 'Political Foundation', desc: 'Working closely within the party organization, supporting youth outreach and media initiatives during a crucial period for the DMK.', img: '<?= asset_public_url("Boss Website Assets/Home/About/BG Pattern.png") ?>' },
-    { year: '2004', title: 'Elected to 14th Lok Sabha', desc: 'Made a successful electoral debut from Central Chennai and was appointed as Union Minister for Communications and Information Technology.', img: '<?= asset_public_url("Boss Website Assets/Home/About/BG Pattern.png") ?>' },
-    { year: '2007', title: 'Telecom Revolution', desc: 'Spearheaded the telecom revolution in India, making mobile telephony affordable for the common man and driving digital growth.', img: '<?= asset_public_url("Boss Website Assets/Home/About/BG Pattern.png") ?>' },
-    { year: '2009', title: 'Union Minister of Textiles', desc: 'Served as Union Minister of Textiles, focusing on modernizing the industry and supporting traditional weavers.', img: '<?= asset_public_url("Boss Website Assets/Home/About/BG Pattern.png") ?>' },
-    { year: '2014', title: 'Championing Chennai', desc: 'Continued dedicated service to the people of Central Chennai, advocating for infrastructure and urban development.', img: '<?= asset_public_url("Boss Website Assets/Home/About/BG Pattern.png") ?>' },
-    { year: '2019', title: 'Re-elected with Mandate', desc: 'Won with a significant margin, reflecting the deep trust and connection with the people of his constituency.', img: '<?= asset_public_url("Boss Website Assets/Home/About/BG Pattern.png") ?>' },
-    { year: '2024', title: '18th Lok Sabha', desc: 'Successfully re-elected to continue the mission of transformative development and public service for Central Chennai.', img: '<?= asset_public_url("Boss Website Assets/Home/About/BG Pattern.png") ?>' },
+    { year: '1980', title: 'Entry to Politics', desc: 'Dayanidhi Maran’s political journey began in the late 1990s through active involvement with the Dravida Munnetra Kazhagam.<br><br>Before entering electoral politics, he worked closely within the party organization, supporting youth outreach, campaign coordination, and media communication initiatives. Being part of the influential Maran family, he was exposed early to public service and political strategy by assisting his father, senior MP & Dravidian stalwart Thiru.Murasoli Maran.<br><br>His consistent involvement in party activities and grassroots engagement gradually established him as a young emerging face within the DMK before his successful electoral debut in 2004.', img: '<?= asset_public_url("Boss Website Assets/Home/About/BG Pattern.png") ?>' },
+    { year: '1998', title: 'Political Foundation', desc: 'Dayanidhi Maran’s political journey began in the late 1990s through active involvement with the Dravida Munnetra Kazhagam.<br><br>Before entering electoral politics, he worked closely within the party organization, supporting youth outreach, campaign coordination, and media communication initiatives. Being part of the influential Maran family, he was exposed early to public service and political strategy by assisting his father, senior MP & Dravidian stalwart Thiru.Murasoli Maran.<br><br>His consistent involvement in party activities and grassroots engagement gradually established him as a young emerging face within the DMK before his successful electoral debut in 2004.', img: '<?= asset_public_url("Boss Website Assets/Home/About/BG Pattern.png") ?>' },
+    { year: '2004', title: 'Elected to 14th Lok Sabha', desc: 'Dayanidhi Maran’s political journey began in the late 1990s through active involvement with the Dravida Munnetra Kazhagam.<br><br>Before entering electoral politics, he worked closely within the party organization, supporting youth outreach, campaign coordination, and media communication initiatives. Being part of the influential Maran family, he was exposed early to public service and political strategy by assisting his father, senior MP & Dravidian stalwart Thiru.Murasoli Maran.<br><br>His consistent involvement in party activities and grassroots engagement gradually established him as a young emerging face within the DMK before his successful electoral debut in 2004.', img: '<?= asset_public_url("Boss Website Assets/Home/About/BG Pattern.png") ?>' },
+    { year: '2007', title: 'Telecom Revolution', desc: 'Dayanidhi Maran’s political journey began in the late 1990s through active involvement with the Dravida Munnetra Kazhagam.<br><br>Before entering electoral politics, he worked closely within the party organization, supporting youth outreach, campaign coordination, and media communication initiatives. Being part of the influential Maran family, he was exposed early to public service and political strategy by assisting his father, senior MP & Dravidian stalwart Thiru.Murasoli Maran.<br><br>His consistent involvement in party activities and grassroots engagement gradually established him as a young emerging face within the DMK before his successful electoral debut in 2004.', img: '<?= asset_public_url("Boss Website Assets/Home/About/BG Pattern.png") ?>' },
+    { year: '2009', title: 'Union Minister of Textiles', desc: 'Dayanidhi Maran’s political journey began in the late 1990s through active involvement with the Dravida Munnetra Kazhagam.<br><br>Before entering electoral politics, he worked closely within the party organization, supporting youth outreach, campaign coordination, and media communication initiatives. Being part of the influential Maran family, he was exposed early to public service and political strategy by assisting his father, senior MP & Dravidian stalwart Thiru.Murasoli Maran.<br><br>His consistent involvement in party activities and grassroots engagement gradually established him as a young emerging face within the DMK before his successful electoral debut in 2004.', img: '<?= asset_public_url("Boss Website Assets/Home/About/BG Pattern.png") ?>' },
+    { year: '2014', title: 'Championing Chennai', desc: 'Dayanidhi Maran’s political journey began in the late 1990s through active involvement with the Dravida Munnetra Kazhagam.<br><br>Before entering electoral politics, he worked closely within the party organization, supporting youth outreach, campaign coordination, and media communication initiatives. Being part of the influential Maran family, he was exposed early to public service and political strategy by assisting his father, senior MP & Dravidian stalwart Thiru.Murasoli Maran.<br><br>His consistent involvement in party activities and grassroots engagement gradually established him as a young emerging face within the DMK before his successful electoral debut in 2004.', img: '<?= asset_public_url("Boss Website Assets/Home/About/BG Pattern.png") ?>' },
+    { year: '2019', title: 'Re-elected with Mandate', desc: 'Dayanidhi Maran’s political journey began in the late 1990s through active involvement with the Dravida Munnetra Kazhagam.<br><br>Before entering electoral politics, he worked closely within the party organization, supporting youth outreach, campaign coordination, and media communication initiatives. Being part of the influential Maran family, he was exposed early to public service and political strategy by assisting his father, senior MP & Dravidian stalwart Thiru.Murasoli Maran.<br><br>His consistent involvement in party activities and grassroots engagement gradually established him as a young emerging face within the DMK before his successful electoral debut in 2004.', img: '<?= asset_public_url("Boss Website Assets/Home/About/BG Pattern.png") ?>' },
+    { year: '2024', title: '18th Lok Sabha', desc: 'Dayanidhi Maran’s political journey began in the late 1990s through active involvement with the Dravida Munnetra Kazhagam.<br><br>Before entering electoral politics, he worked closely within the party organization, supporting youth outreach, campaign coordination, and media communication initiatives. Being part of the influential Maran family, he was exposed early to public service and political strategy by assisting his father, senior MP & Dravidian stalwart Thiru.Murasoli Maran.<br><br>His consistent involvement in party activities and grassroots engagement gradually established him as a young emerging face within the DMK before his successful electoral debut in 2004.', img: '<?= asset_public_url("Boss Website Assets/Home/About/BG Pattern.png") ?>' },
   ];
 
   let currentTimelineIdx = 0;

@@ -691,7 +691,7 @@ require_once __DIR__ . '/includes/bootstrap.php';
 <section class="section" style="background: #ffffff;">
   <div class="section-inner">
     <h2 class="section-title fade-up" style="margin-bottom: 24px; font-family: var(--font-display); font-size: clamp(10px, 1vw, 12px); font-weight: 200; color: #0d1b2a; text-transform: uppercase; letter-spacing: 0px; text-align: center;">All Speeches</h2>
-    <p class="section-sub fade-up">Every word spoken in Parliament, a stand taken for Central Chennai</p>
+    <p class="section-sub fade-up" style="font-family: 'Instrument Sans', sans-serif; font-size: 15px; color: #9A9A9A; max-width: 600px; margin: 0 auto 40px;">Every word spoken in Parliament, a stand taken for Central Chennai</p>
 
     <div class="speech-slider-container">
       <div class="speech-grid" id="speechGrid">
@@ -753,7 +753,36 @@ require_once __DIR__ . '/includes/bootstrap.php';
   </div>
 </section>
 
-
+<?php if(false): /* HIDDEN RECORD BAND */ ?>
+<!-- RECORD BAND -->
+<section class="record-band">
+  <div class="record-inner">
+    <div class="record-text fade-up">
+      <span class="record-label">PARLIAMENTARY RECORD</span>
+      <h2 class="record-title">Not just present.<br><span class="gold">Consistently vocal.</span></h2>
+      <p class="record-desc">Across two Lok Sabha terms, Maran's participation record places him among the most active MPs nationally - not just for attendance, but for the quality and frequency of floor contributions.</p>
+    </div>
+    <div class="record-stats fade-up delay-1">
+      <div class="record-stat">
+        <div class="record-num">142+</div>
+        <div class="record-slabel">Speeches on record</div>
+      </div>
+      <div class="record-stat">
+        <div class="record-num">214</div>
+        <div class="record-slabel">Questions Raised</div>
+      </div>
+      <div class="record-stat">
+        <div class="record-num">38</div>
+        <div class="record-slabel">Debates participated</div>
+      </div>
+      <div class="record-stat">
+        <div class="record-num">38</div>
+        <div class="record-slabel">Debates participated</div>
+      </div>
+    </div>
+  </div>
+</section>
+<?php endif; ?>
 
 <!-- FOOTER -->
 <?php require __DIR__ . '/includes/partials/footer.php'; ?>

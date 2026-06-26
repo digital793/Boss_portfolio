@@ -51,7 +51,7 @@ if (!isset($activePage)) {
         <li><a href="<?= h(site_url('about-us.php')) ?>">About</a></li>
         <li><a href="<?= h(site_url('work-as-MP.php')) ?>">Work as MP</a></li>
         <li><a href="<?= h(site_url('speeches.php')) ?>">Speeches</a></li>
-        <li><a href="<?= h(site_url('index.php#sports')) ?>">Sports Wing</a></li>
+        <li><a href="<?= h(site_url('index.php#sports')) ?>">DMK Sports Development Wing</a></li>
         <li><a href="<?= h(site_url('press_kit.php')) ?>">Press</a></li>
         <li><a href="<?= h(site_url('contact-us.php')) ?>">Contact</a></li>
       </ul>

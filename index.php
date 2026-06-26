@@ -1441,19 +1441,26 @@ $cmsMapProjects = cms_map_data();
     background: var(--gold-gradient);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    display: block; margin-bottom: 1rem; 
-    font-weight: 400;
-    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+    display: block;
   }
-  .sports-text .section-title { font-family: var(--font-display); font-weight: 400; color: #fff; margin-bottom: 1rem; }
+  .sports-text .section-title { 
+    font-family: 'Fjalla One', sans-serif; 
+    font-size: clamp(32px, 4vw, 48px); 
+    font-weight: 400; 
+    color: var(--white); 
+    margin-bottom: 16px;
+    text-transform: none;
+  }
   .sports-text .section-sub { 
-    font-family: var(--font-body);
-    font-weight: 200;
-    color: #ffffff; 
-    max-width: 800px; 
+    font-size: 15px; 
+    color: rgba(255,255,255,0.6); 
+    max-width: 600px; 
     margin: 0 auto; 
-    font-size: 1.25rem; 
-    line-height: 1.6; 
+    line-height: 1.5; 
   }
   
   .sports-slider {
@@ -1699,9 +1706,11 @@ $cmsMapProjects = cms_map_data();
     font-family: var(--font-body) !important;
     font-size: 0.9rem;
     font-weight: 500;
-    color: var(--gold);
+    background: linear-gradient(to right, #C69214 0%, #E6C200 35%, #C78207 75%, #D0A208 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
     margin-bottom: 0.8rem;
-    display: block;
     padding: 0;
     border: none;
   }
@@ -2031,12 +2040,7 @@ $cmsMapProjects = cms_map_data();
       color: rgba(255, 255, 255, 0.7) !important;
       line-height: 1.4 !important;
     }
-    #sports .section-sub {
-      font-weight: 300 !important;
-      font-size: 0.85rem !important;
-      color: rgba(255, 255, 255, 0.7) !important;
-      line-height: 1.4 !important;
-    }
+    /* Removed #sports .section-sub override to match desktop styling */
     .sports-caption-left {
       max-width: 100% !important;
     }
@@ -2163,7 +2167,7 @@ $cmsMapProjects = cms_map_data();
   .reach-image-container {
     width: 100%;
     margin: 0 auto;
-    height: 500px;
+    height: 750px;
     overflow: hidden;
   }
   .reach-image {
@@ -2173,15 +2177,15 @@ $cmsMapProjects = cms_map_data();
     object-position: center;
   }
   .reach-card-container {
-    max-width: 650px;
-    width: 54%;
-    margin: -180px auto 0;
+    max-width: 550px;
+    width: 46%;
+    margin: -240px auto 0;
     position: relative;
     z-index: 10;
   }
   .reach-card {
     background: #fff;
-    padding: 2.5rem 3rem;
+    padding: 4rem 3rem 2.5rem;
     text-align: left;
     border-radius: 8px;
     box-shadow: 0 15px 35px rgba(0,0,0,0.08);
@@ -2197,7 +2201,7 @@ $cmsMapProjects = cms_map_data();
   }
   .reach-desc {
     font-family: 'Instrument Sans';
-    font-size: 1rem;
+    font-size: 1.15rem;
     color: var(--text-light);
     line-height: 1.6;
     margin-bottom: 1.5rem;
@@ -2298,9 +2302,13 @@ $cmsMapProjects = cms_map_data();
       font-size: 22vw !important;
     }
     .reach-contact-methods { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
-    .reach-card { padding: 2rem; }
-    .reach-card-container { margin-top: -100px; width: 90%; }
-    .reach-image-container { height: 380px; }
+    #reach-mp { padding: 2rem 0 0 0; }
+    .reach-image-container { height: 450px; }
+    .reach-card-container { margin-top: 0; width: 100%; max-width: 100%; }
+    .reach-card { padding: 3.5rem 1.5rem 2rem; border-radius: 0; box-shadow: none; }
+    .reach-write-to { border-top: none; margin-top: 2.5rem; }
+    .reach-write-title { border-bottom: 1px solid #EAEAEA !important; margin-bottom: 1.5rem; padding-bottom: 1rem; }
+    .reach-icon { border-radius: 50%; width: 46px; height: 46px; background: #fdf5e6; }
     br.desktop-br { display: none; }
     br.mobile-br { display: block; }
   }
@@ -2409,11 +2417,11 @@ $cmsMapProjects = cms_map_data();
   <div class="about-bottom-bar">
     <div class="about-bottom-content">
       <p>
-        Dayanidhi Maran has represented Central Chennai in the Lok Sabha for over two decades, championing<br class="desktop-br">
-        infrastructure development, digital transformation, and grassroots welfare programs that have<br class="desktop-br">
-        transformed the constituency.
+        Dayanidhi Maran has represented Chennai Central in the Lok Sabha for 4 terms,<br class="desktop-br">
+        championing infrastructure development, digital transformation, and grassroots welfare programs<br class="desktop-br">
+        that have transformed the constituency.
       </p>
-      <a href="<?= nav_page('about-us.php') ?>" class="about-link-gold">Learn more about me &rarr;</a>
+      <a href="<?= nav_page('about-us.php') ?>" class="about-link-gold">Learn more about his work &rarr;</a>
     </div>
   </div>
 </section>
@@ -2467,7 +2475,7 @@ $cmsMapProjects = cms_map_data();
             </div>
             <div class="reach-contact-text">
               <span class="reach-contact-label">EMAIL</span>
-              <a href="mailto:office@dayanidhimaran.in" class="reach-contact-val">office@dayanidhimaran.in</a>
+              <a href="mailto:help@dmaran.in" class="reach-contact-val">help@dmaran.in</a>
             </div>
           </div>
           <div class="reach-contact-item">
@@ -2485,7 +2493,7 @@ $cmsMapProjects = cms_map_data();
   </div>
 </section>
 
-<!-- TRACK RECORD -->
+<!-- TRACK RECORD 
 <section id="track-record">
   <div class="section-header reveal">
     <span class="section-eyebrow">Parliament Record</span>
@@ -2521,7 +2529,9 @@ $cmsMapProjects = cms_map_data();
     </div>
   </div>
 </section>
+-->
 
+<?php if (false): /* ══ CONSTITUENCY MAP HIDDEN ══ */ ?>
 <!-- CONSTITUENCY MAP -->
 <!-- PERIOD TABS NAV -->
 <nav class="map-tabs-nav">
@@ -2759,8 +2769,9 @@ $cmsMapProjects = cms_map_data();
     </div>
   </div>
 </div>
+<?php endif; /* ══ END CONSTITUENCY MAP HIDDEN ══ */ ?>
 
-
+  <?php if (false): /* ══ METRICS HIDDEN ══ */ ?>
   <!-- IMPACT METRICS SECTION -->
   <section id="impact-metrics" class="impact-metrics-section">
     <div class="impact-metrics-grid">
@@ -2817,6 +2828,7 @@ $cmsMapProjects = cms_map_data();
 
     </div>
   </section>
+  <?php endif; /* ══ END METRICS HIDDEN ══ */ ?>
 
   <!-- FEATURED INITIATIVES SLIDER -->
 <section id="initiatives">
@@ -2973,9 +2985,13 @@ $cmsMapProjects = cms_map_data();
 <section id="sports">
   <div class="sports-inner">
     <div class="sports-text reveal">
-      <span class="section-eyebrow">EMPOWERING YOUTH</span>
-      <h2 class="section-title">Sports Wing</h2>
-      <p class="section-sub">Building a healthier, stronger Central Chennai through sports development and youth empowerment programs.</p>
+      <span class="section-eyebrow">DMK SPORTS DEVELOPMENT WING</span>
+      <h2 class="section-title">Built to Win, Built for Everyone.</h2>
+      <p class="section-sub">
+        Sport builds discipline, ambition, and community.<br>
+        Join the DMK Sports Development Wing in it's efforts to make sports &amp;<br class="desktop-br">
+        infrastructure more accessible to all.
+      </p>
     </div>
 
     <div class="sports-slider reveal reveal-delay-1">

@@ -47,6 +47,7 @@ function nav_active(string $key): string
     <li><a class="<?= h(nav_active('portfolio')) ?>" href="<?= h(nav_page('portfolio.php')) ?>">Portfolio</a></li>
   </ul>
   <div class="nav-actions">
+    <?php if (false): /* ══ LANG TOGGLE HIDDEN ══ */ ?>
     <button type="button" class="nav-lang notranslate" id="langToggle" aria-label="Toggle language" translate="no">
       <svg class="nav-lang-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="10"></circle>
@@ -55,6 +56,7 @@ function nav_active(string $key): string
       </svg>
       <span id="langToggleText">தமிழ்</span>
     </button>
+    <?php endif; ?>
     <div class="nav-right">
       <a class="nav-cta" href="<?= h(nav_page('contact-us.php')) ?>">Stay Updated &rarr;</a>
     </div>
@@ -81,6 +83,7 @@ function nav_active(string $key): string
     <a class="<?= h(nav_active('portfolio')) ?>" href="<?= h(nav_page('portfolio.php')) ?>" onclick="return window.bossNavigateTo ? (window.bossNavigateTo(this.href), false) : true">Portfolio</a>
   </div>
   <div class="mobile-menu-footer">
+    <?php if (false): /* ══ MOBILE LANG TOGGLE HIDDEN ══ */ ?>
     <button type="button" class="nav-lang mobile-lang notranslate" id="langToggleMobile" aria-label="Toggle language" translate="no">
       <svg class="nav-lang-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="10"></circle>
@@ -89,6 +92,7 @@ function nav_active(string $key): string
       </svg>
       <span class="mobile-lang-text" id="langToggleTextMobile">தமிழ்</span>
     </button>
+    <?php endif; ?>
     <a class="nav-cta" href="<?= h(nav_page('contact-us.php')) ?>">Stay Updated &rarr;</a>
   </div>
 </div>
