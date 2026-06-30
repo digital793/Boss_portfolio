@@ -177,6 +177,130 @@ ALTER TABLE `site_settings`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `setting_key` (`setting_key`);
 
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `seo_global`
+--
+
+CREATE TABLE `seo_global` (
+  `id` int(11) NOT NULL,
+  `site_title` varchar(255) DEFAULT NULL,
+  `site_tagline` varchar(512) DEFAULT NULL,
+  `google_site_verification` varchar(255) DEFAULT NULL,
+  `bing_webmaster` varchar(255) DEFAULT NULL,
+  `yandex_webmaster` varchar(255) DEFAULT NULL,
+  `google_analytics_id` varchar(255) DEFAULT NULL,
+  `google_tag_manager` varchar(255) DEFAULT NULL,
+  `facebook_pixel` varchar(255) DEFAULT NULL,
+  `global_canonical_url` varchar(1024) DEFAULT NULL,
+  `social_image` varchar(1024) DEFAULT NULL,
+  `facebook_app_id` varchar(255) DEFAULT NULL,
+  `twitter_site` varchar(255) DEFAULT NULL,
+  `twitter_creator` varchar(255) DEFAULT NULL,
+  `site_keywords` text DEFAULT NULL,
+  `robots_txt` text DEFAULT NULL,
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `seo_global`
+--
+
+INSERT INTO `seo_global` (`id`, `site_title`, `site_tagline`, `google_site_verification`, `bing_webmaster`, `yandex_webmaster`, `google_analytics_id`, `google_tag_manager`, `facebook_pixel`, `global_canonical_url`, `social_image`, `facebook_app_id`, `twitter_site`, `twitter_creator`, `site_keywords`, `robots_txt`) VALUES
+(1, 'Thiru. Dayanidhi Maran - MP', 'Member of Parliament, Central Chennai', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `seo_pages`
+--
+
+CREATE TABLE `seo_pages` (
+  `id` int(11) NOT NULL,
+  `page_slug` varchar(120) NOT NULL,
+  `page_name` varchar(255) NOT NULL,
+  `title_tag` varchar(60) DEFAULT NULL,
+  `meta_description` varchar(160) DEFAULT NULL,
+  `meta_keywords` text DEFAULT NULL,
+  `robots` varchar(255) DEFAULT 'index, follow',
+  `sitemap_indexing` tinyint(1) NOT NULL DEFAULT 1,
+  `page_canonical_url` varchar(1024) DEFAULT NULL,
+  `og_title` varchar(60) DEFAULT NULL,
+  `og_description` varchar(160) DEFAULT NULL,
+  `og_image_url` varchar(1024) DEFAULT NULL,
+  `og_type` varchar(50) DEFAULT 'website',
+  `twitter_card` varchar(50) DEFAULT 'summary_large_image',
+  `twitter_title` varchar(60) DEFAULT NULL,
+  `twitter_description` varchar(160) DEFAULT NULL,
+  `twitter_image` varchar(1024) DEFAULT NULL,
+  `search_title` varchar(60) DEFAULT NULL,
+  `search_description` varchar(160) DEFAULT NULL,
+  `search_image_url` varchar(1024) DEFAULT NULL,
+  `jsonld_schema` text DEFAULT NULL,
+  `focus_keyphrase` varchar(255) DEFAULT NULL,
+  `secondary_keywords` text DEFAULT NULL,
+  `seo_score` int(11) DEFAULT 0,
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `seo_pages`
+--
+
+INSERT INTO `seo_pages` (`id`, `page_slug`, `page_name`, `title_tag`, `meta_description`, `meta_keywords`, `robots`, `sitemap_indexing`, `page_canonical_url`, `og_title`, `og_description`, `og_image_url`, `og_type`, `twitter_card`, `twitter_title`, `twitter_description`, `twitter_image`, `search_title`, `search_description`, `search_image_url`, `jsonld_schema`, `focus_keyphrase`, `secondary_keywords`, `seo_score`) VALUES
+(1, 'index', 'Home', NULL, NULL, NULL, 'index, follow', 1, NULL, NULL, NULL, NULL, 'website', 'summary_large_image', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0),
+(2, 'about-us', 'About Us', NULL, NULL, NULL, 'index, follow', 1, NULL, NULL, NULL, NULL, 'website', 'summary_large_image', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0),
+(3, 'speeches', 'Speeches', NULL, NULL, NULL, 'index, follow', 1, NULL, NULL, NULL, NULL, 'website', 'summary_large_image', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0),
+(4, 'portfolio', 'Portfolio', NULL, NULL, NULL, 'index, follow', 1, NULL, NULL, NULL, NULL, 'website', 'summary_large_image', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0),
+(5, 'work-as-MP', 'Work as MP', NULL, NULL, NULL, 'index, follow', 1, NULL, NULL, NULL, NULL, 'website', 'summary_large_image', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0),
+(6, 'press_kit', 'Press Kit', NULL, NULL, NULL, 'index, follow', 1, NULL, NULL, NULL, NULL, 'website', 'summary_large_image', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0),
+(7, 'Contact-us', 'Contact Us', NULL, NULL, NULL, 'index, follow', 1, NULL, NULL, NULL, NULL, 'website', 'summary_large_image', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0);
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indexes for table `admin_users`
+--
+ALTER TABLE `admin_users`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `username` (`username`);
+
+--
+-- Indexes for table `cms_content`
+--
+ALTER TABLE `cms_content`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `module_sort` (`module`,`is_active`,`sort_order`);
+
+--
+-- Indexes for table `contact_messages`
+--
+ALTER TABLE `contact_messages`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `contact_submissions`
+--
+ALTER TABLE `contact_submissions`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `status_created` (`status`,`created_at`);
+
+--
+-- Indexes for table `seo_global`
+--
+ALTER TABLE `seo_global`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `seo_pages`
+--
+ALTER TABLE `seo_pages`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `page_slug` (`page_slug`);
+
 --
 -- AUTO_INCREMENT for dumped tables
 --
@@ -210,8 +334,16 @@ ALTER TABLE `contact_submissions`
 --
 ALTER TABLE `site_settings`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
-COMMIT;
 
-/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
-/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
-/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+--
+-- AUTO_INCREMENT for table `seo_global`
+--
+ALTER TABLE `seo_global`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT for table `seo_pages`
+--
+ALTER TABLE `seo_pages`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+COMMIT;

@@ -12,7 +12,7 @@ $abVoices = cms_list('voices_trust', 24);
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>About – Thiru. Dayanidhi Maran</title>
+  <?php seo_render_meta_tags('about-us', 'About Thiru. Dayanidhi Maran - Member of Parliament, Central Chennai', 'Learn about Dayanidhi Maran\'s political journey, achievements, and initiatives for Central Chennai.'); ?>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Instrument+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
@@ -1344,6 +1344,8 @@ $abVoices = cms_list('voices_trust', 24);
   </style>
 </head>
 <body>
+<?php seo_render_gtm_noscript(); ?>
+<?php seo_render_fb_pixel_noscript(); ?>
 
 <?php $activePage = 'about'; require __DIR__ . '/includes/partials/header.php'; ?>
 

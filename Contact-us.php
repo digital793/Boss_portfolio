@@ -7,7 +7,7 @@ require_once __DIR__ . '/includes/bootstrap.php';
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Contact – Thiru. Dayanidhi Maran</title>
+  <?php seo_render_meta_tags('Contact-us', 'Contact - Thiru. Dayanidhi Maran', 'Get in touch with Dayanidhi Maran\'s office for queries and assistance.'); ?>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Instrument+Sans:wght@300;400;500;600;700&family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -191,6 +191,8 @@ require_once __DIR__ . '/includes/bootstrap.php';
   </style>
 </head>
 <body>
+<?php seo_render_gtm_noscript(); ?>
+<?php seo_render_fb_pixel_noscript(); ?>
 
 <svg width="0" height="0" style="position:absolute">
   <defs>

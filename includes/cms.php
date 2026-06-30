@@ -207,4 +207,3 @@ function cms_map_data(): array
     }
     return $data;
 }
-

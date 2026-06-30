@@ -29,6 +29,7 @@ if (!isset($activeNav)) {
       <div class="admin-nav-section">Overview</div>
       <nav class="admin-nav">
         <a href="index.php" class="<?= $activeNav === 'dash' ? 'active' : '' ?>">Dashboard</a>
+        <a href="seo_dashboard.php" class="<?= $activeNav === 'seo' ? 'active' : '' ?>">SEO Dashboard</a>
       </nav>
       <div class="admin-nav-section">Content</div>
       <nav class="admin-nav">

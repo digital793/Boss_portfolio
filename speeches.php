@@ -7,7 +7,7 @@ require_once __DIR__ . '/includes/bootstrap.php';
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Speeches – Thiru. Dayanidhi Maran</title>
+<?php seo_render_meta_tags('speeches', 'Speeches � Thiru. Dayanidhi Maran', 'Watch and read speeches delivered by Dayanidhi Maran in Parliament and public events.'); ?>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Instrument+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
@@ -581,6 +581,9 @@ require_once __DIR__ . '/includes/bootstrap.php';
 </style>
 </head>
 <body>
+<?php seo_render_gtm_noscript(); ?>
+<?php seo_render_fb_pixel_noscript(); ?>
+
 <svg style="width:0;height:0;position:absolute;" aria-hidden="true" focusable="false">
   <linearGradient id="goldGradientSVG" x1="0%" y1="0%" x2="100%" y2="0%">
     <stop offset="0%" stop-color="#C69214" />

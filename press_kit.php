@@ -7,7 +7,7 @@ require_once __DIR__ . '/includes/bootstrap.php';
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Press Kit – Thiru. Dayanidhi Maran</title>
+  <?php seo_render_meta_tags('press_kit', 'Press Kit - Thiru. Dayanidhi Maran', 'Press kit for Dayanidhi Maran\'s official website.'); ?>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Instrument+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
@@ -193,6 +193,8 @@ require_once __DIR__ . '/includes/bootstrap.php';
   </style>
 </head>
 <body>
+<?php seo_render_gtm_noscript(); ?>
+<?php seo_render_fb_pixel_noscript(); ?>
 
 <?php $activePage = 'press'; require __DIR__ . '/includes/partials/header.php'; ?>
 

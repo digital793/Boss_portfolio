@@ -18,7 +18,7 @@ $projectsJs = array_map(function($r) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Work as MP – Thiru. Dayanidhi Maran</title>
+  <?php seo_render_meta_tags('work-as-MP', 'Work as MP � Thiru. Dayanidhi Maran', 'Discover the work done by Dayanidhi Maran as Member of Parliament for Central Chennai.'); ?>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Instrument+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
@@ -953,6 +953,8 @@ $projectsJs = array_map(function($r) {
   </style>
 </head>
 <body>
+<?php seo_render_gtm_noscript(); ?>
+<?php seo_render_fb_pixel_noscript(); ?>
 
 <?php $activePage = 'work'; require __DIR__ . '/includes/partials/header.php'; ?>
 

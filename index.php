@@ -14,7 +14,7 @@ $cmsMapProjects = cms_map_data();
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Thiru. Dayanidhi Maran – Member of Parliament, Central Chennai</title>
+<?php seo_render_meta_tags('index', 'Thiru. Dayanidhi Maran – Member of Parliament, Central Chennai', 'Official website of Thiru. Dayanidhi Maran, Member of Parliament for Central Chennai constituency.'); ?>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Instrument+Sans:wght@300;400;500;600;700&family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -2315,6 +2315,8 @@ $cmsMapProjects = cms_map_data();
 </style>
 </head>
 <body>
+<?php seo_render_gtm_noscript(); ?>
+<?php seo_render_fb_pixel_noscript(); ?>
 
 <svg width="0" height="0" style="position:absolute">
   <defs>

@@ -20,7 +20,10 @@ require __DIR__ . '/inc/layout_start.php';
 
 <div class="admin-topbar">
   <h1>Dashboard</h1>
-  <a class="admin-btn admin-btn-outline" href="../index.php" target="_blank" rel="noopener">View public site</a>
+  <div style="display:flex;gap:0.75rem;">
+    <a class="admin-btn" href="seo_dashboard.php">SEO Dashboard</a>
+    <a class="admin-btn admin-btn-outline" href="../index.php" target="_blank" rel="noopener">View public site</a>
+  </div>
 </div>
 
 <div class="admin-stats">
