@@ -539,7 +539,7 @@ require_once __DIR__ . '/includes/bootstrap.php';
         <div class="timeline-dot"></div>
         <span class="timeline-badge">2004 · 2009</span>
         <h3 class="timeline-role">Member of Parliament</h3>
-        <p class="timeline-org">14th Lok Sabha · Central Chennai</p>
+        <p class="timeline-org">14th Lok Sabha · Chennai Central </p>
         <div class="timeline-tags">
           <span class="timeline-tag">Won with 62% vote share</span>
           <span class="timeline-tag">Margin: 1,34,000+ Votes</span>
@@ -565,7 +565,7 @@ require_once __DIR__ . '/includes/bootstrap.php';
         <div class="timeline-dot"></div>
         <span class="timeline-badge">2009 · 2014</span>
         <h3 class="timeline-role">Member of Parliament</h3>
-        <p class="timeline-org">15th Lok Sabha · Central Chennai</p>
+        <p class="timeline-org">15th Lok Sabha · Chennai Central </p>
         <div class="timeline-tags">
           <span class="timeline-tag">Won with 46.62% vote share</span>
           <span class="timeline-tag">Margin: 33,454 votes</span>
@@ -590,7 +590,7 @@ require_once __DIR__ . '/includes/bootstrap.php';
         <div class="timeline-dot"></div>
         <span class="timeline-badge">2019 · 2024</span>
         <h3 class="timeline-role">Member of Parliament</h3>
-        <p class="timeline-org">17th Lok Sabha · Central Chennai</p>
+        <p class="timeline-org">17th Lok Sabha · Chennai Central </p>
         <div class="timeline-tags">
           <span class="timeline-tag">Record margin: 3,01,520 votes</span>
           <span class="timeline-tag">4,48,911 votes polled</span>
@@ -603,7 +603,7 @@ require_once __DIR__ . '/includes/bootstrap.php';
         <div class="timeline-dot"></div>
         <span class="timeline-badge present">2024 · Present</span>
         <h3 class="timeline-role">Member of Parliament</h3>
-        <p class="timeline-org">18th Lok Sabha · Central Chennai</p>
+        <p class="timeline-org">18th Lok Sabha · Chennai Central </p>
         <div class="timeline-tags">
           <span class="timeline-tag">Fourth consecutive election win</span>
           <span class="timeline-tag">Active Parliamentarian</span>

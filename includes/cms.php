@@ -77,6 +77,21 @@ function cms_list_featured_first(string $module, ?int $limit = null): array
 }
 
 /** @return ?array<string, mixed> */
+function cms_latest(string $module): ?array
+{
+    try {
+        $sql = 'SELECT * FROM cms_content WHERE module = :m AND is_active = 1
+            ORDER BY published_on DESC, id DESC LIMIT 1';
+        $st = db()->prepare($sql);
+        $st->execute(['m' => $module]);
+        $row = $st->fetch();
+        return $row ?: null;
+    } catch (Throwable $e) {
+        return null;
+    }
+}
+
+/** @return ?array<string, mixed> */
 function cms_one(string $module, int $id): ?array
 {
     try {

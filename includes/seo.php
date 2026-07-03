@@ -9,7 +9,7 @@ function seo_global_settings(): array
         $row = $st->fetch();
         return $row ?: [
             'site_title' => 'Thiru. Dayanidhi Maran - MP',
-            'site_tagline' => 'Member of Parliament, Central Chennai',
+            'site_tagline' => 'Member of Parliament, Chennai Central ',
             'google_site_verification' => '',
             'bing_webmaster' => '',
             'yandex_webmaster' => '',
@@ -27,7 +27,7 @@ function seo_global_settings(): array
     } catch (Throwable $e) {
         return [
             'site_title' => 'Thiru. Dayanidhi Maran - MP',
-            'site_tagline' => 'Member of Parliament, Central Chennai',
+            'site_tagline' => 'Member of Parliament, Chennai Central ',
             'google_site_verification' => '',
             'bing_webmaster' => '',
             'yandex_webmaster' => '',

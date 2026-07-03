@@ -18,7 +18,7 @@ $projectsJs = array_map(function($r) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <?php seo_render_meta_tags('work-as-MP', 'Work as MP � Thiru. Dayanidhi Maran', 'Discover the work done by Dayanidhi Maran as Member of Parliament for Central Chennai.'); ?>
+  <?php seo_render_meta_tags('work-as-MP', 'Work as MP � Thiru. Dayanidhi Maran', 'Discover the work done by Dayanidhi Maran as Member of Parliament for Chennai Central .'); ?>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Instrument+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
@@ -965,7 +965,7 @@ $projectsJs = array_map(function($r) {
   <div class="hero-content fade-up">
     <div class="hero-eyebrow">
       <span class="dot"></span>
-      CENTRAL CHENNAI &nbsp;&nbsp; LIVE RECORD
+      Chennai Central  &nbsp;&nbsp; LIVE RECORD
     </div>
     <h1>Two Decades of Work.<span>ONE CONSTITUENCY.</span></h1>
     <p class="hero-sub">Every project, every rupee, every intervention - from the 14th Lok Sabha to the 18th.</p>
@@ -1005,7 +1005,7 @@ $projectsJs = array_map(function($r) {
 <!-- MAP HERO -->
 <div class="map-hero-section">
   <div class="hero-label">CONSTITUENCY MAP</div>
-  <h1 style="color: #000000; font-family: var(--font-display);">Central Chennai - Ward by Ward</h1>
+  <h1 style="color: #000000; font-family: var(--font-display);">Chennai Central  - Ward by Ward</h1>
   <p>Click any ward to explore completed projects, ongoing works, and investment figures.<br>Use the filters to focus by category.</p>
   <div class="hero-rule"></div>
 </div>
@@ -1225,7 +1225,7 @@ $projectsJs = array_map(function($r) {
 <section class="stats-band">
   <div class="stats-header">
     <p class="section-eyebrow">CONSTITUENCY MAP</p>
-    <h2>Central Chennai - Ward by Ward</h2>
+    <h2>Chennai Central  - Ward by Ward</h2>
   </div>
   <div class="stats-grid fade-up delay-2">
 
@@ -1275,7 +1275,7 @@ $projectsJs = array_map(function($r) {
     <div class="investment-header">
       <p class="section-eyebrow">Where the Work Went</p>
       <h2>Investment by Sector</h2>
-      <p>Across all five terms, how Central Chennai's development budget was deployed.</p>
+      <p>Across all five terms, how Chennai Central 's development budget was deployed.</p>
     </div>
     <div class="sector-bars" id="sectorBars">
       <!-- Rendered by JS -->

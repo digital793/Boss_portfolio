@@ -12,7 +12,7 @@ $abVoices = cms_list('voices_trust', 24);
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <?php seo_render_meta_tags('about-us', 'About Thiru. Dayanidhi Maran - Member of Parliament, Central Chennai', 'Learn about Dayanidhi Maran\'s political journey, achievements, and initiatives for Central Chennai.'); ?>
+  <?php seo_render_meta_tags('about-us', 'About Thiru. Dayanidhi Maran - Member of Parliament, Chennai Central ', 'Learn about Dayanidhi Maran\'s political journey, achievements, and initiatives for Chennai Central .'); ?>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Instrument+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
@@ -1356,7 +1356,7 @@ $abVoices = cms_list('voices_trust', 24);
       <div class="about-header-content">
         <p class="about-eyebrow">About</p>
         <h1 class="about-name">Thiru Dayanidhi<br class="mobile-br"> Maran</h1>
-        <p class="about-bio">Dayanidhi Maran is one of India's most dynamic parliamentarians, having served as a two-time Union Minister and a five-time Member of Parliament from Central Chennai. His career spans over two decades of transformative public service.</p>
+        <p class="about-bio">Dayanidhi Maran is one of India's most dynamic parliamentarians, having served as a two-time Union Minister and a five-time Member of Parliament from Chennai Central . His career spans over two decades of transformative public service.</p>
         <p class="about-bio">As the Union Minister of Communications and IT, he catalysed India's telecom revolution, bringing affordable mobile connectivity to millions. As Textiles Minister, he revitalised India's textile heritage while modernising the industry.</p>
       </div>
 
@@ -1609,8 +1609,8 @@ $abVoices = cms_list('voices_trust', 24);
               $sim = cms_media_img($sc);
               $excerpt = (string) ($sc['excerpt'] ?? '');
               $excerpt = str_replace(
-                  'Building a healthier, stronger Central Chennai through sports development and youth empowerment programs', 
-                  '<span class="sports-desc-desktop">Building a healthier, stronger Central Chennai through sports<br>development and youth empowerment programs</span><span class="sports-desc-mobile">Building a healthier, stronger Central Chennai through<br>sports development and youth empowerment programs</span>', 
+                  'Building a healthier, stronger Chennai Central  through sports development and youth empowerment programs', 
+                  '<span class="sports-desc-desktop">Building a healthier, stronger Chennai Central  through sports<br>development and youth empowerment programs</span><span class="sports-desc-mobile">Building a healthier, stronger Chennai Central  through<br>sports development and youth empowerment programs</span>', 
                   $excerpt
               );
           ?>
@@ -1778,7 +1778,7 @@ $abVoices = cms_list('voices_trust', 24);
   </div>
   <div class="cta-final-inner">
     <h2>The Work<br>Continues.</h2>
-    <p>Follow the constituency. Stay informed. Be part of Central Chennai's Story.</p>
+    <p>Follow the constituency. Stay informed. Be part of Chennai Central 's Story.</p>
     <div class="cta-buttons">
       <button class="btn-primary">Stay Updated →</button>
       <button class="btn-secondary">View Work →</button>

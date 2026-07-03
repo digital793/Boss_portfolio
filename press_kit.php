@@ -202,8 +202,8 @@ require_once __DIR__ . '/includes/bootstrap.php';
 <section class="press-hero" id="press-kit-top">
   <div class="press-hero-inner fade-up">
     <p class="hero-eyebrow">Constituency Map</p>
-    <h1>Central Chennai –<br><span>Ward by Ward</span></h1>
-    <p>Official assets, media guidelines, and contact details for journalists, photographers, and broadcasters covering Central Chennai and Thiru Dayanidhi Maran.</p>
+    <h1>Chennai Central  –<br><span>Ward by Ward</span></h1>
+    <p>Official assets, media guidelines, and contact details for journalists, photographers, and broadcasters covering Chennai Central  and Thiru Dayanidhi Maran.</p>
   </div>
 </section>
 

@@ -36,7 +36,9 @@ function nav_active(string $key): string
 <!-- NAV -->
 <nav id="mainNav">
   <div class="nav-brand">
-    <div class="nav-brand-main">Thiru. Dayanidhi Maran</div>
+    <a href="<?= h(nav_page('index.php')) ?>" class="nav-brand-main-link">
+      <div class="nav-brand-main">Thiru. Dayanidhi Maran</div>
+    </a>
     <div class="nav-brand-sub">MP · Chennai Central</div>
   </div>
   <ul class="nav-links">
@@ -70,8 +72,10 @@ function nav_active(string $key): string
 <div class="mobile-menu" id="mobileMenu">
   <div class="mobile-menu-header">
     <div class="nav-brand">
-      <div class="nav-brand-main">Thiru. Dayanidhi Maran</div>
-      <div class="nav-brand-sub">MP · Central Chennai</div>
+      <a href="<?= h(nav_page('index.php')) ?>" class="nav-brand-main-link">
+        <div class="nav-brand-main">Thiru. Dayanidhi Maran</div>
+      </a>
+      <div class="nav-brand-sub">MP · Chennai Central </div>
     </div>
     <button class="menu-close" onclick="window.bossToggleMenu()">×</button>
   </div>

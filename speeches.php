@@ -7,7 +7,7 @@ require_once __DIR__ . '/includes/bootstrap.php';
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<?php seo_render_meta_tags('speeches', 'Speeches � Thiru. Dayanidhi Maran', 'Watch and read speeches delivered by Dayanidhi Maran in Parliament and public events.'); ?>
+<?php seo_render_meta_tags('speeches', 'Speeches-Thiru. Dayanidhi Maran', 'Watch and read speeches delivered by Dayanidhi Maran in Parliament and public events.'); ?>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Instrument+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
@@ -195,7 +195,9 @@ require_once __DIR__ . '/includes/bootstrap.php';
     position: relative;
     overflow: hidden;
   }
-  .featured-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .featured-img img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+  .featured-img a { display: block; width: 100%; height: 100%; }
+  .featured-img a .play-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
   .play-icon {
     position: absolute;
     top: 50%;
@@ -270,23 +272,23 @@ require_once __DIR__ . '/includes/bootstrap.php';
     opacity: 0;
     pointer-events: none;
     transition: width 0.3s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.2s;
-    background: #000;
-    border-radius: 6px;
+    background: #fff; border-radius: 6px; box-shadow: 0 6px 18px rgba(0,0,0,0.06);
   }
-  .social-btn-container:hover .btn-share-main {
+  /* Allow opening the share panel via click (for mobile / keyboard) */
+  .social-btn-container.open .btn-share-main {
     opacity: 0;
     pointer-events: none;
   }
-  .social-btn-container:hover .social-btn-expanded {
-    width: 160px; /* 4 * 40px */
+  .social-btn-container.open .social-btn-expanded {
+    width: 160px;
     opacity: 1;
     pointer-events: auto;
   }
   .social-icon-btn {
     width: 40px; height: 40px; flex-shrink: 0;
     display: flex; align-items: center; justify-content: center;
-    background: transparent; border: none; border-right: 1px solid rgba(255,255,255,0.1);
-    color: var(--white); cursor: pointer; transition: background 0.2s, transform 0.15s;
+    background: transparent; border: none; border-right: 1px solid rgba(0,0,0,0.06);
+    color: #111; cursor: pointer; transition: background 0.2s, transform 0.15s;
   }
   .social-icon-btn:last-child { border-right: none; }
   .social-icon-btn:hover { background: rgba(255,255,255,0.1); }
@@ -326,32 +328,14 @@ require_once __DIR__ . '/includes/bootstrap.php';
   }
   .speech-card:hover { box-shadow: 0 6px 30px rgba(0,0,0,.1); transform: translateY(-3px); }
   .card-img-wrap { position: relative; overflow: hidden; height: 220px; flex-shrink: 0; }
-  .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
+  .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; transition: transform .5s; }
+  .card-img-wrap a { display: block; width: 100%; height: 100%; }
+  .card-img-wrap a .play-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
   .speech-card:hover .card-img-wrap img { transform: scale(1.06); }
   .card-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
   .card-title { font-family: var(--font-display); font-size: 18px; font-weight: 400; color: #000; margin-bottom: 12px; line-height: 1.3; }
   .card-desc { font-size: 13px; color: #888; line-height: 1.6; margin-bottom: 32px; }
   .card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
-
-  /* ── VIEW ALL ── */
-  .view-all-wrap { text-align: center; margin-top: 48px; }
-  .btn-view-all {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-family: var(--font-body);
-    font-weight: 600;
-    color: #181F68;
-    font-size: 0.9rem;
-    text-decoration: none;
-    transition: all 0.25s ease;
-    border: 1.5px solid #181F68;
-    border-radius: 8px;
-    padding: 0.7rem 2rem;
-  }
-  .btn-view-all:hover { 
-    background: #181F68; 
-    color: #fff; 
-    border-color: #181F68; 
-  }
 
   /* ── RECORD BAND ── */
   .record-band {
@@ -626,55 +610,81 @@ require_once __DIR__ . '/includes/bootstrap.php';
     <h2 class="section-title fade-up" style="margin-bottom: 48px; font-family: var(--font-display); font-size: clamp(10px, 1vw, 12px); font-weight: 200; color: #0d1b2a; text-transform: uppercase; letter-spacing: 0px; text-align: center;">Featured Speech</h2>
 
     <?php
-    // Fetch latest active speech for the featured section
+    // Fetch featured speech (fall back to latest if none explicitly featured)
     $featSp = null;
     $allActiveSpeeches = cms_list('speeches', null, true);
     if (!empty($allActiveSpeeches)) {
-        $featFirst = cms_list_featured_first('speeches', 1);
-        $featSp = $featFirst[0] ?? null;
+      $featFirst = cms_list_featured_first('speeches', 1);
+      $featSp = $featFirst[0] ?? null;
     }
-    
+    if ($featSp === null) {
+      $featSp = cms_latest('speeches');
+    }
+
     $featImg = $featSp ? cms_media_img($featSp) : '';
     $featDate = $featSp ? cms_format_date($featSp['published_on'] ?? null) : '';
     $featLink = $featSp ? (string) ($featSp['link_url'] ?? '#') : '#';
+    // Ensure an absolute URL for sharing (use site_url for relative links)
+    $featShareUrl = $featLink;
+    if ($featShareUrl === '#' || $featShareUrl === '') {
+      $featShareUrl = site_url('speeches.php');
+    } elseif (!str_starts_with($featShareUrl, 'http')) {
+      $featShareUrl = site_url(ltrim($featShareUrl, '/'));
+    }
+    $featTag = (string) ($featSp['tag'] ?? 'Parliament');
+    $featTagClass = 'tag-parliament';
+    if (str_contains(strtolower($featTag), 'sport')) {
+      $featTagClass = 'tag-sports';
+    } elseif (str_contains(strtolower($featTag), 'health')) {
+      $featTagClass = 'tag-healthcare';
+    } elseif (str_contains(strtolower($featTag), 'infra')) {
+      $featTagClass = 'tag-infra';
+    }
+    $featButtonTarget = str_starts_with($featLink, 'http') ? ' target="_blank" rel="noopener"' : '';
     ?>
     <div class="featured-card fade-up">
       <div class="featured-img">
-        <img src="Boss Website Assets/Speeches/speech1.png" alt="Featured speech">
+        <a href="<?= h($featLink) ?>"<?= $featButtonTarget ?> class="featured-link">
+        <?php if ($featImg !== ''): ?>
+          <img src="<?= h($featImg) ?>" alt="<?= h($featSp['title'] ?? 'Featured speech') ?>">
+        <?php else: ?>
+          <img src="Boss Website Assets/Speeches/speech1.png" alt="Featured speech">
+        <?php endif; ?>
         <div class="play-icon">
           <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
         </div>
+        </a>
       </div>
       <div class="featured-body">
-        <span class="tag tag-parliament">Parliament</span>
-        <h3 class="featured-heading">Budget Session 2026 - Urban Development & Central Chennai's Infrastructure Needs</h3>
-        <p class="featured-desc">A comprehensive address to the Lok Sabha laying out the case for accelerated infrastructure investment in Central Chennai - covering road networks, stormwater management, and digital public infrastructure. One of his longest floor speeches of the 18th term.</p>
+        <span class="tag <?= h($featTagClass) ?>"><?= h($featTag) ?></span>
+        <h3 class="featured-heading"><?= h($featSp['title'] ?? 'Featured Speech') ?></h3>
+        <p class="featured-desc"><?= h((string) ($featSp['excerpt'] ?? '')) ?></p>
         <div class="card-meta">
           <span class="card-date">
             <svg viewBox="0 0 24 24" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            <?= $featDate !== '' ? h($featDate) : 'Feb 1, 2026' ?>
+            <?= $featDate !== '' ? h($featDate) : '—' ?>
           </span>
           
-          <div class="social-btn-container">
-            <button type="button" class="btn-share-main">
+          <div class="social-btn-container" data-share-url="<?= h($featShareUrl) ?>">
+            <button type="button" class="btn-share-main" aria-haspopup="true" aria-expanded="false">
               <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
               Share
             </button>
-            <div class="social-btn-expanded">
+            <div class="social-btn-expanded" role="menu" aria-hidden="true">
               <!-- Twitter / X -->
-              <button class="social-icon-btn" aria-label="Share on Twitter" onclick="alert('Shared on Twitter!')">
+              <button class="social-icon-btn" data-share="twitter" aria-label="Share on Twitter">
                 <svg viewBox="0 0 24 24"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg>
               </button>
-              <!-- Instagram -->
-              <button class="social-icon-btn" aria-label="Share on Instagram" onclick="alert('Shared on Instagram!')">
+              <!-- Instagram (copy + open Instagram) -->
+              <button class="social-icon-btn" data-share="instagram" aria-label="Share on Instagram">
                 <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
               </button>
               <!-- LinkedIn -->
-              <button class="social-icon-btn" aria-label="Share on LinkedIn" onclick="alert('Shared on LinkedIn!')">
+              <button class="social-icon-btn" data-share="linkedin" aria-label="Share on LinkedIn">
                 <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
               </button>
               <!-- Copy Link -->
-              <button class="social-icon-btn" aria-label="Copy link" onclick="navigator.clipboard.writeText(window.location.href); alert('Link copied!');">
+              <button class="social-icon-btn" data-share="copy" aria-label="Copy link">
                 <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
               </button>
             </div>
@@ -694,7 +704,7 @@ require_once __DIR__ . '/includes/bootstrap.php';
 <section class="section" style="background: #ffffff;">
   <div class="section-inner">
     <h2 class="section-title fade-up" style="margin-bottom: 24px; font-family: var(--font-display); font-size: clamp(10px, 1vw, 12px); font-weight: 200; color: #0d1b2a; text-transform: uppercase; letter-spacing: 0px; text-align: center;">All Speeches</h2>
-    <p class="section-sub fade-up" style="font-family: 'Instrument Sans', sans-serif; font-size: 15px; color: #9A9A9A; max-width: 600px; margin: 0 auto 40px;">Every word spoken in Parliament, a stand taken for Central Chennai</p>
+    <p class="section-sub fade-up" style="font-family: 'Instrument Sans', sans-serif; font-size: 15px; color: #9A9A9A; max-width: 600px; margin: 0 auto 40px;">Every word spoken in Parliament, a stand taken for Chennai Central</p>
 
     <div class="speech-slider-container">
       <div class="speech-grid" id="speechGrid">
@@ -716,14 +726,16 @@ require_once __DIR__ . '/includes/bootstrap.php';
       ?>
       <div class="speech-card fade-up">
         <div class="card-img-wrap">
-          <?php if ($sim !== ''): ?>
-          <img src="<?= h($sim) ?>" alt="">
-          <?php else: ?>
-          <img src="https://images.unsplash.com/photo-1549923746-c502d488b3ea?w=600&q=80" alt="">
-          <?php endif; ?>
-          <div class="play-icon">
-            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
-          </div>
+            <a href="<?= h($slink) ?>"<?= str_starts_with($slink, 'http') ? ' target="_blank" rel="noopener"' : '' ?> class="speech-link">
+            <?php if ($sim !== ''): ?>
+            <img src="<?= h($sim) ?>" alt="">
+            <?php else: ?>
+            <img src="https://images.unsplash.com/photo-1549923746-c502d488b3ea?w=600&q=80" alt="">
+            <?php endif; ?>
+            <div class="play-icon">
+              <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+            </div>
+            </a>
         </div>
         <div class="card-body">
           <span class="tag <?= h($tagClass) ?>"><?= h((string) ($sp['tag'] ?? 'Parliament')) ?></span>
@@ -748,10 +760,6 @@ require_once __DIR__ . '/includes/bootstrap.php';
       <button class="speech-arrow next" id="speechNext" aria-label="Next">
         <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="1.5" fill="none"><polyline points="9 18 15 12 9 6"></polyline></svg>
       </button>
-    </div>
-
-    <div class="view-all-wrap fade-up">
-      <a href="<?= h(site_url('speeches.php')) ?>" class="btn-view-all">View All Speeches →</a>
     </div>
   </div>
 </section>
@@ -865,6 +873,7 @@ require_once __DIR__ . '/includes/bootstrap.php';
     });
     window.addEventListener('resize', updateSpeechCarousel);
   }
+
 </script>
 </body>
 </html>

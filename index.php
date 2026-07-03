@@ -14,7 +14,7 @@ $cmsMapProjects = cms_map_data();
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<?php seo_render_meta_tags('index', 'Thiru. Dayanidhi Maran – Member of Parliament, Central Chennai', 'Official website of Thiru. Dayanidhi Maran, Member of Parliament for Central Chennai constituency.'); ?>
+<?php seo_render_meta_tags('index', 'Thiru. Dayanidhi Maran – Member of Parliament, Chennai Central ', 'Official website of Thiru. Dayanidhi Maran, Member of Parliament for Chennai Central  constituency.'); ?>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Instrument+Sans:wght@300;400;500;600;700&family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -2558,7 +2558,7 @@ $cmsMapProjects = cms_map_data();
 <div class="map-hero-section">
   <div class="hero-label">Constituency Development</div>
   <h1>Work as a Public Servant</h1>
-  <p>Explore the projects and initiatives transforming Central Chennai.<br>Click on any marker to learn more.</p>
+  <p>Explore the projects and initiatives transforming Chennai Central .<br>Click on any marker to learn more.</p>
   <div class="hero-rule"></div>
 </div>
 
@@ -2837,7 +2837,7 @@ $cmsMapProjects = cms_map_data();
   <div class="section-header reveal">
     <span class="section-eyebrow">Constituency Development</span>
     <h2 class="section-title">Featured Initiatives</h2>
-    <p class="section-sub">Every initiative tells a story of change. Explore the projects reshaping Central Chennai.</p>
+    <p class="section-sub">Every initiative tells a story of change. Explore the projects reshaping Chennai Central .</p>
   </div>
   
   <div class="initiatives-slider-container reveal">
@@ -2865,9 +2865,22 @@ $cmsMapProjects = cms_map_data();
                 <span><?= $pub !== '' ? h($pub) : '—' ?></span>
               </div>
               <div class="card-footer-right">
-                <button class="card-share-btn" type="button" aria-label="Share">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
-                </button>
+                <div class="card-share-wrap" data-share-url="<?= h(str_starts_with($link, 'http') ? $link : site_url(ltrim($link, '/'))) ?>">
+                  <button class="card-share-btn" type="button" aria-haspopup="true" aria-expanded="false">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                  </button>
+                  <div class="card-share-expanded" role="menu" aria-hidden="true">
+                    <button class="social-icon-btn" data-share="twitter" aria-label="Share on Twitter">
+                      <svg viewBox="0 0 24 24"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg>
+                    </button>
+                    <button class="social-icon-btn" data-share="linkedin" aria-label="Share on LinkedIn">
+                      <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                    </button>
+                    <button class="social-icon-btn" data-share="copy" aria-label="Copy link">
+                      <svg viewBox="0 0 24 24"><rect x="9" y="9" width="9" height="9" rx="2"></rect><rect x="4" y="4" width="9" height="9" rx="2" opacity="0.9"></rect></svg>
+                    </button>
+                  </div>
+                </div>
                 <div class="card-more-wrap">
                   <span>Read More</span>
                 </div>
@@ -2894,7 +2907,7 @@ $cmsMapProjects = cms_map_data();
   <div class="section-header reveal">
     <span class="section-eyebrow">Media Coverage</span>
     <h2 class="section-title">In the News</h2>
-    <p class="section-sub">How India's leading publications cover Central Chennai's Member of Parliament.</p>
+    <p class="section-sub">How India's leading publications cover Chennai Central 's Member of Parliament.</p>
   </div>
   <div class="news-slider reveal">
     <div class="news-track" id="newsTrack">
@@ -2929,7 +2942,7 @@ $cmsMapProjects = cms_map_data();
   <div class="section-header reveal">
     <span class="section-eyebrow">Parliament Contributions</span>
     <h2 class="section-title">Speeches</h2>
-    <p class="section-sub">Every word spoken in Parliament, a stand taken for Central Chennai.</p>
+    <p class="section-sub">Every word spoken in Parliament, a stand taken for Chennai Central .</p>
   </div>
   <div class="speech-cards">
     <?php $sd = 0; foreach ($cmsSpeeches as $sp):
@@ -2942,13 +2955,15 @@ $cmsMapProjects = cms_map_data();
     ?>
     <div class="speech-card reveal<?= $sdCls ?>">
       <div class="speech-thumb" style="<?= $simg ? '' : 'background:linear-gradient(135deg,#0d1b2e,#1a3050)' ?>">
-        <?php if ($simg !== ''): ?><img src="<?= h($simg) ?>" alt=""><?php endif; ?>
-        <?php if ($showPlay): ?>
-          <div class="play-btn">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
-          </div>
-        <?php endif; ?>
-      </div>
+          <a href="<?= h($slink) ?>"<?= str_starts_with($slink, 'http') ? ' target="_blank" rel="noopener"' : '' ?> class="speech-thumb-link">
+            <?php if ($simg !== ''): ?><img src="<?= h($simg) ?>" alt=""><?php endif; ?>
+            <?php if ($showPlay): ?>
+              <div class="play-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+              </div>
+            <?php endif; ?>
+          </a>
+        </div>
       <div class="speech-body">
         <span class="speech-tag"><?= h((string) ($sp['tag'] ?? 'Parliament')) ?></span>
         <h5 class="speech-title"><?= h($sp['title']) ?></h5>
@@ -2959,11 +2974,24 @@ $cmsMapProjects = cms_map_data();
             <span><?= $sdate !== '' ? h($sdate) : '—' ?></span>
           </div>
           <div class="speech-footer-right">
-            <a href="index.php" class="speech-share-btn" aria-label="Share Speech">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
-            </a>
-            <a href="speeches.php" class="speech-link">
-              Read More
+            <div class="card-share-wrap" data-share-url="<?= h(str_starts_with($slink, 'http') ? $slink : site_url(ltrim($slink, '/'))) ?>">
+              <button class="card-share-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Share Speech">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+              </button>
+              <div class="card-share-expanded" role="menu" aria-hidden="true">
+                <button class="social-icon-btn" data-share="twitter" aria-label="Share on Twitter">
+                  <svg viewBox="0 0 24 24"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg>
+                </button>
+                <button class="social-icon-btn" data-share="linkedin" aria-label="Share on LinkedIn">
+                  <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                </button>
+                <button class="social-icon-btn" data-share="copy" aria-label="Copy link">
+                  <svg viewBox="0 0 24 24"><rect x="9" y="9" width="9" height="9" rx="2"></rect><rect x="4" y="4" width="9" height="9" rx="2" opacity="0.9"></rect></svg>
+                </button>
+              </div>
+            </div>
+            <a href="<?= h($slink) ?>" class="speech-link"<?= str_starts_with($slink, 'http') ? ' target="_blank" rel="noopener"' : '' ?>>
+              Play Now
             </a>
           </div>
         </div>
@@ -3184,25 +3212,25 @@ $cmsMapProjects = cms_map_data();
       <div>
         <div class="contact-val-label" style="margin-bottom:0.8rem;">Socials</div>
         <div class="socials-row">
-          <a href="#" class="social-icon" title="Instagram">
+          <a href="https://www.instagram.com/dayanidhimaranmp/?hl=en" class="social-icon" title="Instagram" target="_blank" rel="noopener">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M17 2H7C4.23858 2 2 4.23858 2 7V17C2 19.7614 4.23858 22 7 22H17C19.7614 22 22 19.7614 22 17V7C22 4.23858 19.7614 2 17 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               <path d="M15.9997 11.3703C16.1231 12.2025 15.981 13.0525 15.5935 13.7993C15.206 14.5461 14.5929 15.1517 13.8413 15.53C13.0898 15.9082 12.2382 16.0399 11.4075 15.9062C10.5768 15.7726 9.80947 15.3804 9.21455 14.7855C8.61962 14.1905 8.22744 13.4232 8.09377 12.5925C7.96011 11.7619 8.09177 10.9102 8.47003 10.1587C8.84829 9.40716 9.45389 8.79404 10.2007 8.40654C10.9475 8.01904 11.7975 7.87689 12.6297 8.0003C13.4786 8.12619 14.2646 8.52176 14.8714 9.12861C15.4782 9.73545 15.8738 10.5214 15.9997 11.3703Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               <path d="M17.5 6.5H17.51" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
-          <a href="#" class="social-icon" title="YouTube">
+          <a href="https://www.youtube.com/hashtag/dayanidhimaran" class="social-icon" title="YouTube" target="_blank" rel="noopener">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M2.5005 17C1.80192 13.7033 1.80192 10.2967 2.5005 7C2.59228 6.66521 2.76963 6.36007 3.0151 6.11461C3.26057 5.86914 3.5657 5.69179 3.9005 5.6C9.26394 4.71146 14.737 4.71146 20.1005 5.6C20.4353 5.69179 20.7404 5.86914 20.9859 6.11461C21.2314 6.36007 21.4087 6.66521 21.5005 7C22.1991 10.2967 22.1991 13.7033 21.5005 17C21.4087 17.3348 21.2314 17.6399 20.9859 17.8854C20.7404 18.1309 20.4353 18.3082 20.1005 18.4C14.7371 19.2887 9.26393 19.2887 3.9005 18.4C3.5657 18.3082 3.26057 18.1309 3.0151 17.8854C2.76963 17.6399 2.59228 17.3348 2.5005 17Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               <path d="M10 15L15 12L10 9V15Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
-          <a href="#" class="social-icon" title="Twitter/X">
+          <a href="https://x.com/Dayanidhi_Maran" class="social-icon" title="Twitter/X" target="_blank" rel="noopener">
             <svg width="18" height="18" viewBox="0 0 17 19" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M16.3889 16.8478L10.5201 7.62469L16.311 1.25438C16.442 1.10674 16.5095 0.913434 16.4989 0.716365C16.4883 0.519295 16.4005 0.334346 16.2544 0.201615C16.1084 0.0688843 15.9159 -0.00092985 15.7187 0.00730857C15.5215 0.015547 15.3355 0.101174 15.201 0.245625L9.6848 6.31312L5.88886 0.347813C5.82117 0.24127 5.72769 0.153535 5.61707 0.0927355C5.50645 0.0319361 5.38227 3.91221e-05 5.25605 8.87202e-08H0.756048C0.621574 -6.53095e-05 0.489556 0.0360256 0.373817 0.104494C0.258079 0.172962 0.162878 0.271288 0.0981828 0.389177C0.0334877 0.507066 0.00167865 0.64018 0.00608614 0.774582C0.0104936 0.908984 0.0509556 1.03973 0.123235 1.15313L5.99199 10.3753L0.201048 16.7503C0.133423 16.823 0.0808886 16.9083 0.0464895 17.0014C0.0120905 17.0945 -0.00348926 17.1935 0.000653776 17.2927C0.00479681 17.3918 0.0285803 17.4892 0.0706251 17.5791C0.11267 17.669 0.17214 17.7496 0.245589 17.8164C0.319038 17.8831 0.405005 17.9346 0.498507 17.9679C0.592008 18.0012 0.691186 18.0156 0.79029 18.0103C0.889395 18.0049 0.986456 17.98 1.07585 17.9369C1.16524 17.8937 1.24518 17.8333 1.31105 17.7591L6.8273 11.6916L10.6232 17.6569C10.6915 17.7625 10.7852 17.8494 10.8958 17.9093C11.0064 17.9693 11.1303 18.0005 11.256 18H15.756C15.8904 18 16.0222 17.9638 16.1378 17.8954C16.2534 17.827 16.3485 17.7288 16.4132 17.611C16.4779 17.4933 16.5097 17.3604 16.5054 17.2261C16.5012 17.0918 16.4609 16.9612 16.3889 16.8478ZM11.6676 16.5L2.12199 1.5H4.84074L14.3901 16.5H11.6676Z" fill="currentColor"/>
             </svg>
           </a>
-          <a href="#" class="social-icon" title="Facebook">
+          <a href="https://www.facebook.com/dayanidhi.maran.official/" class="social-icon" title="Facebook" target="_blank" rel="noopener">
             <svg width="18" height="18" viewBox="0 0 13 22" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M12 1H9C7.67392 1 6.40215 1.52678 5.46447 2.46447C4.52678 3.40215 4 4.67392 4 6V9H1V13H4V21H8V13H11L12 9H8V6C8 5.73478 8.10536 5.48043 8.29289 5.29289C8.48043 5.10536 8.73478 5 9 5H12V1Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
@@ -3617,11 +3645,11 @@ $cmsMapProjects = cms_map_data();
 
   // Fallback names so panel always shows correct constituency even with no project data
   const CONST_NAMES = {
-    "annanagar": { name: "Anna Nagar", region: "North-Central Chennai" },
+    "annanagar": { name: "Anna Nagar", region: "North-Chennai Central " },
     "villivakkam": { name: "Villivakkam", region: "North-West Chennai" },
-    "egmore": { name: "Egmore (SC)", region: "Central Chennai" },
-    "thousandlights": { name: "Thousand Lights", region: "South-Central Chennai" },
-    "ct": { name: "Chepauk-Triplicane", region: "East-Central Chennai" },
+    "egmore": { name: "Egmore (SC)", region: "Chennai Central " },
+    "thousandlights": { name: "Thousand Lights", region: "South-Chennai Central " },
+    "ct": { name: "Chepauk-Triplicane", region: "East-Chennai Central " },
     "harbour": { name: "Harbour", region: "East Chennai" }
   };
 
@@ -3738,7 +3766,7 @@ $cmsMapProjects = cms_map_data();
     const d = periodData && periodData[id] ? periodData[id] : null;
 
     // Always update the panel header — use fallback names if no project data exists
-    const fallback = CONST_NAMES[id] || { name: id, region: "Central Chennai" };
+    const fallback = CONST_NAMES[id] || { name: id, region: "Chennai Central " };
     document.getElementById("constName").textContent = d ? d.name : fallback.name;
     document.getElementById("constRegion").textContent = d ? d.region : fallback.region;
 
