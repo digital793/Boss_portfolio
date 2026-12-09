@@ -56,6 +56,7 @@ require __DIR__ . '/inc/layout_start.php';
     ['href' => 'manage_voices_trust.php', 'icon' => '💬', 'title' => 'Voices That Trust Him', 'desc' => 'Constituency voices on About.'],
     ['href' => 'manage_featured_projects.php', 'icon' => '🗺', 'title' => 'Featured Projects', 'desc' => 'Work as MP page — category, cost, year fields.'],
     ['href' => 'contact_submissions.php', 'icon' => '✉', 'title' => 'Contact Form', 'desc' => 'Read and update status of contact submissions.'],
+    ['href' => 'site_settings.php', 'icon' => '⚙', 'title' => 'Global Site Settings', 'desc' => 'Upload favicon, webclip icons, and other site settings.'],
   ];
 foreach ($cards as $c):
     ?>

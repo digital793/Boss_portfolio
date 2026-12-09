@@ -59,6 +59,10 @@ if (!isset($activeNav)) {
       <nav class="admin-nav">
         <a href="contact_submissions.php" class="<?= $activeNav === 'contact' ? 'active' : '' ?>">Contact submissions</a>
       </nav>
+      <div class="admin-nav-section">System</div>
+      <nav class="admin-nav">
+        <a href="site_settings.php" class="<?= $activeNav === 'settings' ? 'active' : '' ?>">Site Settings</a>
+      </nav>
       <div class="admin-sidebar-footer">
         <p>Signed in as <strong><?= h(admin_user() ?? '') ?></strong></p>
         <p style="margin-top:0.5rem"><a href="../index.php" target="_blank" rel="noopener">View site</a> · <a href="logout.php">Logout</a></p>

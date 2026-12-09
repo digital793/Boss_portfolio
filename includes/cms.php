@@ -206,6 +206,7 @@ function cms_map_data(): array
         $img = cms_media_img($r);
         
         $data[$period][$const]['projects'][] = [
+            'id' => (int) $r['id'],
             'name' => (string) ($r['title'] ?? ''),
             'year' => (string) ($r['year_label'] ?? ''),
             'amt' => (string) ($r['subtitle'] ?? ''),
@@ -221,4 +222,34 @@ function cms_map_data(): array
         ];
     }
     return $data;
+}
+
+function cms_setting_get(string $key, string $default = ''): string
+{
+    try {
+        $st = db()->prepare('SELECT setting_value FROM site_settings WHERE setting_key = :k LIMIT 1');
+        $st->execute(['k' => $key]);
+        $val = $st->fetchColumn();
+        return $val !== false ? (string) $val : $default;
+    } catch (Throwable $e) {
+        return $default;
+    }
+}
+
+function cms_setting_set(string $key, string $val): bool
+{
+    try {
+        $st = db()->prepare('SELECT id FROM site_settings WHERE setting_key = :k LIMIT 1');
+        $st->execute(['k' => $key]);
+        $id = $st->fetchColumn();
+        if ($id !== false) {
+            $st = db()->prepare('UPDATE site_settings SET setting_value = :v WHERE id = :id');
+            return $st->execute(['v' => $val, 'id' => $id]);
+        } else {
+            $st = db()->prepare('INSERT INTO site_settings (setting_key, setting_value) VALUES (:k, :v)');
+            return $st->execute(['k' => $key, 'v' => $val]);
+        }
+    } catch (Throwable $e) {
+        return false;
+    }
 }

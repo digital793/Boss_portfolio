@@ -62,6 +62,21 @@ function seo_render_meta_tags(string $pageSlug, string $defaultTitle = '', strin
     $global = seo_global_settings();
     $page = seo_page_settings($pageSlug);
 
+    // Dynamic Favicon and Webclip Settings
+    $favicon = cms_setting_get('site_favicon', '');
+    if ($favicon !== '') {
+        $faviconUrl = asset_public_url($favicon);
+        echo '  <link rel="shortcut icon" href="' . h($faviconUrl) . '" type="image/x-icon">' . PHP_EOL;
+    } else {
+        echo '  <link rel="shortcut icon" href="' . h(site_url('favicon.ico')) . '" type="image/x-icon">' . PHP_EOL;
+    }
+
+    $webclip = cms_setting_get('site_webclip', '');
+    if ($webclip !== '') {
+        $webclipUrl = asset_public_url($webclip);
+        echo '  <link rel="apple-touch-icon" href="' . h($webclipUrl) . '">' . PHP_EOL;
+    }
+
     $title = $defaultTitle ?: ($global['site_title'] ?? 'Thiru. Dayanidhi Maran - MP');
     if ($page && !empty($page['title_tag'])) {
         $title = $page['title_tag'];

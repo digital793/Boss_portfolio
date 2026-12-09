@@ -47,8 +47,18 @@ if (isset($_GET['saved'])) {
     $flashOk = 'Saved successfully.';
 } elseif (isset($_GET['deleted'])) {
     $flashOk = 'Item deleted.';
+} elseif (isset($_GET['map_toggled'])) {
+    $flashOk = $_GET['map_toggled'] === '1' ? 'Constituency Map section enabled on public site.' : 'Constituency Map section hidden on public site.';
 }
 $flashErr = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['toggle_map'])) {
+    $currentStatus = cms_setting_get('enable_map', '0');
+    $newStatus = $currentStatus === '1' ? '0' : '1';
+    cms_setting_set('enable_map', $newStatus);
+    header('Location: ' . basename($_SERVER['PHP_SELF']) . '?map_toggled=' . $newStatus);
+    exit;
+}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_id'])) {
     $delId = (int) $_POST['delete_id'];
@@ -121,6 +131,43 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_item'])) {
     $investmentLabel = trim((string) ($_POST['investment_label'] ?? ''));
     $beneficiariesLabel = trim((string) ($_POST['beneficiaries_label'] ?? ''));
 
+    // Gallery images processing
+    $galleryImages = [];
+    if (isset($_POST['existing_gallery_images'])) {
+        $galleryImages = json_decode((string) $_POST['existing_gallery_images'], true) ?: [];
+    }
+    // Handle deleted gallery images
+    if (isset($_POST['delete_gallery_image'])) {
+        $delImg = (string) $_POST['delete_gallery_image'];
+        $galleryImages = array_values(array_filter($galleryImages, function($img) use ($delImg) {
+            return $img !== $delImg;
+        }));
+    }
+    // Handle new uploads in multiple files input
+    if (!empty($_FILES['gallery_files']['name'][0])) {
+        $filesCount = count($_FILES['gallery_files']['name']);
+        for ($i = 0; $i < $filesCount; $i++) {
+            if ((int) ($_FILES['gallery_files']['error'][$i] ?? 0) === UPLOAD_ERR_OK) {
+                $_FILES['single_gallery_file'] = [
+                    'name' => $_FILES['gallery_files']['name'][$i],
+                    'type' => $_FILES['gallery_files']['type'][$i],
+                    'tmp_name' => $_FILES['gallery_files']['tmp_name'][$i],
+                    'error' => $_FILES['gallery_files']['error'][$i],
+                    'size' => $_FILES['gallery_files']['size'][$i]
+                ];
+                try {
+                    $uploadedPath = admin_process_upload($MODULE, 'single_gallery_file');
+                    if ($uploadedPath !== null) {
+                        $galleryImages[] = $uploadedPath;
+                    }
+                } catch (RuntimeException $e) {
+                    $flashErr = $e->getMessage();
+                }
+            }
+        }
+    }
+    $galleryImagesJson = json_encode($galleryImages);
+
     try {
         $newPath = admin_process_upload($MODULE, 'image_file');
         if ($newPath !== null) {
@@ -140,7 +187,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_item'])) {
                 $st = db()->prepare(
                     'UPDATE cms_content SET title=?, subtitle=?, excerpt=?, body=?, media_type=?, image_path=?, mobile_image_path=?, video_url=?,
                      tag=?, link_url=?, year_label=?, published_on=?, is_featured=?, sort_order=?, is_active=?,
-                     map_constituency=?, map_period=?, map_pin_x=?, map_pin_y=?, investment_label=?, beneficiaries_label=?
+                     map_constituency=?, map_period=?, map_pin_x=?, map_pin_y=?, investment_label=?, beneficiaries_label=?, gallery_images=?
                      WHERE id=? AND module=?'
                 );
                 $st->execute([
@@ -158,14 +205,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_item'])) {
                     $mapPinX, $mapPinY,
                     $investmentLabel === '' ? null : $investmentLabel,
                     $beneficiariesLabel === '' ? null : $beneficiariesLabel,
+                    $galleryImagesJson === '' ? null : $galleryImagesJson,
                     $id, $MODULE,
                 ]);
             } else {
                 $st = db()->prepare(
                     'INSERT INTO cms_content (module, title, subtitle, excerpt, body, media_type, image_path, mobile_image_path, video_url,
                      tag, link_url, year_label, published_on, is_featured, sort_order, is_active,
-                     map_constituency, map_period, map_pin_x, map_pin_y, investment_label, beneficiaries_label)
-                     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)'
+                     map_constituency, map_period, map_pin_x, map_pin_y, investment_label, beneficiaries_label, gallery_images)
+                     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)'
                 );
                 $st->execute([
                     $MODULE, $title, $subtitle, $excerpt, $body, $mediaType,
@@ -182,6 +230,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_item'])) {
                     $mapPinX, $mapPinY,
                     $investmentLabel === '' ? null : $investmentLabel,
                     $beneficiariesLabel === '' ? null : $beneficiariesLabel,
+                    $galleryImagesJson === '' ? null : $galleryImagesJson,
                 ]);
             }
             header('Location: ' . basename($_SERVER['PHP_SELF']) . '?saved=1');
@@ -231,11 +280,18 @@ $moduleFields = [
     'featured_initiatives' => [
         'title' => 'Initiative Title',
         'tag' => 'Category (e.g. Infrastructure)',
+        'subtitle' => 'Cost (e.g. ₹ 780 CR)',
+        'year_label' => 'Year completed (e.g. 2024–25)',
         'excerpt' => 'Short Description',
         'body' => 'Full Content (Custom Card Text)',
         'image_file' => 'Initiative Image',
-        'link_url' => 'External/Internal Link (Read More)',
-        'published_on' => 'Event Date',
+        'gallery_images' => true,
+        'map_constituency' => 'Map Constituency',
+        'map_period' => 'Map Period',
+        'map_pin_x' => 'Pin X Coordinate',
+        'map_pin_y' => 'Pin Y Coordinate',
+        'investment_label' => 'Investment (Label)',
+        'beneficiaries_label' => 'Beneficiaries (Label)',
         'sort_order' => true,
         'is_active' => true,
     ],
@@ -318,10 +374,17 @@ $moduleFields = [
         'title' => 'Project Name',
         'tag' => 'Category',
         'subtitle' => 'Cost (e.g. ₹ 780 CR)',
-        'year_label' => 'Year (e.g. 2024–25)',
-        'excerpt' => 'Short Desc',
-        'body' => 'Full Content',
-        'image_file' => 'Banner Image',
+        'year_label' => 'Year completed (e.g. 2024–25)',
+        'excerpt' => 'Short Description',
+        'body' => 'Full Content (Custom Card Text)',
+        'image_file' => 'Primary Banner Image',
+        'gallery_images' => true,
+        'map_constituency' => 'Map Constituency',
+        'map_period' => 'Map Period',
+        'map_pin_x' => 'Pin X Coordinate',
+        'map_pin_y' => 'Pin Y Coordinate',
+        'investment_label' => 'Investment (Label)',
+        'beneficiaries_label' => 'Beneficiaries (Label)',
         'sort_order' => true,
         'is_active' => true,
     ],
@@ -329,9 +392,11 @@ $moduleFields = [
         'title' => 'Project Name',
         'tag' => 'Category',
         'subtitle' => 'Cost (e.g. ₹ 780 CR)',
-        'year_label' => 'Year (e.g. 2024–25)',
-        'excerpt' => 'Short Desc',
-        'image_file' => 'Banner Image',
+        'year_label' => 'Year completed (e.g. 2024–25)',
+        'excerpt' => 'Short Description',
+        'body' => 'Full Content (Custom Card Text)',
+        'image_file' => 'Primary Banner Image',
+        'gallery_images' => true,
         'map_constituency' => 'Map Constituency',
         'map_period' => 'Map Period',
         'map_pin_x' => 'Pin X Coordinate',
@@ -368,6 +433,15 @@ require __DIR__ . '/inc/layout_start.php';
 <div class="admin-topbar">
   <h1><?= h($MODULE_TITLE) ?></h1>
   <div class="admin-topbar-actions">
+    <?php if ($MODULE === 'map_projects' && !$isNew && !$editRow): ?>
+      <?php $mapEnabled = cms_setting_get('enable_map', '0') === '1'; ?>
+      <form method="post" style="display:inline-block; margin-right:1rem;">
+        <input type="hidden" name="toggle_map" value="1">
+        <button type="submit" class="admin-btn <?= $mapEnabled ? 'admin-btn-danger' : 'admin-btn-outline' ?>">
+          <?= $mapEnabled ? 'Disable Map Section' : 'Enable Map Section' ?>
+        </button>
+      </form>
+    <?php endif; ?>
     <?php if (!$isNew && !$editRow): ?>
       <a class="admin-btn admin-btn-primary" href="?new=1">+ New entry</a>
     <?php else: ?>
@@ -396,7 +470,7 @@ require __DIR__ . '/inc/layout_start.php';
       <div class="admin-tabs" role="tablist">
         <button type="button" class="active" data-tab="main">Content</button>
         <button type="button" data-tab="media">Media &amp; links</button>
-        <?php if ($MODULE === 'map_projects'): ?>
+        <?php if (in_array($MODULE, ['map_projects', 'featured_projects', 'featured_initiatives'], true)): ?>
         <button type="button" data-tab="map">Map Settings</button>
         <?php endif; ?>
         <button type="button" data-tab="pub">Publishing</button>
@@ -497,6 +571,50 @@ require __DIR__ . '/inc/layout_start.php';
         <?php endif; ?>
         <?php endif; ?>
 
+        <?php if (isset($fields['gallery_images'])): ?>
+        <label style="margin-top:1.5rem">Project Gallery Images (Upload multiple)</label>
+        <input type="file" name="gallery_files[]" multiple accept="image/jpeg,image/png,image/gif,image/webp">
+        
+        <?php
+          $gallery = json_decode((string) ($r['gallery_images'] ?? ''), true) ?: [];
+        ?>
+        <input type="hidden" name="existing_gallery_images" id="existing_gallery_images" value="<?= h(json_encode($gallery)) ?>">
+        
+        <?php if (!empty($gallery)): ?>
+          <div class="gallery-preview-container" style="display:flex; flex-wrap:wrap; gap:10px; margin-top:10px;">
+            <?php foreach ($gallery as $imgUrl): ?>
+              <div class="gallery-item" style="position:relative; width:100px; height:75px; border:1px solid #ccc; border-radius:4px; overflow:hidden;">
+                <img src="<?= h(asset_public_url($imgUrl)) ?>" style="width:100%; height:100%; object-fit:cover;">
+                <button type="button" class="btn-delete-gallery-img" data-img="<?= h($imgUrl) ?>" style="position:absolute; top:2px; right:2px; background:rgba(255,0,0,0.8); color:white; border:none; border-radius:50%; width:20px; height:20px; font-size:12px; cursor:pointer; display:flex; align-items:center; justify-content:center;">×</button>
+              </div>
+            <?php endforeach; ?>
+          </div>
+          <script>
+            document.querySelectorAll('.btn-delete-gallery-img').forEach(btn => {
+              btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const img = this.getAttribute('data-img');
+                if (confirm('Remove this gallery image?')) {
+                  const input = document.getElementById('existing_gallery_images');
+                  let current = JSON.parse(input.value || '[]');
+                  current = current.filter(x => x !== img);
+                  input.value = JSON.stringify(current);
+                  
+                  const form = this.closest('form');
+                  const hiddenDel = document.createElement('input');
+                  hiddenDel.type = 'hidden';
+                  hiddenDel.name = 'delete_gallery_image';
+                  hiddenDel.value = img;
+                  form.appendChild(hiddenDel);
+                  
+                  this.closest('.gallery-item').remove();
+                }
+              });
+            });
+          </script>
+        <?php endif; ?>
+        <?php endif; ?>
+
         <?php if (isset($fields['mobile_image_file'])): ?>
         <label style="margin-top:1.5rem"><?= h($fields['mobile_image_file']) ?> (Mobile)</label>
         <input type="file" name="mobile_image_file" accept="image/jpeg,image/png,image/gif,image/webp">
@@ -517,7 +635,7 @@ require __DIR__ . '/inc/layout_start.php';
         <?php endif; ?>
       </div>
 
-      <?php if ($MODULE === 'map_projects'): ?>
+      <?php if (in_array($MODULE, ['map_projects', 'featured_projects', 'featured_initiatives'], true)): ?>
       <div data-panel="map" hidden>
         <div class="admin-form-row">
           <div>

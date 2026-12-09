@@ -1082,9 +1082,10 @@ $abVoices = cms_list('voices_trust', 24);
     .btn-primary { 
       background: var(--gold-gradient); 
       color: var(--white); border: none; border-radius: 4px; padding: 13px 28px; font-size: 14px; font-weight: 600; font-family: var(--font-body); cursor: pointer; transition: background var(--transition); 
+      text-decoration: none; display: inline-block; text-align: center;
     }
     .btn-primary:hover { opacity: 0.9; }
-    .btn-secondary { background: none; color: var(--navy); border: 1px solid #0D1B2A; border-radius: 4px; padding: 13px 28px; font-size: 14px; font-weight: 600; font-family: var(--font-body); cursor: pointer; transition: border-color var(--transition), color var(--transition); }
+    .btn-secondary { background: none; color: var(--navy); border: 1px solid #0D1B2A; border-radius: 4px; padding: 13px 28px; font-size: 14px; font-weight: 600; font-family: var(--font-body); cursor: pointer; transition: border-color var(--transition), color var(--transition); text-decoration: none; display: inline-block; text-align: center; }
     .btn-secondary:hover { background: #0D1B2A; color: #ffffff; }
 
     /* ── FOOTER ── */
@@ -1548,7 +1549,7 @@ $abVoices = cms_list('voices_trust', 24);
             $issuer = (string) ($rw['subtitle'] ?? '');
             $yr = (string) ($rw['year_label'] ?? '');
             $aimg = cms_media_img($rw);
-            $imgStyle = $aimg !== '' ? 'background-image:url(' . htmlspecialchars($aimg, ENT_QUOTES, 'UTF-8') . ');background-size:cover;background-position:center;' : '';
+            $imgStyle = $aimg !== '' ? 'background-image:url(\'' . htmlspecialchars($aimg, ENT_QUOTES, 'UTF-8') . '\');background-size:cover;background-position:center;' : '';
         ?>
         <div class="ack-card">
           <p class="ack-issuer"><?= h($issuer !== '' ? $issuer : '—') ?></p>
@@ -1590,7 +1591,7 @@ $abVoices = cms_list('voices_trust', 24);
 </div>
 
 <!-- SPORTS WING -->
-<section class="sports-section fade-up">
+<section id="sports" class="sports-section fade-up">
   <div class="sports-inner">
     <div class="sports-header">
       <p class="section-eyebrow">Dmk Sports Development Wing</p>
@@ -1624,7 +1625,7 @@ $abVoices = cms_list('voices_trust', 24);
                 <p class="sports-card-name"><?= h($sc['title']) ?></p>
                 <p class="sports-card-desc"><?= $excerpt ?></p>
               </div>
-              <a href="#" class="sports-view-details">View details →</a>
+              <a href="contact-us.php" class="sports-view-details">View details →</a>
             </div>
           </div>
           <?php endforeach; ?>
@@ -1677,7 +1678,7 @@ $abVoices = cms_list('voices_trust', 24);
       <div class="beyond-carousel" id="beyondCarousel">
         <?php foreach ($abBeyond as $b):
             $bim = cms_media_img($b);
-            $bimg = $bim !== '' ? 'background-image:url(' . htmlspecialchars($bim, ENT_QUOTES, 'UTF-8') . ');background-size:cover;background-position:center;' : '';
+            $bimg = $bim !== '' ? 'background-image:url(\'' . htmlspecialchars($bim, ENT_QUOTES, 'UTF-8') . '\');background-size:cover;background-position:center;' : '';
         ?>
         <div class="beyond-card">
           <div class="beyond-img" style="<?= $bimg ?>"><span class="beyond-badge"><?= h((string) ($b['tag'] ?? '—')) ?></span></div>
@@ -1694,7 +1695,7 @@ $abVoices = cms_list('voices_trust', 24);
 </section>
 
 <!-- MURASOLI MARAN LEGACY -->
-<section class="legacy-section fade-up">
+<section id="legacy" class="legacy-section fade-up">
   <div class="legacy-header">
     <p class="section-eyebrow">The Foundation</p>
     <h2>The Murasoli Maran Legacy</h2>
@@ -1741,7 +1742,7 @@ $abVoices = cms_list('voices_trust', 24);
       <div class="voices-carousel" id="voicesCarousel">
         <?php foreach ($abVoices as $v):
             $vim = cms_media_img($v);
-            $vbg = $vim !== '' ? 'background-image:url(' . htmlspecialchars($vim, ENT_QUOTES, 'UTF-8') . ');background-size:cover;background-position:center;' : '';
+            $vbg = $vim !== '' ? 'background-image:url(\'' . htmlspecialchars($vim, ENT_QUOTES, 'UTF-8') . '\');background-size:cover;background-position:center;' : '';
         ?>
         <div class="voice-card">
           <div class="voice-video" style="<?= $vbg ?>"><div class="voice-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
@@ -1780,8 +1781,8 @@ $abVoices = cms_list('voices_trust', 24);
     <h2>The Work<br>Continues.</h2>
     <p>Follow the constituency. Stay informed. Be part of Chennai Central 's Story.</p>
     <div class="cta-buttons">
-      <button class="btn-primary">Stay Updated →</button>
-      <button class="btn-secondary">View Work →</button>
+      <a href="contact-us.php" class="btn-primary">Stay Updated →</a>
+      <a href="work-as-MP.php" class="btn-secondary">View Work →</a>
     </div>
   </div>
 </section>

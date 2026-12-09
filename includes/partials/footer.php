@@ -18,7 +18,7 @@ if (!isset($activePage)) {
             <path d="M8 8.66699C9.10457 8.66699 10 7.77156 10 6.66699C10 5.56242 9.10457 4.66699 8 4.66699C6.89543 4.66699 6 5.56242 6 6.66699C6 7.77156 6.89543 8.66699 8 8.66699Z" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </span>
-        <span class="contact-val" style="font-size:0.85rem;color:#fff;line-height:1.4;">104, North Avenue, Parliament House, New Delhi - 110001</span>
+        <span class="contact-val" style="font-size:0.85rem;color:#fff;line-height:1.4;"><?= h(cms_setting_get('contact_address', '104, North Avenue, Parliament House, New Delhi - 110001')) ?></span>
       </div>
       <div class="contact-row" style="margin-top:1rem;gap:0.75rem;display:flex;align-items:center;">
         <span class="contact-icon" style="color:var(--gold);flex-shrink:0;">
@@ -27,7 +27,7 @@ if (!isset($activePage)) {
             <path d="M14.6654 4.66699L8.68536 8.46699C8.47955 8.59594 8.24158 8.66433 7.9987 8.66433C7.75582 8.66433 7.51785 8.59594 7.31203 8.46699L1.33203 4.66699" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </span>
-        <span class="contact-val" style="font-size:0.85rem;color:#fff;">dm@sansad.nic.in</span>
+        <span class="contact-val" style="font-size:0.85rem;color:#fff;"><?= h(cms_setting_get('contact_email', 'dm@sansad.nic.in')) ?></span>
       </div>
       <div class="contact-row" style="margin-top:1rem;gap:0.75rem;display:flex;align-items:center;">
         <span class="contact-icon" style="color:var(--gold);flex-shrink:0;">
@@ -42,7 +42,7 @@ if (!isset($activePage)) {
             </defs>
           </svg>
         </span>
-        <span class="contact-val" style="font-size:0.85rem;color:#fff;">+91-11-23034567</span>
+        <span class="contact-val" style="font-size:0.85rem;color:#fff;"><?= h(cms_setting_get('contact_phone', '+91-11-23034567')) ?></span>
       </div>
     </div>
     <div class="footer-col">
@@ -68,25 +68,25 @@ if (!isset($activePage)) {
     <div class="footer-col">
       <h4>Stay in Loop</h4>
       <div class="footer-bottom-socials" style="margin-bottom:1.5rem;">
-        <a href="#" aria-label="Facebook">
+        <a href="<?= h(cms_setting_get('social_facebook', 'https://www.facebook.com/dayanidhi.maran.official/')) ?>" aria-label="Facebook" target="_blank" rel="noopener">
           <svg width="18" height="18" viewBox="0 0 13 22" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M12 1H9C7.67392 1 6.40215 1.52678 5.46447 2.46447C4.52678 3.40215 4 4.67392 4 6V9H1V13H4V21H8V13H11L12 9H8V6C8 5.73478 8.10536 5.48043 8.29289 5.29289C8.48043 5.10536 8.73478 5 9 5H12V1Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </a>
-        <a href="#" aria-label="YouTube">
+        <a href="<?= h(cms_setting_get('social_youtube', 'https://www.youtube.com/hashtag/dayanidhimaran')) ?>" aria-label="YouTube" target="_blank" rel="noopener">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M2.5005 17C1.80192 13.7033 1.80192 10.2967 2.5005 7C2.59228 6.66521 2.76963 6.36007 3.0151 6.11461C3.26057 5.86914 3.5657 5.69179 3.9005 5.6C9.26394 4.71146 14.737 4.71146 20.1005 5.6C20.4353 5.69179 20.7404 5.86914 20.9859 6.11461C21.2314 6.36007 21.4087 6.66521 21.5005 7C22.1991 10.2967 22.1991 13.7033 21.5005 17C21.4087 17.3348 21.2314 17.6399 20.9859 17.8854C20.7404 18.1309 20.4353 18.3082 20.1005 18.4C14.7371 19.2887 9.26393 19.2887 3.9005 18.4C3.5657 18.3082 3.26057 18.1309 3.0151 17.8854C2.76963 17.6399 2.59228 17.3348 2.5005 17Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M10 15L15 12L10 9V15Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </a>
-        <a href="#" aria-label="Instagram">
+        <a href="<?= h(cms_setting_get('social_instagram', 'https://www.instagram.com/dayanidhimaranmp/?hl=en')) ?>" aria-label="Instagram" target="_blank" rel="noopener">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M17 2H7C4.23858 2 2 4.23858 2 7V17C2 19.7614 4.23858 22 7 22H17C19.7614 22 22 19.7614 22 17V7C22 4.23858 19.7614 2 17 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M15.9997 11.3703C16.1231 12.2025 15.981 13.0525 15.5935 13.7993C15.206 14.5461 14.5929 15.1517 13.8413 15.53C13.0898 15.9082 12.2382 16.0399 11.4075 15.9062C10.5768 15.7726 9.80947 15.3804 9.21455 14.7855C8.61962 14.1905 8.22744 13.4232 8.09377 12.5925C7.96011 11.7619 8.09177 10.9102 8.47003 10.1587C8.84829 9.40716 9.45389 8.79404 10.2007 8.40654C10.9475 8.01904 11.7975 7.87689 12.6297 8.0003C13.4786 8.12619 14.2646 8.52176 14.8714 9.12861C15.4782 9.73545 15.8738 10.5214 15.9997 11.3703Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M17.5 6.5H17.51" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </a>
-        <a href="#" aria-label="X">
+        <a href="<?= h(cms_setting_get('social_twitter', 'https://x.com/Dayanidhi_Maran')) ?>" aria-label="X" target="_blank" rel="noopener">
           <svg width="18" height="18" viewBox="0 0 17 19" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M16.3889 16.8478L10.5201 7.62469L16.311 1.25438C16.442 1.10674 16.5095 0.913434 16.4989 0.716365C16.4883 0.519295 16.4005 0.334346 16.2544 0.201615C16.1084 0.0688843 15.9159 -0.00092985 15.7187 0.00730857C15.5215 0.015547 15.3355 0.101174 15.201 0.245625L9.6848 6.31312L5.88886 0.347813C5.82117 0.24127 5.72769 0.153535 5.61707 0.0927355C5.50645 0.0319361 5.38227 3.91221e-05 5.25605 8.87202e-08H0.756048C0.621574 -6.53095e-05 0.489556 0.0360256 0.373817 0.104494C0.258079 0.172962 0.162878 0.271288 0.0981828 0.389177C0.0334877 0.507066 0.00167865 0.64018 0.00608614 0.774582C0.0104936 0.908984 0.0509556 1.03973 0.123235 1.15313L5.99199 10.3753L0.201048 16.7503C0.133423 16.823 0.0808886 16.9083 0.0464895 17.0014C0.0120905 17.0945 -0.00348926 17.1935 0.000653776 17.2927C0.00479681 17.3918 0.0285803 17.4892 0.0706251 17.5791C0.11267 17.669 0.17214 17.7496 0.245589 17.8164C0.319038 17.8831 0.405005 17.9346 0.498507 17.9679C0.592008 18.0012 0.691186 18.0156 0.79029 18.0103C0.889395 18.0049 0.986456 17.98 1.07585 17.9369C1.16524 17.8937 1.24518 17.8333 1.31105 17.7591L6.8273 11.6916L10.6232 17.6569C10.6915 17.7625 10.7852 17.8494 10.8958 17.9093C11.0064 17.9693 11.1303 18.0005 11.256 18H15.756C15.8904 18 16.0222 17.9638 16.1378 17.8954C16.2534 17.827 16.3485 17.7288 16.4132 17.611C16.4779 17.4933 16.5097 17.3604 16.5054 17.2261C16.5012 17.0918 16.4609 16.9612 16.3889 16.8478ZM11.6676 16.5L2.12199 1.5H4.84074L14.3901 16.5H11.6676Z" fill="currentColor"/>
           </svg>
@@ -132,6 +132,9 @@ if (!isset($activePage)) {
     flex-direction: column;
     gap: 0.2rem;
     min-width: 210px;
+  }
+  .nav-brand-main-link {
+    text-decoration: none;
   }
   .nav-brand-main {
     font-family: var(--font-display);
@@ -204,7 +207,7 @@ if (!isset($activePage)) {
       linear-gradient(rgba(13, 27, 42, 0.55), rgba(13, 27, 42, 0.55)),
       url('<?= h(site_url("Boss%20Website%20Assets/hero_banners/footer.png")) ?>');
     background-size: 100% auto;
-    background-position: center 60%;
+    background-position: center top;
     background-repeat: no-repeat;
     padding: 6rem 5% 14rem;
     color: rgba(255,255,255,0.65);
@@ -887,6 +890,8 @@ if (!isset($activePage)) {
     }
     .about-section {
       min-height: auto;
+      display: flex;
+      flex-direction: column;
     }
     .about-content-left {
       position: relative;
@@ -896,16 +901,26 @@ if (!isset($activePage)) {
       width: 100%;
       padding: 60px 30px 20px;
       text-align: center;
+      order: 1;
     }
     .about-quote-large {
       font-size: 2.2rem;
+    }
+    .about-portrait-wrap {
+      order: 2;
     }
     .about-portrait-large {
       max-height: 60vh;
       margin-top: 20px;
     }
     .about-bottom-bar {
+      position: relative;
+      bottom: auto;
+      left: auto;
+      width: 100%;
       padding: 24px 20px;
+      order: 3;
+      background: rgba(30, 30, 30, 0.85);
     }
     .about-bottom-content p {
       font-size: 1.1rem;
@@ -913,8 +928,12 @@ if (!isset($activePage)) {
     .about-link-gold {
       font-size: 1.2rem;
     }
-    
-
+    /* Adjust signature position on mobile */
+    .about-signature-wrap-back, 
+    .about-signature-wrap-front {
+      align-items: flex-start;
+      padding-top: 250px; /* Adjust this value to position between top text and portrait bottom */
+    }
   }
 
   @media (max-width: 768px) {

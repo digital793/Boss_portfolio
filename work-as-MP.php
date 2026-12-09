@@ -4,6 +4,7 @@ require_once __DIR__ . '/includes/bootstrap.php';
 $rawProjects = cms_list('featured_projects', null, true);
 $projectsJs = array_map(function($r) {
     return [
+        'id' => (int) $r['id'],
         'cat' => (string) ($r['tag'] ?? 'Project'),
         'name' => (string) ($r['title'] ?? ''),
         'desc' => (string) ($r['excerpt'] ?? ''),
@@ -518,14 +519,14 @@ $projectsJs = array_map(function($r) {
   .modal {
     background: #FFFFFF;
     border-radius: 16px;
-    max-width: 480px;
-    width: 100%;
+    max-width: 520px !important;
+    width: 90% !important;
     max-height: none;
     transform: translateY(24px) scale(0.97);
     transition: transform 0.3s cubic-bezier(.34,1.4,.64,1);
     box-shadow: 0 32px 80px rgba(0,0,0,0.22);
     position: relative;
-    margin: 0 auto;
+    margin: 0 auto !important;
   }
   .modal-overlay.open .modal { transform: translateY(0) scale(1); }
 
@@ -808,6 +809,8 @@ $projectsJs = array_map(function($r) {
       border-radius: 12px;
       box-shadow: 0 4px 16px rgba(0,0,0,0.03);
       transition: transform var(--transition), box-shadow var(--transition);
+      display: flex;
+      flex-direction: column;
     }
     .project-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
     .project-img {
@@ -816,7 +819,7 @@ $projectsJs = array_map(function($r) {
       position: relative;
     }
     .project-img-overlay { position: absolute; inset: 0; background: rgba(13,27,42,0.04); }
-    .project-body { padding: 24px; }
+    .project-body { padding: 24px; display: flex; flex-direction: column; flex-grow: 1; }
     .project-cat {
       font-family: var(--font-body);
       font-size: 11px;
@@ -829,7 +832,7 @@ $projectsJs = array_map(function($r) {
       -webkit-text-fill-color: transparent;
     }
     .project-name { font-family: var(--font-display); font-size: 18px; font-weight: 400; color: #000; margin-bottom: 12px; line-height: 1.3; }
-    .project-desc { font-size: 14px; color: #A0A0A0; line-height: 1.6; margin-bottom: 0; }
+    .project-desc { font-size: 14px; color: #A0A0A0; line-height: 1.6; margin-bottom: 0; flex-grow: 1; }
     .project-footer { display: flex; justify-content: space-between; align-items: center; font-size: 13px; border-top: 1px solid #EEEEEE; padding-top: 16px; margin-top: 20px; }
     .project-cost {
       font-weight: 700;
@@ -981,7 +984,7 @@ $projectsJs = array_map(function($r) {
   </div>
 </section>
 
-<?php if (false): /* ══ MAP SECTION HIDDEN ══ */ ?>
+<?php if (cms_setting_get('enable_map', '0') === '1'): /* ══ MAP SECTION TOGGLEABLE ══ */ ?>
 <!-- PERIOD TABS NAV -->
 <nav class="map-tabs-nav">
   <div class="tabs-wrapper">
@@ -1208,7 +1211,7 @@ $projectsJs = array_map(function($r) {
           </svg>
           Share this project
         </button>
-        <button class="btn-view-map">
+        <button class="btn-view-map" id="btnViewDetails">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
             <polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
@@ -1219,7 +1222,7 @@ $projectsJs = array_map(function($r) {
     </div>
   </div>
 </div>
-<?php endif; /* ══ END MAP SECTION HIDDEN ══ */ ?>
+<?php endif; /* ══ END MAP SECTION TOGGLEABLE ══ */ ?>
 
 <!-- DARK STATS BAND -->
 <section class="stats-band">
@@ -1307,8 +1310,8 @@ $projectsJs = array_map(function($r) {
       grid.innerHTML = '';
       projects.slice(0, shown).forEach(p => {
         grid.innerHTML += `
-          <div class="project-card fade-up visible">
-            <div class="project-img" style="${p.img ? `background-image:url(${JSON.stringify(p.img)});background-size:cover;background-position:center;` : ''}"><div class="project-img-overlay"></div></div>
+          <a href="project-detail.php?id=${p.id}" class="project-card fade-up visible" style="text-decoration:none;color:inherit;">
+            <div class="project-img" style="${p.img ? `background-image:url('${p.img}');background-size:cover;background-position:center;` : ''}"><div class="project-img-overlay"></div></div>
             <div class="project-body">
               <p class="project-cat">${p.cat}</p>
               <h5 class="project-name">${p.name}</h5>
@@ -1318,7 +1321,7 @@ $projectsJs = array_map(function($r) {
                 <span class="project-year">${p.year}</span>
               </div>
             </div>
-          </div>`;
+          </a>`;
       });
     });
     document.querySelectorAll('.btn-load[data-btn="loadMoreBtn"]').forEach(btn => {
@@ -1564,7 +1567,16 @@ $projectsJs = array_map(function($r) {
     if (catText) catText.textContent = p.cat;
     
     const title = document.getElementById("modalTitle");
-    if (title) title.textContent = p.name;
+    if (title) {
+      title.textContent = p.name;
+      title.style.cursor = "pointer";
+      title.onclick = () => { window.location.href = `project-detail.php?id=${p.id}`; };
+    }
+    const banner = document.getElementById("modalBanner");
+    if (banner) {
+      banner.style.cursor = "pointer";
+      banner.onclick = () => { window.location.href = `project-detail.php?id=${p.id}`; };
+    }
     const desc = document.getElementById("modalDesc");
     if (desc) desc.textContent = p.desc;
     const year = document.getElementById("modalYear");
@@ -1573,6 +1585,18 @@ $projectsJs = array_map(function($r) {
     if (amt) amt.textContent = p.investment;
     const ben = document.getElementById("modalBen");
     if (ben) ben.textContent = p.ben;
+    
+    const btnViewDetails = document.getElementById("btnViewDetails");
+    if (btnViewDetails) {
+      btnViewDetails.onclick = () => {
+        window.location.href = `project-detail.php?id=${p.id}`;
+      };
+    }
+
+    const btnShareMap = document.getElementById("btnShareMap");
+    if (btnShareMap) {
+      btnShareMap.dataset.id = p.id;
+    }
     
     const overlay = document.getElementById("modalOverlay");
     if (overlay) overlay.classList.add("open");
@@ -1633,12 +1657,40 @@ $projectsJs = array_map(function($r) {
   // Share btn
   const btnShareMap = document.getElementById("btnShareMap");
   if (btnShareMap) {
-    btnShareMap.addEventListener("click", () => {
+    btnShareMap.addEventListener("click", async () => {
+      const projId = btnShareMap.dataset.id || '';
+      const shareUrl = window.location.origin + '<?= h(site_url('project-detail.php')) ?>?id=' + projId;
       const title = document.getElementById("modalTitle") ? document.getElementById("modalTitle").textContent : "Project";
+      const shareData = {
+        title: title,
+        url: shareUrl
+      };
+      
+      const img = document.getElementById("modalBanner");
+      if (img && img.src && img.style.display !== 'none' && !img.src.startsWith('data:')) {
+        try {
+          const res = await fetch(img.src);
+          const blob = await res.blob();
+          const ext = blob.type.split('/')[1] || 'jpg';
+          const file = new File([blob], `share_thumbnail.${ext}`, { type: blob.type });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            shareData.files = [file];
+            shareData.text = title + '\n' + shareUrl;
+            delete shareData.url;
+          }
+        } catch (e) {
+          console.warn('Failed to attach project thumbnail for sharing:', e);
+        }
+      }
+
       if (navigator.share) {
-        navigator.share({ title: title, url: window.location.href });
+        try {
+          await navigator.share(shareData);
+        } catch (err) {
+          // User cancelled or error, do nothing
+        }
       } else {
-        navigator.clipboard.writeText(window.location.href).catch(()=>{});
+        navigator.clipboard.writeText(shareUrl).catch(()=>{});
         const orig = btnShareMap.innerHTML;
         btnShareMap.textContent = "✓ Copied!";
         setTimeout(() => btnShareMap.innerHTML = orig, 2000);

@@ -70,6 +70,7 @@ CREATE TABLE `cms_content` (
   `map_pin_y` float DEFAULT NULL,
   `investment_label` varchar(100) DEFAULT NULL,
   `beneficiaries_label` varchar(100) DEFAULT NULL,
+  `gallery_images` text DEFAULT NULL,
   `is_active` tinyint(1) NOT NULL DEFAULT 1,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()

@@ -666,28 +666,10 @@ require_once __DIR__ . '/includes/bootstrap.php';
           </span>
           
           <div class="social-btn-container" data-share-url="<?= h($featShareUrl) ?>">
-            <button type="button" class="btn-share-main" aria-haspopup="true" aria-expanded="false">
+            <button type="button" class="btn-share-main">
               <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
               Share
             </button>
-            <div class="social-btn-expanded" role="menu" aria-hidden="true">
-              <!-- Twitter / X -->
-              <button class="social-icon-btn" data-share="twitter" aria-label="Share on Twitter">
-                <svg viewBox="0 0 24 24"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg>
-              </button>
-              <!-- Instagram (copy + open Instagram) -->
-              <button class="social-icon-btn" data-share="instagram" aria-label="Share on Instagram">
-                <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-              </button>
-              <!-- LinkedIn -->
-              <button class="social-icon-btn" data-share="linkedin" aria-label="Share on LinkedIn">
-                <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-              </button>
-              <!-- Copy Link -->
-              <button class="social-icon-btn" data-share="copy" aria-label="Copy link">
-                <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-              </button>
-            </div>
           </div>
 
           <a class="btn-read" href="<?= h($featLink) ?>"<?= ($featSp && str_starts_with($featLink, 'http')) ? ' target="_blank" rel="noopener"' : '' ?>>
@@ -874,6 +856,73 @@ require_once __DIR__ . '/includes/bootstrap.php';
     window.addEventListener('resize', updateSpeechCarousel);
   }
 
+</script>
+
+<script>
+  // Card share buttons for speeches - use native browser share
+  function setupSpeechShareButtons() {
+    const shareButtons = document.querySelectorAll('.btn-share-main');
+    shareButtons.forEach(btn => {
+      const wrap = btn.closest('.social-btn-container');
+      const shareUrl = wrap?.dataset.shareUrl || window.location.href;
+      
+      btn.addEventListener('click', async (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        const title = document.title || 'Check this out!';
+        
+        const shareData = {
+          title: title,
+          url: shareUrl
+        };
+        
+        const block = btn.closest('.featured-inner') || btn.closest('.featured-content') || btn.closest('.speech-hero') || document;
+        const img = block ? block.querySelector('img') : null;
+        
+        if (img && img.src && !img.src.startsWith('data:')) {
+          try {
+            const res = await fetch(img.src);
+            const blob = await res.blob();
+            const ext = blob.type.split('/')[1] || 'jpg';
+            const file = new File([blob], `share_thumbnail.${ext}`, { type: blob.type });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              shareData.files = [file];
+            }
+          } catch (e) {
+            console.warn('Failed to attach thumbnail for sharing:', e);
+          }
+        }
+        
+        if (navigator.share) {
+          try {
+            await navigator.share(shareData);
+          } catch (err) {
+            // User cancelled or error, do nothing
+          }
+        } else {
+          // Fallback to copy to clipboard
+          try {
+            await navigator.clipboard.writeText(shareUrl);
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="#C9902B" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Copied!`;
+            setTimeout(() => {
+              btn.innerHTML = originalHTML;
+            }, 2000);
+          } catch (err) {
+            // Clipboard failed too, just ignore
+          }
+        }
+      });
+    });
+  }
+  
+  // Initialize share buttons
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupSpeechShareButtons);
+  } else {
+    setupSpeechShareButtons();
+  }
 </script>
 </body>
 </html>

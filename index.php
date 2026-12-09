@@ -743,15 +743,15 @@ $cmsMapProjects = cms_map_data();
   .modal {
     background: #FFFFFF;
     border-radius: 20px;
-    max-width: 440px;
-    width: 100%;
+    max-width: 520px !important;
+    width: 90% !important;
     max-height: 90vh;
     overflow-y: auto;
     transform: translateY(24px) scale(0.97);
     transition: transform 0.3s cubic-bezier(.34,1.4,.64,1);
     box-shadow: 0 32px 80px rgba(0,0,0,0.22);
     position: relative;
-    margin: auto;
+    margin: auto !important;
   }
   .modal-overlay.open .modal { transform: translateY(0) scale(1); }
 
@@ -1097,6 +1097,7 @@ $cmsMapProjects = cms_map_data();
     transition: color 0.2s;
   }
   .card-share-btn:hover { color: var(--gold); }
+
   .card-more-wrap {
     display: flex;
     align-items: center;
@@ -2533,7 +2534,7 @@ $cmsMapProjects = cms_map_data();
 </section>
 -->
 
-<?php if (false): /* ══ CONSTITUENCY MAP HIDDEN ══ */ ?>
+<?php if (cms_setting_get('enable_map', '0') === '1'): /* ══ CONSTITUENCY MAP TOGGLEABLE ══ */ ?>
 <!-- CONSTITUENCY MAP -->
 <!-- PERIOD TABS NAV -->
 <nav class="map-tabs-nav">
@@ -2760,7 +2761,7 @@ $cmsMapProjects = cms_map_data();
           </svg>
           Share this project
         </button>
-        <button class="btn-view-map">
+        <button class="btn-view-map" id="btnViewDetails">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
             <polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
@@ -2771,7 +2772,7 @@ $cmsMapProjects = cms_map_data();
     </div>
   </div>
 </div>
-<?php endif; /* ══ END CONSTITUENCY MAP HIDDEN ══ */ ?>
+<?php endif; /* ══ END CONSTITUENCY MAP TOGGLEABLE ══ */ ?>
 
   <?php if (false): /* ══ METRICS HIDDEN ══ */ ?>
   <!-- IMPACT METRICS SECTION -->
@@ -2849,7 +2850,10 @@ $cmsMapProjects = cms_map_data();
             $img = cms_media_img($it);
             $tag = (string) ($it['tag'] ?? 'Initiative');
             $pub = cms_format_date($it['published_on'] ?? null);
-            $link = (string) ($it['link_url'] ?? '#');
+            $link = (string) ($it['link_url'] ?? '');
+            if ($link === '' || !str_starts_with($link, 'http')) {
+                $link = 'project-detail.php?id=' . $it['id'];
+            }
         ?>
         <a href="<?= h($link) ?>" class="initiative-card"<?= str_starts_with($link, 'http') ? ' target="_blank" rel="noopener"' : '' ?>>
           <div class="card-img" style="<?= $img ? '' : 'background:linear-gradient(135deg,#1a3050,#2a4060)' ?>">
@@ -2869,17 +2873,6 @@ $cmsMapProjects = cms_map_data();
                   <button class="card-share-btn" type="button" aria-haspopup="true" aria-expanded="false">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
                   </button>
-                  <div class="card-share-expanded" role="menu" aria-hidden="true">
-                    <button class="social-icon-btn" data-share="twitter" aria-label="Share on Twitter">
-                      <svg viewBox="0 0 24 24"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg>
-                    </button>
-                    <button class="social-icon-btn" data-share="linkedin" aria-label="Share on LinkedIn">
-                      <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-                    </button>
-                    <button class="social-icon-btn" data-share="copy" aria-label="Copy link">
-                      <svg viewBox="0 0 24 24"><rect x="9" y="9" width="9" height="9" rx="2"></rect><rect x="4" y="4" width="9" height="9" rx="2" opacity="0.9"></rect></svg>
-                    </button>
-                  </div>
                 </div>
                 <div class="card-more-wrap">
                   <span>Read More</span>
@@ -2898,7 +2891,7 @@ $cmsMapProjects = cms_map_data();
   </div>
   
   <div style="text-align:center;margin-top:4rem;" class="reveal">
-    <a href="#" class="view-all-initiatives">View All Initiatives →</a>
+    <a href="work-as-MP.php" class="view-all-initiatives">View All Initiatives →</a>
   </div>
 </section>
 
@@ -2933,7 +2926,7 @@ $cmsMapProjects = cms_map_data();
     </div>
   </div>
   <div class="news-footer-cta reveal">
-    <a href="#" class="btn-gold-solid">View All Coverage →</a>
+    <a href="press_kit.php" class="btn-gold-solid">View All Coverage →</a>
   </div>
 </section>
 
@@ -2978,17 +2971,6 @@ $cmsMapProjects = cms_map_data();
               <button class="card-share-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Share Speech">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
               </button>
-              <div class="card-share-expanded" role="menu" aria-hidden="true">
-                <button class="social-icon-btn" data-share="twitter" aria-label="Share on Twitter">
-                  <svg viewBox="0 0 24 24"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg>
-                </button>
-                <button class="social-icon-btn" data-share="linkedin" aria-label="Share on LinkedIn">
-                  <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-                </button>
-                <button class="social-icon-btn" data-share="copy" aria-label="Copy link">
-                  <svg viewBox="0 0 24 24"><rect x="9" y="9" width="9" height="9" rx="2"></rect><rect x="4" y="4" width="9" height="9" rx="2" opacity="0.9"></rect></svg>
-                </button>
-              </div>
             </div>
             <a href="<?= h($slink) ?>" class="speech-link"<?= str_starts_with($slink, 'http') ? ' target="_blank" rel="noopener"' : '' ?>>
               Play Now
@@ -3043,7 +3025,7 @@ $cmsMapProjects = cms_map_data();
               <p><?= h((string) ($spw['excerpt'] ?? '')) ?></p>
             </div>
             <div class="sports-caption-right">
-              <a href="#">View details →</a>
+              <a href="about-us.php#sports">View details →</a>
             </div>
           </div>
         </div>
@@ -3072,7 +3054,7 @@ $cmsMapProjects = cms_map_data();
     </div>
 
     <div class="sports-footer reveal reveal-delay-2">
-      <a href="#" class="btn-white-gold">Learn More About Sports Wing →</a>
+      <a href="about-us.php#sports" class="btn-white-gold">Learn More About Sports Wing →</a>
     </div>
   </div>
 </section>
@@ -3090,7 +3072,7 @@ $cmsMapProjects = cms_map_data();
       <p>Murasoli Maran, revered as a towering figure in Tamil politics, literature, and public service, left an indelible mark on the Indian national fabric. His contributions as a cabinet minister, journalist, and cultural ambassador continue to inspire generations.</p>
       <p>Through the Murasoli Maran Foundation, his vision lives on — empowering communities, preserving cultural heritage, and advocating for the rights of the people of Tamil Nadu.</p>
       <div style="margin-top:2.5rem;">
-        <a href="#" class="link-arrow">Explore the Legacy</a>
+        <a href="about-us.php#legacy" class="link-arrow">Explore the Legacy</a>
       </div>
     </div>
   </div>
@@ -3110,7 +3092,7 @@ $cmsMapProjects = cms_map_data();
       <div class="testimonial-card">
         <div class="test-thumb" style="<?php
           if ($timg !== '') {
-              echo 'background-image:url(' . htmlspecialchars($timg, ENT_QUOTES, 'UTF-8') . ');background-size:cover;background-position:center;';
+              echo 'background-image:url(\'' . htmlspecialchars($timg, ENT_QUOTES, 'UTF-8') . '\');background-size:cover;background-position:center;';
           } else {
               echo 'background:#08101e';
           }
@@ -3838,15 +3820,28 @@ $cmsMapProjects = cms_map_data();
     if (catText) catText.textContent = p.cat;
     
     const title = document.getElementById("modalTitle");
-    if (title) title.textContent = p.name;
+    if (title) {
+      title.textContent = p.name;
+      title.style.cursor = "pointer";
+      title.onclick = () => { window.location.href = `project-detail.php?id=${p.id}`; };
+    }
+    const banner = document.getElementById("modalBanner");
+    if (banner) {
+      banner.style.cursor = "pointer";
+      banner.onclick = () => { window.location.href = `project-detail.php?id=${p.id}`; };
+    }
     const desc = document.getElementById("modalDesc");
     if (desc) desc.textContent = p.desc;
     const year = document.getElementById("modalYear");
     if (year) year.textContent = p.year;
     const amt = document.getElementById("modalAmt");
     if (amt) amt.textContent = p.investment;
-    const ben = document.getElementById("modalBen");
-    if (ben) ben.textContent = p.ben;
+    const btnViewDetails = document.getElementById("btnViewDetails");
+    if (btnViewDetails) {
+      btnViewDetails.onclick = () => {
+        window.location.href = `project-detail.php?id=${p.id}`;
+      };
+    }
     
     const overlay = document.getElementById("modalOverlay");
     if (overlay) overlay.classList.add("open");
@@ -3905,6 +3900,73 @@ $cmsMapProjects = cms_map_data();
         setTimeout(() => btnShareMap.innerHTML = orig, 2000);
       }
     });
+  }
+
+  // Card share buttons - use native browser share
+  function setupShareButtons() {
+    const shareButtons = document.querySelectorAll('.card-share-btn');
+    shareButtons.forEach(btn => {
+      const wrap = btn.closest('.card-share-wrap');
+      const shareUrl = wrap?.dataset.shareUrl || window.location.href;
+      
+      btn.addEventListener('click', async (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        const title = document.title || 'Check this out!';
+        
+        const shareData = {
+          title: title,
+          url: shareUrl
+        };
+        
+        const card = btn.closest('.speech-card') || btn.closest('.initiative-card') || btn.closest('.sports-slide') || btn.closest('.news-card') || btn.closest('.project-card') || btn.closest('.voice-card');
+        const img = card ? card.querySelector('img') : null;
+        
+        if (img && img.src && !img.src.startsWith('data:')) {
+          try {
+            const res = await fetch(img.src);
+            const blob = await res.blob();
+            const ext = blob.type.split('/')[1] || 'jpg';
+            const file = new File([blob], `share_thumbnail.${ext}`, { type: blob.type });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              shareData.files = [file];
+              shareData.text = title + '\n' + shareUrl;
+              delete shareData.url;
+            }
+          } catch (e) {
+            console.warn('Failed to attach thumbnail for sharing:', e);
+          }
+        }
+        
+        if (navigator.share) {
+          try {
+            await navigator.share(shareData);
+          } catch (err) {
+            // User cancelled or error, do nothing
+          }
+        } else {
+          // Fallback to copy to clipboard
+          try {
+            await navigator.clipboard.writeText(shareUrl);
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${getComputedStyle(document.documentElement).getPropertyValue('--gold') || '#C9902B'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+            setTimeout(() => {
+              btn.innerHTML = originalHTML;
+            }, 2000);
+          } catch (err) {
+            // Clipboard failed too, just ignore
+          }
+        }
+      });
+    });
+  }
+  
+  // Initialize share buttons
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupShareButtons);
+  } else {
+    setupShareButtons();
   }
 </script>
 </body>
