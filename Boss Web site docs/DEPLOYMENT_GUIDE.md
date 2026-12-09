@@ -98,19 +98,21 @@ Choose **either** Method A or Method B:
    - Ensure hidden files like `.htaccess` are included and visible in File Manager.
 3. Verify that `Boss Website Assets/Home/Hero/Mobile/hero_vid.mp4` (57.8 MB) uploaded completely without truncation.
 
-### Step 4: Configure `includes/config.php`
-Edit `includes/config.php` on the server with your production database credentials:
-```php
-define('DB_HOST', 'localhost'); // Or your host's MySQL hostname (e.g. 127.0.0.1)
-define('DB_NAME', 'u123456_boss_web');
-define('DB_USER', 'u123456_boss_usr');
-define('DB_PASS', 'YOUR_STRONG_DB_PASSWORD');
-define('DB_CHARSET', 'utf8mb4');
-```
-*Note: `SITE_BASE` is computed automatically from `$_SERVER['DOCUMENT_ROOT']`. If your hosting uses symlinks or a reverse proxy where `DOCUMENT_ROOT` does not match `ROOT_PATH`, you can explicitly define `SITE_BASE` at the top of `includes/config.php`:*
-```php
-define('SITE_BASE', ''); // Empty string if deployed at root domain https://yourdomain.com
-```
+### Step 4: Configure Production Database (`includes/config.local.php`)
+Do **not** put production database passwords in `includes/config.php` if you deploy via Git. Instead, create an untracked `includes/config.local.php` directly on the server (using `includes/config.local.example.php` as a template):
+1. In **Hostinger hPanel → Files → File Manager**, open `public_html/includes/`.
+2. Create a new file named `config.local.php` (gitignored by `.gitignore` so future Git deploys never overwrite it):
+   ```php
+   <?php
+   declare(strict_types=1);
+
+   define('DB_HOST', 'localhost'); // Or 127.0.0.1 if required by your host
+   define('DB_NAME', 'uXXXXXXXXX_your_db_name');
+   define('DB_USER', 'uXXXXXXXXX_your_db_user');
+   define('DB_PASS', 'YOUR_STRONG_DB_PASSWORD');
+   define('DB_CHARSET', 'utf8mb4');
+   ```
+*Note: `SITE_BASE` is computed automatically from `$_SERVER['DOCUMENT_ROOT']`. If your hosting uses symlinks or a reverse proxy where `DOCUMENT_ROOT` does not match `ROOT_PATH`, add `define('SITE_BASE', '');` inside `includes/config.local.php`.*
 
 ### Step 5: Set Directory Permissions & PHP Limits
 1. Ensure `Boss Website Assets/` and all its subdirectories are writable by the web server (`0755` for directories, `0644` for files).

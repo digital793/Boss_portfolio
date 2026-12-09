@@ -1,0 +1,10 @@
+# Environment-specific configuration (never commit live DB credentials)
+/includes/config.local.php
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
